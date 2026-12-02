@@ -1,11 +1,10 @@
 {
-  "generado": "2026-11-06",
+  "generado": "2026-12-02",
   "disenos": [
     {
       "slug": "cacao",
       "nombre": "Cacao",
       "frase": "Dos tintas, letras que se muerden y los precios a la vista.",
-      "sector": "estetica",
       "orden": 1,
       "tarjeta": {
         "src": "cacao/tarjeta.webp",
@@ -22,12 +21,12 @@
               "ordenador": {
                 "src": "cacao/p1-ordenador-01-portada.webp",
                 "ancho": 1920,
-                "alto": 1538
+                "alto": 1803
               },
               "movil": {
                 "src": "cacao/p1-movil-01-portada.webp",
                 "ancho": 780,
-                "alto": 1998
+                "alto": 2398
               }
             },
             {
@@ -35,103 +34,77 @@
               "ordenador": {
                 "src": "cacao/p1-ordenador-02-servicios-destacados.webp",
                 "ancho": 1920,
-                "alto": 2838
+                "alto": 2904
               },
               "movil": {
                 "src": "cacao/p1-movil-02-servicios-destacados.webp",
                 "ancho": 780,
-                "alto": 3584
-              }
-            },
-            {
-              "nombre": "Por qué elegirnos",
-              "ordenador": {
-                "src": "cacao/p1-ordenador-03-por-que-elegirnos.webp",
-                "ancho": 1920,
-                "alto": 3512
-              },
-              "movil": {
-                "src": "cacao/p1-movil-03-por-que-elegirnos.webp",
-                "ancho": 780,
-                "alto": 3538
+                "alto": 3474
               }
             },
             {
               "nombre": "Resultados",
               "ordenador": {
-                "src": "cacao/p1-ordenador-04-resultados.webp",
+                "src": "cacao/p1-ordenador-03-resultados.webp",
                 "ancho": 1920,
-                "alto": 1701
+                "alto": 1658
               },
               "movil": {
-                "src": "cacao/p1-movil-04-resultados.webp",
+                "src": "cacao/p1-movil-03-resultados.webp",
                 "ancho": 780,
-                "alto": 2442
+                "alto": 2300
               }
             },
             {
               "nombre": "Equipo",
               "ordenador": {
-                "src": "cacao/p1-ordenador-05-equipo.webp",
+                "src": "cacao/p1-ordenador-04-equipo.webp",
                 "ancho": 1920,
                 "alto": 1904
               },
               "movil": {
-                "src": "cacao/p1-movil-05-equipo.webp",
+                "src": "cacao/p1-movil-04-equipo.webp",
                 "ancho": 780,
-                "alto": 2388
-              }
-            },
-            {
-              "nombre": "Reseñas",
-              "ordenador": {
-                "src": "cacao/p1-ordenador-06-resenas.webp",
-                "ancho": 1920,
-                "alto": 1457
-              },
-              "movil": {
-                "src": "cacao/p1-movil-06-resenas.webp",
-                "ancho": 780,
-                "alto": 2092
-              }
-            },
-            {
-              "nombre": "Bonos regalo",
-              "ordenador": {
-                "src": "cacao/p1-ordenador-07-bonos-regalo.webp",
-                "ancho": 1920,
-                "alto": 1142
-              },
-              "movil": {
-                "src": "cacao/p1-movil-07-bonos-regalo.webp",
-                "ancho": 780,
-                "alto": 2204
+                "alto": 2216
               }
             },
             {
               "nombre": "Preguntas frecuentes",
               "ordenador": {
-                "src": "cacao/p1-ordenador-08-preguntas-frecuentes.webp",
+                "src": "cacao/p1-ordenador-05-preguntas-frecuentes.webp",
                 "ancho": 1920,
                 "alto": 1056
               },
               "movil": {
-                "src": "cacao/p1-movil-08-preguntas-frecuentes.webp",
+                "src": "cacao/p1-movil-05-preguntas-frecuentes.webp",
                 "ancho": 780,
-                "alto": 1456
+                "alto": 1458
               }
             },
             {
-              "nombre": "Reserva y cómo llegar",
+              "nombre": "Contacto y ubicación",
               "ordenador": {
-                "src": "cacao/p1-ordenador-09-reserva-y-como-llegar.webp",
+                "src": "cacao/p1-ordenador-06-contacto-y-ubicacion.webp",
                 "ancho": 1920,
-                "alto": 2624
+                "alto": 1338
               },
               "movil": {
-                "src": "cacao/p1-movil-09-reserva-y-como-llegar.webp",
+                "src": "cacao/p1-movil-06-contacto-y-ubicacion.webp",
                 "ancho": 780,
-                "alto": 3558
+                "alto": 1978
+              }
+            },
+            {
+              "nombre": "Reservar cita",
+              "ordenador": {
+                "src": "cacao/p1-ordenador-07-reservar-cita.webp",
+                "ancho": 1920,
+                "alto": 2042
+              },
+              "movil": {
+                "src": "cacao/p1-movil-07-reservar-cita.webp",
+                "ancho": 780,
+                "alto": 2716
               }
             }
           ]
