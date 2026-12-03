@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Colección privada · Hermanos Mason</title>
 <meta name="robots" content="noindex">
+<meta name="format-detection" content="telephone=no">
 
 <link rel="stylesheet" href="galeria.css">
 </head>
@@ -35,7 +36,7 @@
 
 </main>
 
-<dialog class="hoja" id="hoja" aria-labelledby="hoja-titulo" aria-describedby="hoja-aviso hoja-mensaje">
+<dialog class="hoja" id="hoja" tabindex="-1" aria-labelledby="hoja-titulo" aria-describedby="hoja-aviso hoja-mensaje">
   <h3 class="oculto" id="hoja-titulo"></h3>
   <div class="wa">
     <div class="wa__cabeza">
@@ -50,7 +51,7 @@
       <a class="wa__enviar" id="hoja-si" href="#" target="_blank" rel="noopener" aria-label="Enviar por WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.4 20.4 21.9 12 3.4 3.6 3.4 10.1 16.6 12 3.4 13.9z"/></svg></a>
     </div>
   </div>
-  <button type="button" class="hoja__no" id="hoja-no" autofocus>Cancelar</button>
+  <button type="button" class="hoja__no" id="hoja-no">Cancelar</button>
 </dialog>
 
 <template id="plantilla-tarjeta">

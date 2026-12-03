@@ -176,6 +176,7 @@
     hojaMensaje.textContent = mensaje(d);
     hojaSi.href = pedir.href;
     hoja.showModal();
+    hoja.focus();   // la hoja, no Cancelar: Safari le ponía el aro azul
   }
 
   hojaSi.addEventListener("click", function () {
