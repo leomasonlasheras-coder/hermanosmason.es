@@ -1,5 +1,5 @@
 {
-  "generado": "2026-12-02",
+  "generado": "2026-12-03",
   "disenos": [
     {
       "slug": "cacao",
@@ -21,12 +21,12 @@
               "ordenador": {
                 "src": "cacao/p1-ordenador-01-portada.webp",
                 "ancho": 1920,
-                "alto": 1803
+                "alto": 1728
               },
               "movil": {
                 "src": "cacao/p1-movil-01-portada.webp",
                 "ancho": 780,
-                "alto": 2398
+                "alto": 2436
               }
             },
             {
@@ -39,7 +39,7 @@
               "movil": {
                 "src": "cacao/p1-movil-02-servicios-destacados.webp",
                 "ancho": 780,
-                "alto": 3474
+                "alto": 3472
               }
             },
             {
@@ -47,12 +47,12 @@
               "ordenador": {
                 "src": "cacao/p1-ordenador-03-resultados.webp",
                 "ancho": 1920,
-                "alto": 1658
+                "alto": 1464
               },
               "movil": {
                 "src": "cacao/p1-movil-03-resultados.webp",
                 "ancho": 780,
-                "alto": 2300
+                "alto": 1816
               }
             },
             {
@@ -60,12 +60,12 @@
               "ordenador": {
                 "src": "cacao/p1-ordenador-04-equipo.webp",
                 "ancho": 1920,
-                "alto": 1904
+                "alto": 1710
               },
               "movil": {
                 "src": "cacao/p1-movil-04-equipo.webp",
                 "ancho": 780,
-                "alto": 2216
+                "alto": 2058
               }
             },
             {
@@ -78,7 +78,7 @@
               "movil": {
                 "src": "cacao/p1-movil-05-preguntas-frecuentes.webp",
                 "ancho": 780,
-                "alto": 1458
+                "alto": 1456
               }
             },
             {
@@ -99,12 +99,12 @@
               "ordenador": {
                 "src": "cacao/p1-ordenador-07-reservar-cita.webp",
                 "ancho": 1920,
-                "alto": 2042
+                "alto": 1955
               },
               "movil": {
                 "src": "cacao/p1-movil-07-reservar-cita.webp",
                 "ancho": 780,
-                "alto": 2716
+                "alto": 2512
               }
             }
           ]
