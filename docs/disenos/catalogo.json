@@ -6,6 +6,28 @@
       "nombre": "Cacao",
       "frase": "Dos tintas, letras que se muerden y los precios a la vista.",
       "orden": 1,
+      "colores": [
+        {
+          "nombre": "Cacao",
+          "hex": "#624034"
+        },
+        {
+          "nombre": "Mantequilla",
+          "hex": "#FDFBCE"
+        }
+      ],
+      "letras": [
+        {
+          "nombre": "Anton",
+          "uso": "Titulares",
+          "archivo": "cacao/vivo/fonts/anton.woff2"
+        },
+        {
+          "nombre": "Playfair",
+          "uso": "Texto",
+          "archivo": "cacao/vivo/fonts/playfair.woff2"
+        }
+      ],
       "tarjeta": {
         "src": "cacao/tarjeta.webp",
         "ancho": 800,
