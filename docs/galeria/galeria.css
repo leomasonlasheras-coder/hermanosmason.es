@@ -276,44 +276,114 @@ html[data-paso="atras"]::view-transition-new(root) { animation-name: g-vuelve; }
   color: var(--tinta);
   overflow: visible;
 }
-.hoja::backdrop { background: rgba(0, 0, 0, 0.32); }
-.hoja[open] { animation: hoja-sube 0.42s var(--suave); }
+.hoja[open] { display: grid; gap: 8px; animation: hoja-sube 0.42s var(--suave); }
+.hoja::backdrop { background: rgba(0, 0, 0, 0.56); }
 .hoja[open]::backdrop { animation: hoja-velo 0.3s ease; }
 
-.hoja__caja {
-  display: grid;
-  gap: 0.5rem;
-  padding: 1.25rem;
+.wa {
+  overflow: hidden;
   border-radius: 22px;
-  background: var(--blanco);
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+  background: #efeae2;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+  color: #111b21;
+}
+.wa__cabeza {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  padding: 0.625rem 1rem;
+  background: #f6f6f6;
+  box-shadow: 0 0.5px 0 rgba(0, 0, 0, 0.14);
+}
+.wa__avatar {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 2.375rem;
+  height: 2.375rem;
+  border-radius: 50%;
+  background: var(--tinta);
+  color: var(--blanco);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+.wa__quien { min-width: 0; line-height: 1.25; }
+.wa__quien b { display: block; font-size: 1rem; font-weight: 600; }
+.wa__quien small { display: block; font-size: 0.75rem; color: #667781; font-variant-numeric: tabular-nums; }
+.wa__chat {
+  display: grid;
+  align-content: end;
+  justify-items: center;
+  min-height: 6.5rem;
+  padding: 1.25rem 1rem;
+}
+.wa__aviso {
+  max-width: 19rem;
+  padding: 0.4375rem 0.75rem;
+  border-radius: 8px;
+  background: #fcf4cb;
+  color: #54656f;
+  font-size: 0.8125rem;
+  line-height: 1.4;
   text-align: center;
+  box-shadow: 0 1px 0.5px rgba(11, 20, 26, 0.13);
 }
-.hoja__foto {
-  width: 100%;
-  aspect-ratio: 16 / 10;
-  object-fit: cover;
-  margin-bottom: 0.5rem;
-  border-radius: 12px;
-  box-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.08);
+.wa__escribir {
+  display: flex;
+  align-items: flex-end;
+  gap: 0.5rem;
+  padding: 0.5rem 0.625rem 0.625rem;
+  background: #f6f6f6;
+  box-shadow: 0 -0.5px 0 rgba(0, 0, 0, 0.12);
 }
-.hoja__titulo { margin: 0; font-size: 1.1875rem; font-weight: 700; letter-spacing: -0.018em; line-height: 1.2; }
-.hoja__texto { margin: 0 0 0.75rem; color: var(--gris-600); }
-.hoja__si { width: 100%; }
+.wa__mensaje {
+  flex: 1;
+  min-width: 0;
+  padding: 0.5625rem 0.875rem;
+  border-radius: 1.25rem;
+  background: var(--blanco);
+  box-shadow: inset 0 0 0 0.5px rgba(0, 0, 0, 0.14);
+  font-size: 0.9375rem;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+.wa__enviar {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 50%;
+  background: #00a884;
+  color: var(--blanco);
+  animation: wa-llama 1.4s 0.7s 2 ease-out;
+  transition: transform 0.35s var(--suave);
+}
+.wa__enviar svg { width: 1.25rem; height: 1.25rem; margin-left: 0.1875rem; fill: currentColor; }
+.wa__enviar:active { transform: scale(0.92); }
+.wa__enviar:focus-visible { outline: 2px solid var(--azul); outline-offset: 2px; }
+@keyframes wa-llama {
+  from { box-shadow: 0 0 0 0 rgba(0, 168, 132, 0.45); }
+  to { box-shadow: 0 0 0 12px rgba(0, 168, 132, 0); }
+}
+
 .hoja__no {
   appearance: none;
-  min-height: 44px;
+  min-height: 52px;
   border: 0;
-  border-radius: 999px;
-  background: transparent;
+  border-radius: 16px;
+  background: var(--blanco);
   color: var(--tinta);
   font: inherit;
-  font-weight: 500;
+  font-size: 1rem;
+  font-weight: 600;
   cursor: pointer;
 }
 .hoja__no:focus-visible { outline: 2px solid var(--azul); outline-offset: 2px; }
 @media (hover: hover) {
-  .hoja__no:hover { background: var(--relleno); }
+  .hoja__no:hover { background: #f2f2f7; }
+  .wa__enviar:hover { background: #008f72; }
 }
 
 @media (min-width: 40.01rem) {
@@ -332,5 +402,5 @@ html[data-paso="atras"]::view-transition-new(root) { animation-name: g-vuelve; }
 
 @media (prefers-reduced-motion: reduce) {
   .tarjeta, .boton { transition: none; }
-  .hoja[open], .hoja[open]::backdrop { animation: none; }
+  .hoja[open], .hoja[open]::backdrop, .wa__enviar { animation: none; }
 }

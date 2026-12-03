@@ -35,14 +35,22 @@
 
 </main>
 
-<dialog class="hoja" id="hoja" aria-labelledby="hoja-titulo" aria-describedby="hoja-texto">
-  <div class="hoja__caja">
-    <img class="hoja__foto" id="hoja-foto" src="data:," alt="" width="800" height="500">
-    <h3 class="hoja__titulo" id="hoja-titulo"></h3>
-    <p class="hoja__texto" id="hoja-texto"></p>
-    <button type="button" class="boton hoja__si" id="hoja-si">Pedir</button>
-    <button type="button" class="hoja__no" id="hoja-no" autofocus>Cancelar</button>
+<dialog class="hoja" id="hoja" aria-labelledby="hoja-titulo" aria-describedby="hoja-aviso hoja-mensaje">
+  <h3 class="oculto" id="hoja-titulo"></h3>
+  <div class="wa">
+    <div class="wa__cabeza">
+      <span class="wa__avatar" aria-hidden="true">HM</span>
+      <span class="wa__quien"><b>Hermanos Mason</b><small>+34 699 07 20 79</small></span>
+    </div>
+    <div class="wa__chat">
+      <p class="wa__aviso" id="hoja-aviso"></p>
+    </div>
+    <div class="wa__escribir">
+      <p class="wa__mensaje" id="hoja-mensaje"></p>
+      <a class="wa__enviar" id="hoja-si" href="#" target="_blank" rel="noopener" aria-label="Enviar por WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.4 20.4 21.9 12 3.4 3.6 3.4 10.1 16.6 12 3.4 13.9z"/></svg></a>
+    </div>
   </div>
+  <button type="button" class="hoja__no" id="hoja-no" autofocus>Cancelar</button>
 </dialog>
 
 <template id="plantilla-tarjeta">

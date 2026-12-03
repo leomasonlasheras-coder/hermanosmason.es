@@ -4,7 +4,6 @@
   var params = new URLSearchParams(location.search);
   var CATALOGO = new URL(params.get("catalogo") || "../disenos/catalogo.json", location.href);
   var WHATSAPP = "https://wa.me/34699072079?text=";
-  var RECIBIR = "3510b3af-c7f1-4904-a86c-2bc85d468354";   // Web3Forms, pública: solo sirve para enviar
   var MESES = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"];
   var plazo = (function () {   // el lunes que viene; el panel manda el suyo
     var d = new Date();
@@ -27,9 +26,9 @@
   var nota = document.getElementById("nota");
   var pedir = document.getElementById("pedir");
   var hoja = document.getElementById("hoja");
-  var hojaFoto = document.getElementById("hoja-foto");
   var hojaTitulo = document.getElementById("hoja-titulo");
-  var hojaTexto = document.getElementById("hoja-texto");
+  var hojaAviso = document.getElementById("hoja-aviso");
+  var hojaMensaje = document.getElementById("hoja-mensaje");
   var hojaSi = document.getElementById("hoja-si");
   var hojaNo = document.getElementById("hoja-no");
   var REDUCIDO = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -38,9 +37,6 @@
   var porSlug = {};
   var abierto = null;        // el diseño de la ficha
   var clienta = null;        // { nombre, correo, diseno, web }, del panel
-  var pedido = "";           // el último diseño pedido por correo
-  var enviando = false;
-  var respaldo = false;      // el envío falló: el botón lleva a WhatsApp
   var scrollLista = 0;
   var desdeLista = false;    // la ficha se abrió desde la lista: volver es ir atrás
 
@@ -161,83 +157,37 @@
     pedir.setAttribute("aria-disabled", apagado ? "true" : "false");
   }
 
+  function mensaje(d) {
+    var quien = clienta && clienta.nombre ? "Hola, soy " + clienta.nombre + "." : "Hola.";
+    return quien + " Quiero pasar mi web al diseño " + d.nombre + ".";
+  }
+
   function pintarPedir() {
     var d = abierto;
     if (!d) return;
-    var web = clienta && clienta.web ? " (" + clienta.web + ")" : "";
-    pedir.href = WHATSAPP + encodeURIComponent("Hola, he visto vuestra colección privada en el panel y quiero el diseño «" + d.nombre + "» para mi web" + web + ".");
-    if (enviando) return;
-    respaldo = false;
+    pedir.href = WHATSAPP + encodeURIComponent(mensaje(d));
     if (esSuyo(d)) rotular("El tuyo", "Es el diseño de tu web", true, true);
-    else if (d.slug === pedido) rotular("Pedido", "Diseño pedido", true, true);
     else rotular("Pedir", "Pedir el diseño " + d.nombre, false, false);
   }
 
   function abrirHoja(d) {
-    if (typeof hoja.showModal !== "function") { mandarPedido(d); return; }
-    hojaFoto.src = dondeEsta(d.tarjeta.src);
-    hojaTitulo.textContent = "¿Pasamos tu web a " + d.nombre + "?";
-    hojaTexto.textContent = "Te la preparamos nosotros " + plazo + ", con tus textos y tus fotos. Es tu cambio de diseño de este mes.";
-    hojaSi.textContent = "Pedir " + d.nombre;
+    hojaTitulo.textContent = "Pedir " + d.nombre + " por WhatsApp";
+    hojaAviso.textContent = "Es tu cambio de diseño de este mes. Te la preparamos nosotros " + plazo + ", con tus textos y tus fotos.";
+    hojaMensaje.textContent = mensaje(d);
+    hojaSi.href = pedir.href;
     hoja.showModal();
   }
 
   hojaSi.addEventListener("click", function () {
-    hoja.close();
-    if (abierto) mandarPedido(abierto);
+    decirNota("Abriendo WhatsApp con el mensaje escrito.");
+    setTimeout(function () { if (hoja.open) hoja.close(); }, 250);
   });
   hojaNo.addEventListener("click", function () { hoja.close(); });
   hoja.addEventListener("click", function (e) { if (e.target === hoja) hoja.close(); });   // fuera de la caja
 
-  function mandarPedido(d) {
-    var antes = clienta.diseno || "(sin elegir)";
-    enviando = true;
-    rotular("Enviando…", "Enviando el pedido", false, true);
-    var controlador = window.AbortController ? new AbortController() : null;
-    var reloj = controlador ? setTimeout(function () { controlador.abort(); }, 12000) : 0;
-    fetch("https://api.web3forms.com/submit", {
-      method: "POST",
-      headers: { "Content-Type": "application/json", "Accept": "application/json" },
-      body: JSON.stringify({
-        access_key: RECIBIR,
-        subject: "Diseño: " + (clienta.nombre || clienta.correo) + " quiere " + d.nombre,
-        from_name: "hermanosmason.es",
-        Clienta: clienta.nombre || "(sin nombre)",
-        Correo: clienta.correo,
-        Web: clienta.web || "(sin web)",
-        "Diseño pedido": d.nombre + " (" + d.slug + ")",
-        "Diseño de ahora": antes,
-        Plazo: "Le hemos dicho que lo tiene " + plazo,
-        Ojo: "Un cambio de diseño al mes: mirar si ya ha pedido otro este mes",
-        Enviado: new Date().toISOString()
-      }),
-      signal: controlador ? controlador.signal : undefined
-    }).then(function (respuesta) {
-      return respuesta.json().then(
-        function (json) { return respuesta.ok && !!(json && json.success); },
-        function () { return respuesta.ok; }
-      );
-    }).then(function (bien) {
-      if (!bien) throw new Error("Web3Forms no lo ha aceptado");
-      pedido = d.slug;
-    }).catch(function () {
-      respaldo = true;
-    }).then(function () {
-      clearTimeout(reloj);
-      enviando = false;
-      if (respaldo && abierto === d) {
-        rotular("Pedir por WhatsApp", "No ha salido: pedir por WhatsApp", false, false);
-        decirNota("No ha salido. Pídelo por WhatsApp.");
-      } else {
-        pintarPedir();
-        if (pedido === d.slug) decirNota("Pedido. Te la preparamos " + plazo + ", con tus textos y tus fotos.");
-      }
-    });
-  }
-
   pedir.addEventListener("click", function (e) {
     if (pedir.getAttribute("aria-disabled") === "true") { e.preventDefault(); return; }
-    if (respaldo || !clienta || !window.fetch) return;   // sigue el enlace: WhatsApp
+    if (typeof hoja.showModal !== "function") return;   // sigue el enlace: WhatsApp
     e.preventDefault();
     abrirHoja(abierto);
   });
@@ -262,7 +212,6 @@
       cambiar(function () {
         document.body.classList.toggle("en-ficha", !!d);
         if (d) {
-          respaldo = false;
           nombre.textContent = d.nombre;
           decirNota("");
           pintarCapturas(d);
