@@ -11,6 +11,7 @@
         "ancho": 800,
         "alto": 500
       },
+      "vivo": "cacao/vivo/",
       "paginas": [
         {
           "nombre": "Inicio",

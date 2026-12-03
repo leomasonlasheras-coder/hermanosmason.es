@@ -1,0 +1,1115 @@
+/* Cacao · diseño de la galería de Hermanos Mason
+   Dos tintas (cacao y mantequilla) que se turnan el fondo por bloques.
+   Anton para la mayúscula, Playfair para la voz (cursiva) y el texto (redonda).
+   La firma: la cursiva muerde la mayúscula y la mayúscula muerde la foto,
+   separadas por un hueco del color del fondo (.muerde). */
+
+@font-face {
+  font-family: "Anton";
+  src: url(../fonts/anton.woff2) format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Playfair";
+  src: url(../fonts/playfair.woff2) format("woff2");
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Playfair";
+  src: url(../fonts/playfair-italic.woff2) format("woff2");
+  font-style: italic;
+  font-weight: 400 600;
+  font-display: swap;
+}
+
+:root {
+  --cacao: #624034;
+  --mantequilla: #FDFBCE;
+  --mayus: "Anton", Impact, "Arial Narrow", sans-serif;
+  --serifa: "Playfair", Georgia, "Times New Roman", serif;
+  --margen: clamp(16px, 4vw, 56px);
+  --hueco: clamp(16px, 2.4vw, 40px);
+  --maximo: 1440px;
+  --expo: cubic-bezier(.16, 1, .3, 1);
+  --alto-cabecera: 76px;
+
+  /* Por defecto, mantequilla; cada bloque elige su tono. */
+  --fondo: var(--mantequilla);
+  --tinta: var(--cacao);
+  --tinta-suave: color-mix(in oklab, var(--cacao) 84%, var(--mantequilla));
+  --raya: color-mix(in oklab, var(--cacao) 28%, var(--mantequilla));
+}
+
+.tono-cacao {
+  --fondo: var(--cacao);
+  --tinta: var(--mantequilla);
+  --tinta-suave: color-mix(in oklab, var(--mantequilla) 84%, var(--cacao));
+  --raya: color-mix(in oklab, var(--mantequilla) 30%, var(--cacao));
+  background: var(--fondo);
+  color: var(--tinta);
+}
+.tono-mantequilla {
+  --fondo: var(--mantequilla);
+  --tinta: var(--cacao);
+  --tinta-suave: color-mix(in oklab, var(--cacao) 84%, var(--mantequilla));
+  --raya: color-mix(in oklab, var(--cacao) 28%, var(--mantequilla));
+  background: var(--fondo);
+  color: var(--tinta);
+}
+
+/* ---------- Base ---------- */
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scroll-padding-top: calc(var(--alto-cabecera) + 16px);
+  scrollbar-color: var(--cacao) var(--mantequilla);
+  background: var(--mantequilla);
+}
+
+body {
+  margin: 0;
+  background: var(--fondo);
+  color: var(--tinta);
+  font-family: var(--serifa);
+  font-size: 1.0625rem;
+  line-height: 1.55;
+  font-optical-sizing: auto;
+  font-kerning: normal;
+  /* Cifras de caja alta: la muestra va a ceros, y con las de estilo antiguo de
+     Playfair "000" se leía "ooo". */
+  font-variant-numeric: lining-nums;
+  caret-color: var(--cacao);
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection { background: var(--tinta); color: var(--fondo); }
+
+img { display: block; max-width: 100%; height: auto; }
+picture { display: block; }
+figure { margin: 0; }
+
+a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: .22em; }
+
+:focus-visible {
+  outline: 3px solid var(--tinta);
+  outline-offset: 4px;
+  border-radius: 2px;
+}
+
+p { margin: 0; }
+
+.saltar {
+  position: absolute;
+  left: var(--margen);
+  top: -100px;
+  z-index: 100;
+  padding: .7em 1.2em;
+  background: var(--mantequilla);
+  color: var(--cacao);
+  font: 400 15px/1 var(--mayus);
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  border-radius: 999px;
+}
+.saltar:focus { top: 12px; }
+
+/* ---------- La mordida: hueco del color del fondo alrededor de la letra ----------
+   Un trazo del color del fondo pintado detrás del relleno (paint-order), así la
+   cursiva corta la mayúscula sin mezclarse con ella. */
+
+.muerde {
+  --r: max(.06em, 2.5px);
+  -webkit-text-stroke: calc(var(--r) * 2) var(--fondo);
+  paint-order: stroke fill;
+}
+
+/* ---------- Rótulos: cursiva + mayúscula ---------- */
+
+.rotulo {
+  margin: 0;
+  font-weight: 400;
+}
+.rotulo__mayus {
+  display: block;
+  font-family: var(--mayus);
+  font-size: var(--s);
+  line-height: .86;
+  letter-spacing: -.004em;
+  text-transform: uppercase;
+}
+.rotulo__cursiva {
+  display: block;
+  position: relative;
+  z-index: 2;
+  width: fit-content;
+  font-family: var(--serifa);
+  font-style: italic;
+  font-weight: 500;
+  font-variation-settings: "opsz" 144;
+  line-height: 1;
+}
+
+/* ---------- Botones y enlaces ---------- */
+
+.boton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: .85em 1.5em .8em;
+  border-radius: 999px;
+  font: 400 16px/1 var(--mayus);
+  letter-spacing: .07em;
+  text-transform: uppercase;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color .25s var(--expo), color .25s var(--expo), box-shadow .25s var(--expo);
+}
+.boton--claro {
+  background: var(--mantequilla);
+  color: var(--cacao);
+}
+.boton--claro:hover {
+  background: transparent;
+  color: var(--mantequilla);
+  box-shadow: inset 0 0 0 2px var(--mantequilla);
+}
+.boton--oscuro {
+  background: var(--cacao);
+  color: var(--mantequilla);
+}
+.boton--oscuro:hover {
+  background: transparent;
+  color: var(--cacao);
+  box-shadow: inset 0 0 0 2px var(--cacao);
+}
+
+.enlace {
+  display: inline-flex;
+  align-items: baseline;
+  gap: .45em;
+  font-style: italic;
+  font-weight: 500;
+  font-size: 1.25rem;
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: .28em;
+}
+.enlace::after {
+  content: "";
+  width: .9em;
+  height: .55em;
+  background: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 11'%3E%3Cpath d='M0 5.5h16M11.5 1l4.5 4.5-4.5 4.5' fill='none' stroke='black' stroke-width='1.6'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 11'%3E%3Cpath d='M0 5.5h16M11.5 1l4.5 4.5-4.5 4.5' fill='none' stroke='black' stroke-width='1.6'/%3E%3C/svg%3E") center / contain no-repeat;
+  transition: transform .3s var(--expo);
+}
+.enlace:hover { text-decoration-thickness: 2.5px; }
+.enlace:hover::after { transform: translateX(.2em); }
+
+/* ---------- Cabecera ---------- */
+
+.cabecera {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  gap: clamp(16px, 3vw, 48px);
+  min-height: var(--alto-cabecera);
+  padding: 10px max(var(--margen), (100% - var(--maximo)) / 2);
+  border-bottom: 1px solid var(--raya);
+}
+
+.logo {
+  display: grid;
+  justify-items: start;
+  text-decoration: none;
+  line-height: 1;
+  margin-right: auto;
+}
+.logo__nombre {
+  position: relative;
+  z-index: 1;
+  font-style: italic;
+  font-weight: 500;
+  font-size: 34px;
+  font-variation-settings: "opsz" 60;
+  line-height: .9;
+}
+.logo__tipo {
+  margin-top: -.15em;
+  padding-left: .15em;
+  font: 400 11px/1 var(--mayus);
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--tinta-suave);
+}
+
+.cabecera__nav ul {
+  display: flex;
+  gap: clamp(14px, 2.2vw, 34px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.cabecera__nav a {
+  font-style: italic;
+  font-size: 1.1875rem;
+  text-decoration: none;
+  background: linear-gradient(currentColor, currentColor) 0 100% / 0 1.5px no-repeat;
+  padding-bottom: 2px;
+  transition: background-size .35s var(--expo);
+}
+.cabecera__nav a:hover { background-size: 100% 1.5px; }
+.cabecera__menu-pie { display: none; }
+
+.cabecera__menu {
+  display: none;
+  min-height: 44px;
+  padding: .7em 1.2em .65em;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--tinta);
+  box-shadow: inset 0 0 0 1.5px var(--tinta);
+  font: 400 15px/1 var(--mayus);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+/* ---------- Portada ---------- */
+
+.portada {
+  container: bloque / inline-size;
+  padding: clamp(14px, 2.2vw, 30px) max(var(--margen), (100% - var(--maximo)) / 2) clamp(40px, 6vw, 88px);
+  overflow: clip;
+}
+.portada__marco {
+  --s: calc(100cqi / 4.26); /* TU NOMBRE, 4,201 em en Anton, más 0,06 */
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--hueco);
+}
+/* El nombre pasa por encima de la foto, con su contorno: si la foto le cortaba el
+   pie, NOMBRE se leía NOMRRF (la regla de los pies). */
+.rotulo--portada {
+  position: relative;
+  z-index: 2;
+  grid-column: 1 / -1;
+  grid-row: 1;
+}
+.rotulo--portada .rotulo__cursiva--arriba {
+  font-size: calc(var(--s) * .58);
+  margin-bottom: -.5em;
+  padding-left: .03em;
+  text-transform: lowercase;
+}
+/* El nombre manda: "Tu oficio en tu ciudad" va debajo, más pequeña, y cabe a la
+   izquierda de la foto (41cqi); si el de la clienta es más largo, pasa a dos líneas. */
+.rotulo--portada .rotulo__cursiva--abajo {
+  font-size: calc(var(--s) * .2);
+  max-width: 41cqi;
+  margin-top: -.56em;
+  padding-left: .12em;
+}
+
+.portada__texto {
+  grid-column: 1 / 6;
+  grid-row: 2;
+  display: grid;
+  align-content: start;
+  gap: clamp(20px, 2.4vw, 32px);
+  padding-top: clamp(18px, 2.4vw, 34px);
+  padding-right: 1em;
+}
+.portada__subtitulo {
+  max-width: 34ch;
+  font-size: clamp(1.0625rem, .9rem + .5vw, 1.375rem);
+  line-height: 1.5;
+  color: var(--tinta-suave);
+}
+.acciones {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 28px;
+}
+
+.portada__foto {
+  grid-column: 6 / -1;
+  grid-row: 2;
+  position: relative;
+  z-index: 1;
+  margin-top: calc(var(--s) * -.22);
+}
+.portada__foto img {
+  width: 100%;
+  aspect-ratio: 5 / 4;
+  object-fit: cover;
+  object-position: 84% 50%;
+  box-shadow: 0 0 0 clamp(8px, 1vw, 14px) var(--fondo);
+}
+
+@container bloque (max-width: 699px) {
+  .portada__marco {
+    --s: calc(100cqi / 3.16); /* NOMBRE, 3,097 em, más 0,06: TU y NOMBRE en dos líneas */
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .rotulo--portada .rotulo__cursiva--arriba {
+    font-size: calc(var(--s) * .52);
+    margin-bottom: -.46em;
+  }
+  .rotulo--portada .rotulo__cursiva--abajo {
+    font-size: calc(var(--s) * .34);
+    max-width: none;
+  }
+  /* Aquí la foto va debajo y no toca el nombre: sin contorno, que NOMBRE mordía el
+     pie de TU. */
+  .rotulo--portada .rotulo__mayus { --r: 0px; line-height: .93; } /* aire entre TU y NOMBRE */
+  .portada__texto {
+    grid-column: 1;
+    gap: 22px;
+    padding-right: 0;
+  }
+  .portada__foto {
+    grid-column: 1;
+    grid-row: 3;
+    margin: 32px calc(var(--margen) * -1) 0;
+  }
+  .portada__foto img {
+    aspect-ratio: 1 / 1;
+    object-position: 50% 96%;
+    box-shadow: none;
+  }
+}
+
+/* ---------- Tira de reseñas: entre la portada y los servicios ----------
+   No es una sección: en la galería sale en la captura de la portada. */
+
+.tira {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 24px clamp(32px, 4vw, 72px);
+  padding: clamp(28px, 3.4vw, 48px) max(var(--margen), (100% - var(--maximo)) / 2);
+  border-bottom: 1.5px solid var(--tinta);
+}
+/* El sello de Google (regla 12 de la galería): la G en sus colores, sin tocar, es
+   lo único que se sale de las dos tintas. */
+.tira__sello { display: grid; justify-items: start; gap: 14px; }
+.tira__marca {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font: 400 17px / 1 var(--mayus);
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+.tira__g { width: 34px; height: 34px; flex: none; }
+.tira__nota {
+  display: flex;
+  align-items: flex-end;
+  gap: 12px;
+}
+.tira__media { font: 400 clamp(56px, 5.6vw, 84px) / .8 var(--mayus); }
+.tira__nota .estrellas { width: clamp(72px, 6.4vw, 96px); margin-bottom: .1em; }
+.tira__total { font-style: italic; font-size: .9375rem; color: var(--tinta-suave); }
+.tira__total a { color: var(--tinta); }
+.tira__g-chica { width: 16px; height: 16px; flex: none; align-self: center; }
+.estrellas { display: block; height: auto; fill: currentColor; }
+.tira__lista {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--hueco);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.tira__resena { padding-left: var(--hueco); border-left: 1px solid var(--raya); }
+.tira__resena blockquote {
+  margin: 0;
+  font-style: italic;
+  font-size: clamp(1.0625rem, 1rem + .3vw, 1.25rem);
+  line-height: 1.38;
+}
+.tira__resena blockquote p::before { content: "«"; }
+.tira__resena blockquote p::after { content: "»"; }
+.tira__autora {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 10px;
+  margin-top: 10px;
+  font: 400 13px / 1 var(--mayus);
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+.tira__fecha { font: italic 400 .875rem / 1 var(--serifa); letter-spacing: 0; text-transform: none; color: var(--tinta-suave); }
+
+/* En el móvil, las reseñas se deslizan de lado. */
+@media (max-width: 760px) {
+  .tira { grid-template-columns: minmax(0, 1fr); }
+  .tira__lista {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: 82%;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+  .tira__resena { scroll-snap-align: start; }
+}
+
+/* ---------- Servicios destacados ---------- */
+
+.servicios {
+  container: bloque / inline-size;
+  padding: clamp(72px, 10vw, 150px) max(var(--margen), (100% - var(--maximo)) / 2);
+}
+.servicios__cabeza {
+  --s: clamp(88px, 13cqi, 196px);
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--hueco);
+  align-items: end;
+}
+.rotulo--servicios {
+  grid-column: 1 / 8;
+}
+.rotulo--servicios .rotulo__cursiva {
+  font-size: calc(var(--s) * .44);
+  margin-bottom: -.42em;
+  padding-left: .04em;
+}
+.servicios__entrada {
+  grid-column: 8 / -1;
+  display: grid;
+  gap: 18px;
+  justify-items: start;
+  padding-bottom: .4em;
+}
+.servicios__entrada p {
+  max-width: 36ch;
+  font-size: 1.1875rem;
+  color: var(--tinta-suave);
+}
+
+.servicios__lista {
+  --escalon: clamp(40px, 7cqi, 112px);
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  column-gap: clamp(20px, 3.4cqi, 56px);
+  row-gap: clamp(56px, 7cqi, 110px);
+  margin: clamp(56px, 7cqi, 104px) 0 0;
+  padding: 0 0 var(--escalon);
+  list-style: none;
+}
+.servicio:nth-child(3n + 2) {
+  margin-top: var(--escalon);
+  margin-bottom: calc(var(--escalon) * -1);
+}
+
+.servicio {
+  container: tarjeta / inline-size;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+.servicio__foto {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: 50% 45%;
+  transition: transform .6s var(--expo);
+}
+.servicio:hover .servicio__foto { transform: translateY(-6px); }
+
+.servicio__nombre {
+  --s: calc(100cqi / 4.75);
+  position: relative;
+  z-index: 1;
+  margin: calc(var(--s) * -.74) 0 0;
+  padding-left: .06em;
+  font-weight: 400;
+}
+.servicio__foto-enlace { display: block; }
+.servicio__nombre a {
+  display: block;
+  width: fit-content;
+  text-decoration: none;
+}
+.servicio__cursiva {
+  display: block;
+  width: fit-content;
+  position: relative;
+  z-index: 1;
+  font-style: italic;
+  font-weight: 500;
+  font-size: calc(var(--s) * .5);
+  font-variation-settings: "opsz" 72;
+  line-height: 1;
+  margin-bottom: -.4em;
+  padding-left: .06em;
+  --r: max(.09em, 3px);
+}
+.servicio__mayus {
+  display: block;
+  width: fit-content;
+  font: 400 var(--s) / .9 var(--mayus);
+  text-transform: uppercase;
+}
+
+.servicio__descripcion {
+  margin-top: 14px;
+  max-width: 34ch;
+  color: var(--tinta-suave);
+}
+
+.precio {
+  display: flex;
+  align-items: flex-start;
+  gap: .3em;
+  margin-top: 14px;
+}
+.precio__desde {
+  font-style: italic;
+  font-size: 1.125rem;
+  font-variation-settings: "opsz" 24;
+  margin-top: .25em;
+}
+.precio__cifra {
+  font: 400 2.5rem / .9 var(--mayus);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: .01em;
+}
+
+@container bloque (max-width: 699px) {
+  .servicios__cabeza {
+    --s: calc(100cqi / 3.05);
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 28px;
+  }
+  .rotulo--servicios,
+  .servicios__entrada { grid-column: 1; }
+  .servicios__entrada p { font-size: 1.0625rem; }
+  .servicios__lista {
+    --escalon: 56px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 14px;
+    row-gap: 44px;
+  }
+  .servicio:nth-child(3n + 2) { margin-top: 0; margin-bottom: 0; }
+  .servicio:nth-child(2n) {
+    margin-top: var(--escalon);
+    margin-bottom: calc(var(--escalon) * -1);
+  }
+  .servicio__nombre { margin-top: calc(var(--s) * -.5); }
+  /* Con la mayúscula pequeña, la cursiva solo roza: no tapa más de un quinto de la letra. */
+  .servicio__cursiva { font-size: max(18px, calc(var(--s) * .6)); margin-bottom: -.15em; --r: max(.05em, 2px); }
+  .servicio__descripcion { font-size: .9375rem; line-height: 1.45; }
+  .precio__desde { font-size: 1rem; }
+  .precio__cifra { font-size: 2rem; }
+}
+
+/* ---------- Bloques: medidas comunes ---------- */
+
+.bloque {
+  container: bloque / inline-size;
+  padding: clamp(72px, 10vw, 150px) max(var(--margen), (100% - var(--maximo)) / 2);
+}
+.rejilla {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--hueco);
+}
+
+/* Dos bloques seguidos del mismo tono se reparten el aire a medias: entre
+   uno y otro queda lo que quedaría dentro de un solo bloque. Así cada parte
+   de una página es su propio bloque (y su propia captura en la galería). */
+.bloque.junto-arriba { padding-top: clamp(36px, 5vw, 75px); }
+.bloque.junto-abajo { padding-bottom: clamp(36px, 5vw, 75px); }
+
+/* Rótulo que llena su ancho: --ancho es lo que mide la mayúscula en em (Anton);
+   --ancho-movil, lo que mide su palabra más larga; --parte, la fracción del ancho que
+   ocupa; --tope y --tope-movil, el tamaño máximo. Se calcula al escribir el texto. */
+.ajusta { --s: min(calc(100cqi * var(--parte, 1) / var(--ancho)), var(--tope, 9999px)); }
+@container bloque (max-width: 699px) {
+  .ajusta { --s: min(calc(100cqi / var(--ancho-movil, var(--ancho))), var(--tope-movil, 9999px)); }
+}
+.rotulo__cursiva { font-size: calc(var(--s) * var(--c, .44)); }
+.rotulo__cursiva--arriba { margin-bottom: -.46em; padding-left: .04em; }
+.rotulo__cursiva--abajo { margin-top: -.56em; padding-left: .1em; }
+.rotulo__cursiva--dcha { justify-self: end; margin-left: auto; padding-right: .04em; }
+
+/* Una foto que muerde: anillo del color del fondo para cortar la letra que tapa. */
+.anillo { box-shadow: 0 0 0 clamp(7px, .9vw, 13px) var(--fondo); }
+
+/* ---------- 5 · Resultados ---------- */
+
+.rotulo--resultados { display: grid; }
+.rotulo--resultados .rotulo__mayus { grid-row: 2; }
+.rotulo--resultados .rotulo__cursiva { --c: .5; grid-row: 1; }
+.resultados__lista {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--hueco);
+  align-items: start;
+  margin: calc(var(--s) * -.15) 0 0;
+  padding: 0;
+  list-style: none;
+}
+/* Aquí la mayúscula pasa por encima de las fotos, con su contorno: cortarla dejaba
+   pies de L y brazos de E a medias. */
+.rotulo--resultados { position: relative; z-index: 2; }
+.resultado { margin: 0; }
+.resultado:nth-child(2) { margin-top: clamp(28px, 5cqi, 76px); }
+.resultado:nth-child(3) { margin-top: clamp(10px, 1.5cqi, 24px); }
+.resultado:nth-child(4) { margin-top: clamp(40px, 7cqi, 104px); }
+.resultado img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
+.resultado figcaption {
+  margin-top: 14px;
+  font-style: italic;
+  font-size: .9375rem;
+  line-height: 1.4;
+  color: var(--tinta-suave);
+}
+.resultados__pie {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px 32px;
+  margin-top: clamp(40px, 5cqi, 72px);
+}
+.resultados__nota { max-width: 46ch; font-size: .9375rem; color: var(--tinta-suave); }
+
+@container bloque (max-width: 699px) {
+  .resultados__lista { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 28px; margin-top: 28px; }
+  /* "de aquí" baja a morder SALEN por abajo: arriba caía sobre la tilde de la Í. */
+  .rotulo--resultados .rotulo__cursiva { grid-row: 3; margin: -.44em 0 0; }
+  .resultado:nth-child(n) { margin-top: 0; }
+  .resultado:nth-child(even) { margin-top: 40px; }
+}
+
+/* ---------- 6 · Equipo ---------- */
+
+.equipo { --s: clamp(80px, 12cqi, 180px); }
+.equipo__cabeza { align-items: end; }
+.equipo .rotulo { grid-column: 1 / 9; }
+.equipo .rotulo .rotulo__cursiva { --c: .46; }
+.equipo__cabeza .enlace { grid-column: 9 / -1; justify-self: end; margin-bottom: .6em; }
+/* EQUIPO pasa por encima de la foto de grupo, con su contorno, como RESULTADOS sobre
+   sus fotos: cortarle el pie dejaba la palabra a medias. El solape sale del tamaño de
+   su .ajusta (parte 0,55 y 2,624 em). */
+.equipo .rotulo { position: relative; z-index: 2; }
+.equipo__foto { position: relative; z-index: 1; margin-top: calc(100cqi * .55 / 2.624 * -.17); }
+.equipo__foto img { width: 100%; aspect-ratio: 16 / 8; object-fit: cover; object-position: 50% 32%; }
+.equipo__personas {
+  --n: clamp(52px, 7.4cqi, 112px);
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  column-gap: var(--hueco);
+  margin: calc(var(--n) * -.55) 0 0;
+  padding: 0;
+  list-style: none;
+  text-align: center;
+}
+.persona:nth-child(1) { grid-column: 2; grid-row: 1; }
+.persona:nth-child(2) { grid-column: 1; grid-row: 1; }
+.persona:nth-child(3) { grid-column: 3; grid-row: 1; }
+.persona__nombre {
+  width: fit-content;
+  margin: 0 auto;
+  font: 400 var(--n) / .86 var(--mayus);
+  text-transform: uppercase;
+}
+.persona__especialidad { margin-top: 14px; font-style: italic; font-size: 1.25rem; }
+.persona__formacion {
+  max-width: 30ch;
+  margin: 6px auto 0;
+  font-size: .9375rem;
+  color: var(--tinta-suave);
+}
+
+@container bloque (max-width: 699px) {
+  .equipo { --s: calc(100cqi / 3.6); }
+  .equipo__cabeza { row-gap: 20px; }
+  .equipo .rotulo, .equipo__cabeza .enlace { grid-column: 1 / -1; justify-self: start; }
+  .equipo__foto { margin: calc(100cqi / 2.624 * -.17) calc(var(--margen) * -1) 0; }
+  .equipo__foto img { aspect-ratio: 4 / 3; }
+  .equipo__personas {
+    --n: calc(100cqi / 4.4);
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 32px;
+    text-align: left;
+  }
+  .persona:nth-child(n) { grid-column: 1; grid-row: auto; }
+  .persona__nombre, .persona__formacion { margin-inline: 0; }
+}
+
+/* ---------- 9 · Preguntas ---------- */
+
+.preguntas { --s: clamp(64px, 7.6cqi, 112px); }
+.preguntas__marco { align-items: start; }
+.preguntas .rotulo { grid-column: 1 / 6; }
+.preguntas .rotulo .rotulo__cursiva { --c: .5; }
+.preguntas__lista { grid-column: 7 / -1; border-top: 1.5px solid var(--tinta); }
+.pregunta { border-bottom: 1px solid var(--raya); }
+.pregunta summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 24px;
+  padding: 22px 0;
+  font-size: clamp(1.1875rem, 1rem + .5vw, 1.4375rem);
+  font-weight: 500;
+  line-height: 1.3;
+  list-style: none;
+  cursor: pointer;
+}
+.pregunta summary::-webkit-details-marker { display: none; }
+.pregunta summary::after {
+  content: "";
+  flex: none;
+  width: 18px;
+  height: 18px;
+  background: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M9 1v16M1 9h16' stroke='black' stroke-width='1.8'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M9 1v16M1 9h16' stroke='black' stroke-width='1.8'/%3E%3C/svg%3E") center / contain no-repeat;
+  transition: transform .35s var(--expo);
+}
+.pregunta[open] summary::after { transform: rotate(45deg); }
+.pregunta summary:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .25em; }
+.pregunta p { max-width: 58ch; padding: 0 0 24px; color: var(--tinta-suave); }
+
+@container bloque (max-width: 699px) {
+  .preguntas { --s: calc(100cqi / 5.3); }
+  .preguntas .rotulo, .preguntas__lista { grid-column: 1 / -1; }
+  .preguntas__lista { margin-top: 36px; }
+}
+
+/* ---------- Contacto y ubicación (el cierre de antes) ---------- */
+
+.cierre { --s: calc(100cqi * .62 / 2.14); }
+.cierre__marco { align-items: end; }
+.cierre .rotulo { grid-column: 1 / 9; grid-row: 1; }
+.cierre .rotulo .rotulo__cursiva { --c: .3; }
+.cierre__foto { grid-column: 8 / -1; grid-row: 1; position: relative; z-index: 1; margin-bottom: calc(var(--s) * .12); }
+.cierre__foto img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: 50% 60%; }
+.cierre__datos {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--hueco);
+  row-gap: 32px;
+  margin-top: clamp(48px, 6cqi, 88px);
+  padding-top: clamp(28px, 3cqi, 40px);
+  border-top: 1px solid var(--raya);
+}
+.cierre__llamada { grid-column: 1 / 6; display: grid; gap: 24px; justify-items: start; }
+.cierre__llamada p { max-width: 34ch; font-size: 1.1875rem; color: var(--tinta-suave); }
+.cierre__direccion { grid-column: 7 / 10; }
+.cierre__horario { grid-column: 10 / -1; }
+.dato__titulo {
+  margin: 0 0 10px;
+  font: 400 14px / 1 var(--mayus);
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+.dato p + p, .dato p + .enlace { margin-top: 8px; }
+.dato .enlace { font-size: 1.0625rem; margin-top: 14px; }
+.boton--borde {
+  background: transparent;
+  color: var(--tinta);
+  box-shadow: inset 0 0 0 1.5px var(--tinta);
+}
+.boton--borde:hover { background: var(--tinta); color: var(--fondo); }
+
+@container bloque (max-width: 699px) {
+  .cierre { --s: calc(100cqi / 2.2); }
+  .cierre .rotulo, .cierre__foto, .cierre__llamada, .cierre__direccion, .cierre__horario { grid-column: 1 / -1; }
+  .cierre__foto { grid-row: 2; margin: calc(var(--s) * -.1) 0 0 18%; }
+}
+
+/* El bloque de contacto: dónde, horario y contacto en tres columnas. */
+.contacto .cierre__datos > .dato:nth-child(1) { grid-column: 1 / 5; }
+.contacto .cierre__datos > .dato:nth-child(2) { grid-column: 5 / 9; }
+.contacto .cierre__datos > .dato:nth-child(3) { grid-column: 9 / -1; }
+.contacto .dato p { font-size: 1.125rem; }
+
+@container bloque (max-width: 699px) {
+  .contacto .cierre__datos > .dato:nth-child(n) { grid-column: 1 / -1; }
+  /* Aquí la foto va debajo de ESTAMOS sin morderla: una palabra sola se leía a medias. */
+  .contacto .cierre__foto { margin-top: 18px; }
+}
+
+/* ---------- Reservar cita ---------- */
+
+.reservar__marco { align-items: end; }
+.reservar .rotulo { grid-column: 1 / 8; }
+.reservar .rotulo .rotulo__cursiva { --c: .3; }
+.reservar__llamada {
+  grid-column: 8 / -1;
+  display: grid;
+  gap: 24px;
+  justify-items: start;
+  padding-bottom: calc(var(--s) * .1);
+}
+.reservar__llamada p { max-width: 34ch; font-size: 1.1875rem; color: var(--tinta-suave); }
+
+@container bloque (max-width: 699px) {
+  .reservar .rotulo, .reservar__llamada { grid-column: 1 / -1; }
+  .reservar__llamada { margin-top: 28px; padding-bottom: 0; }
+}
+
+/* ---------- 11 · Pie ---------- */
+
+.pie {
+  container: bloque / inline-size;
+  padding: clamp(56px, 7vw, 104px) max(var(--margen), (100% - var(--maximo)) / 2) 28px;
+  border-top: 1px solid var(--raya);
+}
+.pie__columnas { row-gap: 32px; }
+.pie__columnas .dato { grid-column: span 4; }
+.pie__columnas .dato:first-child { grid-column: span 6; }
+.pie__columnas .dato p, .pie__columnas .dato a { font-size: 1rem; }
+.pie__redes { display: flex; gap: 18px; }
+.pie__marca {
+  display: grid;
+  margin: clamp(48px, 6cqi, 88px) 0 0;
+  font-weight: 400;
+  line-height: 1;
+}
+.pie__marca .rotulo__mayus { grid-row: 2; }
+.pie__marca .rotulo__cursiva { --c: .2; grid-row: 1; }
+.pie__legal {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px 28px;
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px solid var(--raya);
+  font-size: .9375rem;
+  color: var(--tinta-suave);
+}
+.pie__legal ul { display: flex; flex-wrap: wrap; gap: 6px 22px; margin: 0; padding: 0; list-style: none; }
+.pie__muestra { flex-basis: 100%; font-style: italic; }
+
+@container bloque (max-width: 699px) {
+  .pie__columnas .dato, .pie__columnas .dato:first-child { grid-column: 1 / -1; }
+}
+
+/* ---------- Páginas interiores: cabeza ---------- */
+
+.cabeza-pagina {
+  container: bloque / inline-size;
+  padding: clamp(28px, 4vw, 56px) max(var(--margen), (100% - var(--maximo)) / 2) clamp(56px, 8vw, 112px);
+  overflow: clip;
+}
+.cabeza-pagina__marco { align-items: start; }
+.miga {
+  grid-column: 1 / -1;
+  margin-bottom: clamp(18px, 2cqi, 30px);
+  font-style: italic;
+  font-size: 1.0625rem;
+}
+.miga a { text-underline-offset: .25em; }
+.cabeza-pagina .rotulo { grid-column: 1 / -1; }
+.cabeza-pagina .rotulo .rotulo__cursiva--arriba { --c: .5; }
+.cabeza-pagina .rotulo .rotulo__cursiva--abajo { --c: .3; }
+.cabeza-pagina__texto {
+  grid-column: 1 / 6;
+  display: grid;
+  gap: 26px;
+  justify-items: start;
+  padding-top: clamp(20px, 2.6cqi, 36px);
+}
+.cabeza-pagina__texto p { max-width: 38ch; font-size: clamp(1.125rem, 1rem + .45vw, 1.375rem); color: var(--tinta-suave); }
+.cabeza-pagina__foto {
+  grid-column: 7 / -1;
+  position: relative;
+  z-index: 1;
+  margin-top: calc(var(--s) * -.13);
+}
+.cabeza-pagina__foto img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.cabeza-pagina--sola .cabeza-pagina__texto { grid-column: 1 / 8; }
+
+@container bloque (max-width: 699px) {
+  .cabeza-pagina__texto, .cabeza-pagina__foto, .cabeza-pagina--sola .cabeza-pagina__texto { grid-column: 1 / -1; }
+  .cabeza-pagina__foto { margin: 32px calc(var(--margen) * -1) 0; }
+  .cabeza-pagina__foto img { box-shadow: none; }
+}
+
+/* ---------- La carta de precios ---------- */
+
+.carta { margin: 0; padding: 0; list-style: none; border-top: 1.5px solid var(--tinta); }
+.carta li {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  padding: 16px 0 14px;
+  border-bottom: 1px solid var(--raya);
+}
+.carta__nombre { font-size: clamp(1.0625rem, 1rem + .3vw, 1.25rem); }
+.carta__puntos {
+  flex: 1;
+  min-width: 20px;
+  border-bottom: 2px dotted var(--raya);
+  transform: translateY(-.28em);
+}
+.carta__duracion { font-style: italic; color: var(--tinta-suave); white-space: nowrap; }
+.carta__precio {
+  min-width: 3.4em;
+  font: 400 1.75rem / 1 var(--mayus);
+  text-align: right;
+  white-space: nowrap;
+}
+.carta__antes { margin-left: .4em; font: italic 400 .9375rem / 1 var(--serifa); color: var(--tinta-suave); }
+/* Las formas de cobrar (punto 3 de la estructura común): "desde", por unidad, y
+   varios precios en una línea (según el largo o según quién lo haga). */
+.carta li { flex-wrap: wrap; }
+.carta__desde, .carta__unidad { font: italic 400 .9375rem / 1 var(--serifa); color: var(--tinta-suave); }
+.carta__desde { margin-right: .35em; }
+.carta__unidad { margin-left: .4em; }
+.carta__variantes {
+  flex-basis: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 6px 24px;
+  padding-top: 6px;
+}
+.carta__variante { display: inline-flex; align-items: baseline; gap: 8px; }
+.carta__talla { font-style: italic; color: var(--tinta-suave); }
+.carta__variante .carta__precio { min-width: 0; font-size: 1.5rem; }
+
+/* ---------- Servicios: la página con todos ---------- */
+
+.lista-servicios { display: grid; gap: clamp(80px, 10cqi, 150px); }
+.ficha-servicio {
+  --s: clamp(64px, 7.2cqi, 108px);
+  align-items: start;
+}
+.ficha-servicio__foto { grid-column: 1 / 5; }
+.ficha-servicio__foto img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
+.ficha-servicio__texto { grid-column: 6 / -1; display: grid; gap: 22px; justify-items: start; }
+.ficha-servicio:nth-child(even) .ficha-servicio__foto { grid-column: 9 / -1; grid-row: 1; }
+.ficha-servicio:nth-child(even) .ficha-servicio__texto { grid-column: 1 / 8; grid-row: 1; }
+.ficha-servicio .rotulo { margin-left: calc(var(--hueco) * -1 - var(--s) * .5); position: relative; z-index: 1; }
+.ficha-servicio:nth-child(even) .rotulo { margin-left: 0; }
+.ficha-servicio .rotulo a { text-decoration: none; }
+.ficha-servicio .rotulo .rotulo__cursiva { --c: .46; }
+.ficha-servicio__texto > p { max-width: 44ch; font-size: 1.1875rem; color: var(--tinta-suave); }
+.ficha-servicio .carta { width: 100%; }
+
+@container bloque (max-width: 699px) {
+  .ficha-servicio { --s: calc(100cqi / 4.8); }
+  .ficha-servicio__foto, .ficha-servicio__texto,
+  .ficha-servicio:nth-child(even) .ficha-servicio__foto,
+  .ficha-servicio:nth-child(even) .ficha-servicio__texto { grid-column: 1 / -1; grid-row: auto; }
+  .ficha-servicio .rotulo { margin: calc(var(--s) * -.7) 0 0; }
+  .ficha-servicio__foto img { aspect-ratio: 4 / 3; }
+}
+
+/* ---------- Legales ---------- */
+
+.legal { max-width: 68ch; }
+.legal h2 { margin: 40px 0 10px; font: 400 clamp(28px, 3cqi, 40px) / 1 var(--mayus); text-transform: uppercase; }
+.legal p { margin-top: 12px; }
+
+/* ---------- Reservar fijo en el móvil ---------- */
+
+.reservar-fijo { display: none; }
+
+@media (max-width: 899px) {
+  :root { --alto-cabecera: 64px; }
+  .cabecera { gap: 12px; }
+  .logo__nombre { font-size: 30px; }
+  .cabecera__reservar { display: none; }
+  .cabecera__menu { display: inline-flex; align-items: center; }
+
+  .cabecera__nav {
+    position: fixed;
+    inset: var(--alto-cabecera) 0 0;
+    z-index: 29;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 28px var(--margen) calc(96px + env(safe-area-inset-bottom));
+    background: var(--cacao);
+    color: var(--mantequilla);
+    visibility: hidden;
+    opacity: 0;
+    transition: opacity .3s var(--expo), visibility 0s linear .3s;
+  }
+  .menu-abierto .cabecera__nav {
+    visibility: visible;
+    opacity: 1;
+    transition: opacity .3s var(--expo);
+  }
+  .cabecera__nav ul { flex-direction: column; gap: 4px; }
+  .cabecera__nav a {
+    font: 400 clamp(44px, 14vw, 64px) / 1.05 var(--mayus);
+    text-transform: uppercase;
+    font-style: normal;
+  }
+  .cabecera__menu-pie {
+    display: block;
+    font-style: italic;
+    color: color-mix(in oklab, var(--mantequilla) 84%, var(--cacao));
+  }
+  .menu-abierto body { overflow: hidden; }
+
+  .reservar-fijo {
+    position: fixed;
+    inset: auto 0 0;
+    z-index: 40;
+    display: block;
+    padding: 10px var(--margen) calc(10px + env(safe-area-inset-bottom));
+    background: var(--mantequilla);
+    border-top: 1px solid color-mix(in oklab, var(--cacao) 22%, var(--mantequilla));
+  }
+  .reservar-fijo .boton { width: 100%; }
+  body { padding-bottom: calc(68px + env(safe-area-inset-bottom)); }
+}
+
+/* ---------- El momento: la mordida de la portada ----------
+   Solo con movimiento (el JS pone .con-movimiento); sin él, todo quieto y a la vista. */
+
+.con-movimiento .portada .rotulo__mayus {
+  animation: sube 1.15s var(--expo) both;
+}
+.con-movimiento .portada .rotulo__cursiva--arriba {
+  animation: cae 1s var(--expo) .38s both;
+}
+.con-movimiento .portada .rotulo__cursiva--abajo {
+  animation: cae 1s var(--expo) .5s both;
+}
+.con-movimiento .portada__foto {
+  animation: muerde 1.2s var(--expo) .2s both;
+}
+@keyframes sube {
+  from { clip-path: inset(100% -5% -5% -5%); transform: translateY(.18em); }
+  to { clip-path: inset(-5% -5% -5% -5%); transform: none; }
+}
+@keyframes cae {
+  from { opacity: 0; transform: translateY(-.22em); filter: blur(10px); }
+  to { opacity: 1; transform: none; filter: blur(0); }
+}
+@keyframes muerde {
+  from { transform: translateY(18%); opacity: 0; }
+  to { transform: none; opacity: 1; }
+}
