@@ -11,7 +11,7 @@
 <meta property="og:title" content="Tu nombre · Tu oficio en tu ciudad">
 <meta property="og:description" content="Web de muestra de Hermanos Mason: así quedaría tu web, con tus servicios, tus precios y tus fotos.">
 <meta property="og:url" content="https://dominio.es/">
-<meta property="og:image" content="https://dominio.es/img/hero-horizontal.webp">
+<meta property="og:image" content="https://dominio.es/img/portada-local-1920.webp">
 <meta name="theme-color" content="#624034">
 <link rel="preload" href="fonts/anton.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/playfair-italic.woff2" as="font" type="font/woff2" crossorigin>
@@ -24,7 +24,7 @@
   "name": "Tu nombre",
   "description": "Web de muestra de Hermanos Mason.",
   "url": "https://dominio.es/",
-  "image": "https://dominio.es/img/hero-horizontal.webp",
+  "image": "https://dominio.es/img/portada-local-1920.webp",
   "telephone": "+34600000000",
   "email": "hola@dominio.es",
   "address": {
@@ -63,6 +63,10 @@
 <main id="contenido">
 
   <section class="portada tono-cacao" data-nombre="Portada">
+    <picture class="portada__foto" data-pieza="portada-foto">
+      <source media="(max-aspect-ratio: 4/5)" srcset="img/portada-local-vertical-600.webp 600w, img/portada-local-vertical.webp 864w" sizes="100vw" width="864" height="1536">
+      <img src="img/portada-local-1920.webp" srcset="img/portada-local-960.webp 960w, img/portada-local-1920.webp 1920w, img/portada-local.webp 2560w" sizes="100vw" width="2560" height="1429" fetchpriority="high" alt="La recepción del salón: dos butacas de lino junto a la ventana, un ficus, un arco con cortina de lino y el mostrador de roble con ramas de olivo">
+    </picture>
     <div class="portada__marco">
       <h1 class="rotulo rotulo--portada">
         <span class="rotulo__mayus muerde" data-pieza="portada-nombre">Tu nombre</span>
@@ -75,11 +79,6 @@
           <a class="enlace" href="#servicios" data-pieza="portada-enlace">Ver precios</a>
         </p>
       </div>
-      <picture class="portada__foto" data-pieza="portada-foto">
-        <source media="(max-width: 699px)" srcset="img/hero-vertical-600.webp 600w, img/hero-vertical.webp 1200w" sizes="100vw" width="1200" height="1807">
-        <img src="img/hero-horizontal-960.webp" srcset="img/hero-horizontal-960.webp 960w, img/hero-horizontal.webp 1920w" sizes="58vw" width="1920" height="1086" fetchpriority="high"
-             alt="Una profesional aplica una mascarilla con pincel a una clienta tumbada en la camilla">
-      </picture>
     </div>
   </section>
 

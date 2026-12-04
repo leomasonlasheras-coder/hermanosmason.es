@@ -1,5 +1,5 @@
 {
-  "generado": "2026-12-03",
+  "generado": "2026-12-04",
   "disenos": [
     {
       "slug": "cacao",
@@ -44,12 +44,12 @@
               "ordenador": {
                 "src": "cacao/p1-ordenador-01-portada.webp",
                 "ancho": 1920,
-                "alto": 1728
+                "alto": 1547
               },
               "movil": {
                 "src": "cacao/p1-movil-01-portada.webp",
                 "ancho": 780,
-                "alto": 2436
+                "alto": 2122
               }
             },
             {
@@ -57,12 +57,12 @@
               "ordenador": {
                 "src": "cacao/p1-ordenador-02-servicios-destacados.webp",
                 "ancho": 1920,
-                "alto": 2904
+                "alto": 2903
               },
               "movil": {
                 "src": "cacao/p1-movil-02-servicios-destacados.webp",
                 "ancho": 780,
-                "alto": 3472
+                "alto": 3474
               }
             },
             {
@@ -70,7 +70,7 @@
               "ordenador": {
                 "src": "cacao/p1-ordenador-03-resultados.webp",
                 "ancho": 1920,
-                "alto": 1464
+                "alto": 1466
               },
               "movil": {
                 "src": "cacao/p1-movil-03-resultados.webp",
@@ -128,6 +128,139 @@
                 "src": "cacao/p1-movil-07-reservar-cita.webp",
                 "ancho": 780,
                 "alto": 2512
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "folio",
+      "nombre": "Folio",
+      "frase": "Una portada de libro, capítulos y los precios como un índice.",
+      "orden": 2,
+      "colores": [
+        {
+          "nombre": "Asfalto",
+          "hex": "#302F2C"
+        },
+        {
+          "nombre": "Papel",
+          "hex": "#EFEDE3"
+        }
+      ],
+      "letras": [
+        {
+          "nombre": "EB Garamond",
+          "uso": "Titulares y texto",
+          "archivo": "folio/vivo/fonts/garamond.woff2"
+        },
+        {
+          "nombre": "Inter",
+          "uso": "Botones y menú",
+          "archivo": "folio/vivo/fonts/inter.woff2"
+        }
+      ],
+      "tarjeta": {
+        "src": "folio/tarjeta.webp",
+        "ancho": 800,
+        "alto": 500
+      },
+      "vivo": "folio/vivo/",
+      "paginas": [
+        {
+          "nombre": "Inicio",
+          "ruta": "",
+          "secciones": [
+            {
+              "nombre": "Portada",
+              "ordenador": {
+                "src": "folio/p1-ordenador-01-portada.webp",
+                "ancho": 1920,
+                "alto": 1476
+              },
+              "movil": {
+                "src": "folio/p1-movil-01-portada.webp",
+                "ancho": 780,
+                "alto": 2116
+              }
+            },
+            {
+              "nombre": "Servicios destacados",
+              "ordenador": {
+                "src": "folio/p1-ordenador-02-servicios-destacados.webp",
+                "ancho": 1920,
+                "alto": 1661
+              },
+              "movil": {
+                "src": "folio/p1-movil-02-servicios-destacados.webp",
+                "ancho": 780,
+                "alto": 2522
+              }
+            },
+            {
+              "nombre": "Resultados",
+              "ordenador": {
+                "src": "folio/p1-ordenador-03-resultados.webp",
+                "ancho": 1920,
+                "alto": 1263
+              },
+              "movil": {
+                "src": "folio/p1-movil-03-resultados.webp",
+                "ancho": 780,
+                "alto": 1826
+              }
+            },
+            {
+              "nombre": "Equipo",
+              "ordenador": {
+                "src": "folio/p1-ordenador-04-equipo.webp",
+                "ancho": 1920,
+                "alto": 1388
+              },
+              "movil": {
+                "src": "folio/p1-movil-04-equipo.webp",
+                "ancho": 780,
+                "alto": 1738
+              }
+            },
+            {
+              "nombre": "Preguntas frecuentes",
+              "ordenador": {
+                "src": "folio/p1-ordenador-05-preguntas-frecuentes.webp",
+                "ancho": 1920,
+                "alto": 965
+              },
+              "movil": {
+                "src": "folio/p1-movil-05-preguntas-frecuentes.webp",
+                "ancho": 780,
+                "alto": 1510
+              }
+            },
+            {
+              "nombre": "Contacto y ubicación",
+              "ordenador": {
+                "src": "folio/p1-ordenador-06-contacto-y-ubicacion.webp",
+                "ancho": 1920,
+                "alto": 1166
+              },
+              "movil": {
+                "src": "folio/p1-movil-06-contacto-y-ubicacion.webp",
+                "ancho": 780,
+                "alto": 2074
+              }
+            },
+            {
+              "nombre": "Reservar cita",
+              "ordenador": {
+                "src": "folio/p1-ordenador-07-reservar-cita.webp",
+                "ancho": 1920,
+                "alto": 1724
+              },
+              "movil": {
+                "src": "folio/p1-movil-07-reservar-cita.webp",
+                "ancho": 780,
+                "alto": 2242
               }
             }
           ]
