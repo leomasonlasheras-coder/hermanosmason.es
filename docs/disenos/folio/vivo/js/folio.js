@@ -53,17 +53,21 @@
         /* Vuelve de escondida a lo alto: el fondo se quita antes de que se vea. */
         if (conFoto && raiz.classList.contains("cabecera-oculta")) {
           raiz.classList.add("cabecera-al-momento");
-          setTimeout(function () { raiz.classList.remove("cabecera-al-momento"); }, 500);
+          setTimeout(function () { raiz.classList.remove("cabecera-al-momento"); }, 700);
         }
         raiz.classList.remove("cabecera-oculta");
         raiz.classList.toggle("cabecera-sobre-foto", conFoto);
         antes = y;
         return;
       }
-      /* Al salir de lo alto bajando se esconde a la vez que pierde la foto, sin esperar
-         a los 8 px: así el CSS le pone el fondo cuando ya no se ve. */
+      /* El rebote del final en el iPhone (la página se pasa y vuelve) no cuenta: si no,
+         la cabecera salía y se iba de golpe. */
+      if (y > document.documentElement.scrollHeight - window.innerHeight) return;
+      /* Para cambiar de sentido hay que mover 20 px: los ajustes del dedo no la mueven.
+         Al salir de lo alto bajando se esconde a la vez que pierde la foto, sin esperar:
+         así el CSS le pone el fondo cuando ya no se ve. */
       var desdeArriba = enLoAlto(antes);
-      if (!desdeArriba && Math.abs(y - antes) < 8) return;
+      if (!desdeArriba && Math.abs(y - antes) < 20) return;
       var baja = y > antes;
       antes = y;
       if (!baja) raiz.classList.remove("cabecera-oculta");

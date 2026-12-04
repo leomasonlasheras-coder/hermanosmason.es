@@ -225,7 +225,11 @@ p { margin: 0; }
   min-height: var(--alto-cabecera);
   padding: 10px max(var(--margen), (100% - var(--maximo)) / 2);
   border-bottom: 1px solid var(--raya);
-  transition: transform .45s var(--expo), background-color .35s var(--expo), border-color .35s var(--expo);
+  /* Se desliza en .6s con una curva que arranca y frena despacio: con la de las
+     entradas (casi todo el recorrido al principio) parecía un salto en el iPhone. */
+  --cabecera-tiempo: .6s;
+  --cabecera-curva: cubic-bezier(.45, 0, .25, 1);
+  transition: transform var(--cabecera-tiempo) var(--cabecera-curva), background-color .35s var(--expo), border-color .35s var(--expo);
 }
 
 /* Regla 15 de la galería (js/cacao.js pone las clases): en lo alto, sobre la foto de
@@ -233,12 +237,12 @@ p { margin: 0; }
    con un transform, el menú fijo del móvil se colocaría respecto a ella. */
 .cabecera-oculta .cabecera {
   transform: translateY(-100%);
-  /* El fondo, cuando ya se ha ido (.45s): no se ve aparecer mientras sube. */
-  transition: transform .45s var(--expo), background-color 0s .45s, border-color 0s .45s;
+  /* El fondo, cuando ya se ha ido: no se ve aparecer mientras sube. */
+  transition: transform var(--cabecera-tiempo) var(--cabecera-curva), background-color 0s var(--cabecera-tiempo), border-color 0s var(--cabecera-tiempo);
 }
-.cabecera-oculta .cabecera * { transition-delay: .45s; }
+.cabecera-oculta .cabecera * { transition-delay: var(--cabecera-tiempo); }
 /* Vuelve de escondida a lo alto: el fondo se quita de golpe, antes de que se vea. */
-.cabecera-al-momento .cabecera { transition: transform .45s var(--expo); }
+.cabecera-al-momento .cabecera { transition: transform var(--cabecera-tiempo) var(--cabecera-curva); }
 .cabecera-al-momento .cabecera * { transition: none; }
 .cabecera-sobre-foto:not(.menu-abierto) .cabecera {
   background: transparent;
