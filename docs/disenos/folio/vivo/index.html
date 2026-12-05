@@ -17,6 +17,9 @@
 <link rel="preload" href="fonts/garamond-italic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/garamond.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/folio.css">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <script src="js/folio.js" defer></script>
 <script type="application/ld+json">
 {
@@ -35,7 +38,28 @@
     "addressLocality": "Tu ciudad",
     "addressCountry": "ES"
   },
-  "openingHours": ["Mo-Fr 00:00-00:00", "Sa 00:00-00:00"]
+  "geo": {
+    "@type": "GeoCoordinates",
+    "latitude": 0,
+    "longitude": 0
+  },
+  "hasMap": "https://www.google.com/maps",
+  "sameAs": ["https://www.instagram.com/", "https://www.google.com/maps"],
+  "priceRange": "00 € - 00 €",
+  "openingHoursSpecification": [
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+      "opens": "00:00",
+      "closes": "00:00"
+    },
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": "Saturday",
+      "opens": "00:00",
+      "closes": "00:00"
+    }
+  ]
 }
 </script>
 </head>
@@ -57,9 +81,9 @@
         <li><a href="./#equipo">Equipo</a></li>
         <li><a href="./#contacto">Contacto</a></li>
       </ul>
-      <p class="cabecera__menu-pie">Tu calle, 0 · 00000 Tu ciudad · 600 000 000</p>
+      <p class="cabecera__menu-pie"><a href="https://www.google.com/maps">Tu calle, 0 · 00000 Tu ciudad</a> <a href="tel:+34600000000">600 000 000</a></p>
     </nav>
-    <a class="boton boton--chico cabecera__reservar" href="#cita" data-pieza="reservar-enlace"><span data-pieza="reservar-texto">Reservar cita</span></a>
+    <a class="boton boton--chico cabecera__reservar" href="https://wa.me/34600000000?text=Hola%2C%20quiero%20pedir%20cita" data-pieza="reservar-enlace"><span data-pieza="reservar-texto">Reservar cita</span></a>
   </div>
 </header>
 
@@ -78,9 +102,10 @@
       <span class="filete" aria-hidden="true"></span>
       <p class="portada__subtitulo" data-pieza="portada-subtitulo">Dos líneas con lo que haces, dónde estás y por qué te eligen. Las escribimos nosotros con lo que nos cuentes.</p>
       <p class="acciones">
-        <a class="boton" href="#cita" data-pieza="portada-boton">Reservar cita</a>
+        <a class="boton" href="https://wa.me/34600000000?text=Hola%2C%20quiero%20pedir%20cita" data-pieza="portada-boton">Reservar cita</a>
         <a class="enlace" href="#servicios" data-pieza="portada-enlace">Ver precios</a>
       </p>
+      <p class="portada__direccion"><a href="https://www.google.com/maps"><svg class="icono-sitio" viewBox="0 0 16 20" width="16" height="20" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M8 0C3.6 0 0 3.4 0 7.7 0 13.4 8 20 8 20s8-6.6 8-12.3C16 3.4 12.4 0 8 0Zm0 10.7a3 3 0 1 1 0-6 3 3 0 0 1 0 6Z"/></svg><span data-pieza="portada-direccion">Tu calle, 0 · 00000 Tu ciudad</span></a></p>
     </div>
   </section>
 
@@ -117,42 +142,42 @@
       </div>
       <ol class="indice">
         <li class="indice__fila">
-          <img class="indice__foto" src="img/servicio-faciales-600.webp" srcset="img/servicio-faciales-600.webp 600w, img/servicio-faciales.webp 1200w" sizes="88px" width="1200" height="1807" data-pieza="servicio-1-foto" loading="lazy" alt="Una profesional retira el limpiador de la cara de una clienta con dos esponjas">
+          <img class="indice__foto" src="img/servicio-1-600.webp" srcset="img/servicio-1-600.webp 600w, img/servicio-1.webp 1200w" sizes="88px" width="1200" height="1807" data-pieza="servicio-1-foto" loading="lazy" alt="Una profesional retira el limpiador de la cara de una clienta con dos esponjas">
           <h3 class="indice__nombre" data-pieza="servicio-1-nombre"><a href="servicios/#servicio-uno" data-pieza="servicio-1-enlace">Servicio uno</a></h3>
           <span class="puntos" aria-hidden="true"></span>
           <p class="indice__precio" data-pieza="servicio-1-precio"><span class="desde">desde</span> 00 €</p>
           <p class="indice__descripcion" data-pieza="servicio-1-descripcion">Una frase que diga qué es y para quién.</p>
         </li>
         <li class="indice__fila">
-          <img class="indice__foto" src="img/servicio-corporales-600.webp" srcset="img/servicio-corporales-600.webp 600w, img/servicio-corporales.webp 1200w" sizes="88px" width="1200" height="1807" data-pieza="servicio-2-foto" loading="lazy" alt="Drenaje linfático en las piernas de una clienta tumbada en la camilla">
+          <img class="indice__foto" src="img/servicio-2-600.webp" srcset="img/servicio-2-600.webp 600w, img/servicio-2.webp 1200w" sizes="88px" width="1200" height="1807" data-pieza="servicio-2-foto" loading="lazy" alt="Drenaje linfático en las piernas de una clienta tumbada en la camilla">
           <h3 class="indice__nombre" data-pieza="servicio-2-nombre"><a href="servicios/#servicio-dos" data-pieza="servicio-2-enlace">Servicio dos</a></h3>
           <span class="puntos" aria-hidden="true"></span>
           <p class="indice__precio" data-pieza="servicio-2-precio">00 €</p>
           <p class="indice__descripcion" data-pieza="servicio-2-descripcion">Qué incluye, cuánto dura o qué lo hace distinto, en dos líneas como mucho.</p>
         </li>
         <li class="indice__fila">
-          <img class="indice__foto" src="img/servicio-unas-600.webp" srcset="img/servicio-unas-600.webp 600w, img/servicio-unas.webp 1200w" sizes="88px" width="1200" height="1807" data-pieza="servicio-3-foto" loading="lazy" alt="Una profesional lima las uñas de una clienta junto a la ventana">
+          <img class="indice__foto" src="img/servicio-3-600.webp" srcset="img/servicio-3-600.webp 600w, img/servicio-3.webp 1200w" sizes="88px" width="1200" height="1807" data-pieza="servicio-3-foto" loading="lazy" alt="Una profesional lima las uñas de una clienta junto a la ventana">
           <h3 class="indice__nombre" data-pieza="servicio-3-nombre"><a href="servicios/#servicio-con-nombre-largo" data-pieza="servicio-3-enlace">Servicio con nombre largo</a></h3>
           <span class="puntos" aria-hidden="true"></span>
           <p class="indice__precio" data-pieza="servicio-3-precio"><span class="desde">desde</span> 00 €</p>
           <p class="indice__descripcion" data-pieza="servicio-3-descripcion">Si el nombre es largo, la tarjeta crece.</p>
         </li>
         <li class="indice__fila">
-          <img class="indice__foto" src="img/servicio-depilacion-600.webp" srcset="img/servicio-depilacion-600.webp 600w, img/servicio-depilacion.webp 1200w" sizes="88px" width="1200" height="1807" data-pieza="servicio-4-foto" loading="lazy" alt="Cera tibia extendida con espátula en la pierna de una clienta">
+          <img class="indice__foto" src="img/servicio-4-600.webp" srcset="img/servicio-4-600.webp 600w, img/servicio-4.webp 1200w" sizes="88px" width="1200" height="1807" data-pieza="servicio-4-foto" loading="lazy" alt="Cera tibia extendida con espátula en la pierna de una clienta">
           <h3 class="indice__nombre" data-pieza="servicio-4-nombre"><a href="servicios/#servicio-cuatro" data-pieza="servicio-4-enlace">Servicio cuatro</a></h3>
           <span class="puntos" aria-hidden="true"></span>
           <p class="indice__precio" data-pieza="servicio-4-precio"><span class="desde">desde</span> 00 €</p>
           <p class="indice__descripcion" data-pieza="servicio-4-descripcion">Lo que más te piden.</p>
         </li>
         <li class="indice__fila">
-          <img class="indice__foto" src="img/servicio-cejas-pestanas-600.webp" srcset="img/servicio-cejas-pestanas-600.webp 600w, img/servicio-cejas-pestanas.webp 1200w" sizes="88px" width="1200" height="1807" data-pieza="servicio-5-foto" loading="lazy" alt="Una profesional peina hacia arriba las cejas de una clienta durante un laminado">
+          <img class="indice__foto" src="img/servicio-5-600.webp" srcset="img/servicio-5-600.webp 600w, img/servicio-5.webp 1200w" sizes="88px" width="1200" height="1807" data-pieza="servicio-5-foto" loading="lazy" alt="Una profesional peina hacia arriba las cejas de una clienta durante un laminado">
           <h3 class="indice__nombre" data-pieza="servicio-5-nombre"><a href="servicios/#servicio-cinco" data-pieza="servicio-5-enlace">Servicio cinco</a></h3>
           <span class="puntos" aria-hidden="true"></span>
           <p class="indice__precio" data-pieza="servicio-5-precio"><span class="desde">desde</span> 00 €</p>
           <p class="indice__descripcion" data-pieza="servicio-5-descripcion">Con su precio a la vista, aunque sea «desde».</p>
         </li>
         <li class="indice__fila">
-          <img class="indice__foto" src="img/servicio-masajes-600.webp" srcset="img/servicio-masajes-600.webp 600w, img/servicio-masajes.webp 1200w" sizes="88px" width="1200" height="1807" data-pieza="servicio-6-foto" loading="lazy" alt="Una profesional da un masaje de espalda con aceite a una clienta tumbada boca abajo">
+          <img class="indice__foto" src="img/servicio-6-600.webp" srcset="img/servicio-6-600.webp 600w, img/servicio-6.webp 1200w" sizes="88px" width="1200" height="1807" data-pieza="servicio-6-foto" loading="lazy" alt="Una profesional da un masaje de espalda con aceite a una clienta tumbada boca abajo">
           <h3 class="indice__nombre" data-pieza="servicio-6-nombre"><a href="servicios/#servicio-seis" data-pieza="servicio-6-enlace">Servicio seis</a></h3>
           <span class="puntos" aria-hidden="true"></span>
           <p class="indice__precio" data-pieza="servicio-6-precio"><span class="desde">desde</span> 00 €</p>
@@ -171,25 +196,25 @@
       <ol class="laminas">
         <li>
           <figure class="lamina">
-            <img src="img/resultado-piel-600.webp" srcset="img/resultado-piel-600.webp 600w, img/resultado-piel.webp 1200w" sizes="(min-width: 900px) 21vw, 44vw" width="1200" height="1807" data-pieza="resultado-1-foto" loading="lazy" alt="Mejilla y mandíbula de una clienta después de una limpieza facial, con la piel luminosa">
+            <img src="img/resultado-1-600.webp" srcset="img/resultado-1-600.webp 600w, img/resultado-1.webp 1200w" sizes="(min-width: 900px) 21vw, 44vw" width="1200" height="1807" data-pieza="resultado-1-foto" loading="lazy" alt="Mejilla y mandíbula de una clienta después de una limpieza facial, con la piel luminosa">
             <figcaption><span class="lamina__numero" aria-hidden="true">1</span> <span data-pieza="resultado-1-pie">Servicio uno</span></figcaption>
           </figure>
         </li>
         <li>
           <figure class="lamina">
-            <img src="img/resultado-cejas-600.webp" srcset="img/resultado-cejas-600.webp 600w, img/resultado-cejas.webp 1200w" sizes="(min-width: 900px) 21vw, 44vw" width="1200" height="1807" data-pieza="resultado-2-foto" loading="lazy" alt="Cejas laminadas, peinadas hacia arriba">
+            <img src="img/resultado-2-600.webp" srcset="img/resultado-2-600.webp 600w, img/resultado-2.webp 1200w" sizes="(min-width: 900px) 21vw, 44vw" width="1200" height="1807" data-pieza="resultado-2-foto" loading="lazy" alt="Cejas laminadas, peinadas hacia arriba">
             <figcaption><span class="lamina__numero" aria-hidden="true">2</span> <span data-pieza="resultado-2-pie">Servicio dos</span></figcaption>
           </figure>
         </li>
         <li>
           <figure class="lamina">
-            <img src="img/resultado-pestanas-600.webp" srcset="img/resultado-pestanas-600.webp 600w, img/resultado-pestanas.webp 1200w" sizes="(min-width: 900px) 21vw, 44vw" width="1200" height="1807" data-pieza="resultado-3-foto" loading="lazy" alt="Ojo con las pestañas rizadas y teñidas después de un lifting">
+            <img src="img/resultado-3-600.webp" srcset="img/resultado-3-600.webp 600w, img/resultado-3.webp 1200w" sizes="(min-width: 900px) 21vw, 44vw" width="1200" height="1807" data-pieza="resultado-3-foto" loading="lazy" alt="Ojo con las pestañas rizadas y teñidas después de un lifting">
             <figcaption><span class="lamina__numero" aria-hidden="true">3</span> <span data-pieza="resultado-3-pie">Servicio con nombre largo</span></figcaption>
           </figure>
         </li>
         <li>
           <figure class="lamina">
-            <img src="img/resultado-manicura-600.webp" srcset="img/resultado-manicura-600.webp 600w, img/resultado-manicura.webp 1200w" sizes="(min-width: 900px) 21vw, 44vw" width="1200" height="1807" data-pieza="resultado-4-foto" loading="lazy" alt="Manos con las uñas pintadas en rosa empolvado sujetando una taza">
+            <img src="img/resultado-4-600.webp" srcset="img/resultado-4-600.webp 600w, img/resultado-4.webp 1200w" sizes="(min-width: 900px) 21vw, 44vw" width="1200" height="1807" data-pieza="resultado-4-foto" loading="lazy" alt="Manos con las uñas pintadas en rosa empolvado sujetando una taza">
             <figcaption><span class="lamina__numero" aria-hidden="true">4</span> <span data-pieza="resultado-4-pie">Servicio cuatro</span></figcaption>
           </figure>
         </li>
@@ -203,7 +228,7 @@
     </div>
     <ul class="autoras">
       <li class="autora">
-        <img class="autora__foto" src="img/equipo-irene-600.webp" srcset="img/equipo-irene-600.webp 600w, img/equipo-irene.webp 1200w" sizes="(min-width: 900px) 240px, 112px" width="1200" height="1807" data-pieza="equipo-1-foto" loading="lazy" alt="Retrato de una profesional sonriente, con el pelo recogido y la túnica de color arena">
+        <img class="autora__foto" src="img/equipo-1-600.webp" srcset="img/equipo-1-600.webp 600w, img/equipo-1.webp 1200w" sizes="(min-width: 900px) 240px, 112px" width="1200" height="1807" data-pieza="equipo-1-foto" loading="lazy" alt="Retrato de una profesional sonriente, con el pelo recogido y la túnica de color arena">
         <div class="autora__texto">
           <h3 class="autora__nombre" data-pieza="equipo-1-nombre">Nombre</h3>
           <p class="autora__especialidad" data-pieza="equipo-1-especialidad">Su especialidad. Es quien abrió el salón.</p>
@@ -211,7 +236,7 @@
         </div>
       </li>
       <li class="autora">
-        <img class="autora__foto" src="img/equipo-maite-600.webp" srcset="img/equipo-maite-600.webp 600w, img/equipo-maite.webp 1200w" sizes="(min-width: 900px) 240px, 112px" width="1200" height="1807" data-pieza="equipo-2-foto" loading="lazy" alt="Retrato de una profesional sonriente, con el pelo rizado y la túnica de color arena">
+        <img class="autora__foto" src="img/equipo-2-600.webp" srcset="img/equipo-2-600.webp 600w, img/equipo-2.webp 1200w" sizes="(min-width: 900px) 240px, 112px" width="1200" height="1807" data-pieza="equipo-2-foto" loading="lazy" alt="Retrato de una profesional sonriente, con el pelo rizado y la túnica de color arena">
         <div class="autora__texto">
           <h3 class="autora__nombre" data-pieza="equipo-2-nombre">Nombre</h3>
           <p class="autora__especialidad" data-pieza="equipo-2-especialidad">Su especialidad</p>
@@ -219,7 +244,7 @@
         </div>
       </li>
       <li class="autora">
-        <img class="autora__foto" src="img/equipo-ainhoa-600.webp" srcset="img/equipo-ainhoa-600.webp 600w, img/equipo-ainhoa.webp 1200w" sizes="(min-width: 900px) 240px, 112px" width="1200" height="1807" data-pieza="equipo-3-foto" loading="lazy" alt="Retrato de una profesional con gafas y coleta, con la túnica de color arena">
+        <img class="autora__foto" src="img/equipo-3-600.webp" srcset="img/equipo-3-600.webp 600w, img/equipo-3.webp 1200w" sizes="(min-width: 900px) 240px, 112px" width="1200" height="1807" data-pieza="equipo-3-foto" loading="lazy" alt="Retrato de una profesional con gafas y coleta, con la túnica de color arena">
         <div class="autora__texto">
           <h3 class="autora__nombre" data-pieza="equipo-3-nombre">Nombre</h3>
           <p class="autora__especialidad" data-pieza="equipo-3-especialidad">Su especialidad</p>
@@ -272,6 +297,7 @@
           <h3 class="dato__titulo">Dónde</h3>
           <p data-pieza="direccion">Tu calle, 0<br>00000 Tu ciudad</p>
           <p class="dato__pista" data-pieza="direccion-pista">Una pista para encontrarte</p>
+          <a class="mapa" href="https://www.google.com/maps" tabindex="-1" aria-hidden="true" data-pieza="mapa-imagen"><img src="img/mapa.webp" width="1200" height="800" loading="lazy" alt=""></a>
           <p><a class="enlace" href="https://www.google.com/maps" data-pieza="mapa-enlace">Cómo llegar</a></p>
         </div>
         <div class="dato">
@@ -294,7 +320,7 @@
       <h2 class="apertura__titulo"><span class="numero" aria-hidden="true">VI</span> <span data-pieza="cierre-titulo">Reserva tu cita</span></h2>
       <p class="reservar__texto" data-pieza="cierre-texto">Un botón que lleva a tu plataforma de reservas o a tu WhatsApp, y el teléfono para quien prefiera llamar.</p>
       <p class="acciones">
-        <a class="boton boton--papel" href="https://wa.me/34600000000" data-pieza="cierre-boton">Reservar cita</a>
+        <a class="boton boton--papel" href="https://wa.me/34600000000?text=Hola%2C%20quiero%20pedir%20cita" data-pieza="cierre-boton">Reservar cita</a>
         <a class="boton boton--borde" href="tel:+34600000000" data-pieza="telefono">Llamar</a>
       </p>
     </div>
@@ -311,8 +337,8 @@
     <div class="pie__columnas">
       <div class="dato">
         <p class="dato__titulo">Contacto</p>
-        <p>Tu calle, 0 · 00000 Tu ciudad</p>
-        <p><a href="tel:+34600000000">600 000 000</a> · <a href="https://wa.me/34600000000">WhatsApp</a> · <a href="mailto:hola@dominio.es" data-pieza="correo">hola@dominio.es</a></p>
+        <p><a href="https://www.google.com/maps">Tu calle, 0 · 00000 Tu ciudad</a></p>
+        <p class="pie__enlaces"><a href="tel:+34600000000">600 000 000</a> <a href="https://wa.me/34600000000">WhatsApp</a> <a href="mailto:hola@dominio.es" data-pieza="correo">hola@dominio.es</a></p>
       </div>
       <div class="dato">
         <p class="dato__titulo">Síguenos</p>
@@ -334,7 +360,8 @@
 </footer>
 
 <div class="reservar-fijo">
-  <a class="boton" href="#cita">Reservar cita</a>
+  <a class="boton" href="https://wa.me/34600000000?text=Hola%2C%20quiero%20pedir%20cita">Reservar cita</a>
+  <a class="boton boton--linea" href="tel:+34600000000">Llamar</a>
 </div>
 
 </body>

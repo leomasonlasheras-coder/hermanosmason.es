@@ -1,5 +1,5 @@
 {
-  "generado": "2026-12-04",
+  "generado": "2026-12-05",
   "disenos": [
     {
       "slug": "cacao",
@@ -44,12 +44,12 @@
               "ordenador": {
                 "src": "cacao/p1-ordenador-01-portada.webp",
                 "ancho": 1920,
-                "alto": 1547
+                "alto": 1412
               },
               "movil": {
                 "src": "cacao/p1-movil-01-portada.webp",
                 "ancho": 780,
-                "alto": 2122
+                "alto": 1970
               }
             },
             {
@@ -57,7 +57,7 @@
               "ordenador": {
                 "src": "cacao/p1-ordenador-02-servicios-destacados.webp",
                 "ancho": 1920,
-                "alto": 2903
+                "alto": 2904
               },
               "movil": {
                 "src": "cacao/p1-movil-02-servicios-destacados.webp",
@@ -70,7 +70,7 @@
               "ordenador": {
                 "src": "cacao/p1-ordenador-03-resultados.webp",
                 "ancho": 1920,
-                "alto": 1466
+                "alto": 1464
               },
               "movil": {
                 "src": "cacao/p1-movil-03-resultados.webp",
@@ -109,12 +109,12 @@
               "ordenador": {
                 "src": "cacao/p1-ordenador-06-contacto-y-ubicacion.webp",
                 "ancho": 1920,
-                "alto": 1338
+                "alto": 1752
               },
               "movil": {
                 "src": "cacao/p1-movil-06-contacto-y-ubicacion.webp",
                 "ancho": 780,
-                "alto": 1978
+                "alto": 2576
               }
             },
             {
@@ -122,12 +122,12 @@
               "ordenador": {
                 "src": "cacao/p1-ordenador-07-reservar-cita.webp",
                 "ancho": 1920,
-                "alto": 1955
+                "alto": 2012
               },
               "movil": {
                 "src": "cacao/p1-movil-07-reservar-cita.webp",
                 "ancho": 780,
-                "alto": 2512
+                "alto": 2628
               }
             }
           ]
@@ -177,12 +177,12 @@
               "ordenador": {
                 "src": "folio/p1-ordenador-01-portada.webp",
                 "ancho": 1920,
-                "alto": 1476
+                "alto": 1341
               },
               "movil": {
                 "src": "folio/p1-movil-01-portada.webp",
                 "ancho": 780,
-                "alto": 2116
+                "alto": 1964
               }
             },
             {
@@ -242,12 +242,12 @@
               "ordenador": {
                 "src": "folio/p1-ordenador-06-contacto-y-ubicacion.webp",
                 "ancho": 1920,
-                "alto": 1166
+                "alto": 1538
               },
               "movil": {
                 "src": "folio/p1-movil-06-contacto-y-ubicacion.webp",
                 "ancho": 780,
-                "alto": 2074
+                "alto": 2702
               }
             },
             {
@@ -255,12 +255,12 @@
               "ordenador": {
                 "src": "folio/p1-ordenador-07-reservar-cita.webp",
                 "ancho": 1920,
-                "alto": 1724
+                "alto": 1778
               },
               "movil": {
                 "src": "folio/p1-movil-07-reservar-cita.webp",
                 "ancho": 780,
-                "alto": 2242
+                "alto": 2354
               }
             }
           ]

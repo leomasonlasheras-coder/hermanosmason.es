@@ -16,6 +16,9 @@
 <link rel="preload" href="fonts/anton.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/playfair-italic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/cacao.css">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <script src="js/cacao.js" defer></script>
 </head>
 <body>
@@ -34,9 +37,9 @@
       <li><a href="./#equipo">Equipo</a></li>
       <li><a href="./#contacto">Contacto</a></li>
     </ul>
-    <p class="cabecera__menu-pie">Tu calle, 0 · 00000 Tu ciudad · 600 000 000</p>
+    <p class="cabecera__menu-pie"><a href="https://www.google.com/maps">Tu calle, 0 · 00000 Tu ciudad</a> <a href="tel:+34600000000">600 000 000</a></p>
   </nav>
-  <a class="boton boton--claro cabecera__reservar" href="./#cita" data-pieza="reservar-enlace"><span data-pieza="reservar-texto">Reservar cita</span></a>
+  <a class="boton boton--claro cabecera__reservar" href="https://wa.me/34600000000?text=Hola%2C%20quiero%20pedir%20cita" data-pieza="reservar-enlace"><span data-pieza="reservar-texto">Reservar cita</span></a>
 </header>
 
 <main id="contenido">
@@ -67,8 +70,8 @@
   <div class="pie__columnas rejilla">
     <div class="dato">
       <p class="dato__titulo">Contacto</p>
-      <p>Tu calle, 0 · 00000 Tu ciudad</p>
-      <p><a href="tel:+34600000000">600 000 000</a> · <a href="https://wa.me/34600000000">WhatsApp</a> · <a href="mailto:hola@dominio.es" data-pieza="correo">hola@dominio.es</a></p>
+      <p><a href="https://www.google.com/maps">Tu calle, 0 · 00000 Tu ciudad</a></p>
+      <p class="pie__enlaces"><a href="tel:+34600000000">600 000 000</a> <a href="https://wa.me/34600000000">WhatsApp</a> <a href="mailto:hola@dominio.es" data-pieza="correo">hola@dominio.es</a></p>
     </div>
     <div class="dato">
       <p class="dato__titulo">Síguenos</p>
@@ -93,7 +96,8 @@
 </footer>
 
 <div class="reservar-fijo">
-  <a class="boton boton--oscuro" href="./#cita">Reservar cita</a>
+  <a class="boton boton--oscuro" href="https://wa.me/34600000000?text=Hola%2C%20quiero%20pedir%20cita">Reservar cita</a>
+  <a class="boton boton--borde" href="tel:+34600000000">Llamar</a>
 </div>
 
 </body>

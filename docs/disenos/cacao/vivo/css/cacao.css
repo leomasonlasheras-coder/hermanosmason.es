@@ -153,6 +153,23 @@ p { margin: 0; }
   font-weight: 500;
   font-variation-settings: "opsz" 144;
   line-height: 1;
+  text-wrap: balance;
+}
+
+/* Con los textos de verdad (regla 10 de la galería; js/cacao.js los mide al cargar y al
+   cambiar el ancho, y encoge la palabra que no cabe):
+   - Si una tilde de la mayúscula cae debajo de la cursiva de arriba, la cursiva sube
+     lo que mide la tilde (--tilde): con ella, la letra es más alta. En la portada, el
+     nombre baja lo mismo para no meterse en la cabecera.
+   - Si la tilde va en la segunda línea, la mayúscula lleva el hueco del color del
+     fondo, como en la portada, y la tilde muerde la línea de arriba en vez de fundirse
+     con ella. Con .93 de interlínea el hueco no toca las demás letras. */
+.rotulo__cursiva--arriba, .servicio__cursiva { padding-bottom: var(--tilde, 0px); }
+.rotulo__mayus.tilde-abajo {
+  --r: max(.06em, 2.5px);
+  line-height: .93;
+  -webkit-text-stroke: calc(var(--r) * 2) var(--fondo);
+  paint-order: stroke fill;
 }
 
 /* ---------- Botones y enlaces ---------- */
@@ -321,7 +338,10 @@ p { margin: 0; }
   position: relative;
   isolation: isolate;
   display: grid;
-  min-height: 100svh;
+  /* Toda la pantalla menos --asoma: debajo asoma la tira de reseñas con la G de
+     Google, para que se vea que la página sigue (regla 14). */
+  --asoma: clamp(76px, 7vw, 100px);
+  min-height: calc(100svh - var(--asoma));
   margin-top: calc(var(--alto-cabecera) * -1); /* sube por debajo de la cabecera (regla 15) */
   padding: calc(var(--alto-cabecera) + var(--arriba)) max(var(--margen), (100% - var(--maximo)) / 2) 0;
   overflow: clip;
@@ -367,6 +387,7 @@ p { margin: 0; }
   z-index: 2;
   grid-column: 1 / -1;
   grid-row: 1;
+  padding-top: var(--tilde, 0px); /* con tilde en la primera línea, baja lo que mide */
 }
 .rotulo--portada .rotulo__cursiva--arriba {
   font-size: calc(var(--s) * .58);
@@ -406,6 +427,21 @@ p { margin: 0; }
   align-items: center;
   gap: 14px 28px;
 }
+/* La dirección, bajo los botones: dónde está, sin bajar a buscarla. Lleva a su ficha
+   de Google Maps; 44 px de alto para el dedo. */
+.portada__direccion { margin-top: -10px; font-size: 1rem; color: var(--tinta-suave); }
+.portada__direccion a {
+  display: inline-flex;
+  align-items: center;
+  gap: .55em;
+  min-height: 44px;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-decoration-color: color-mix(in oklab, currentColor 45%, transparent);
+  text-underline-offset: .3em;
+}
+.portada__direccion a:hover { text-decoration-color: currentColor; }
+.icono-sitio { flex: none; width: .95em; height: auto; }
 
 @container bloque (max-width: 699px) {
   .portada__marco {
@@ -430,9 +466,15 @@ p { margin: 0; }
   }
   .portada__foto img { object-position: 50% 50%; }
 }
-/* Con la barra fija de reservar, la portada llega hasta ella. */
+/* En los portátiles bajos (720-820 px de alto) el bloque cacao se aprieta: si no, la
+   portada pasaba de la pantalla y la tira no asomaba. */
+@media (min-width: 900px) and (max-height: 820px) {
+  .portada { --arriba: 10px; }
+  .portada__texto { gap: 16px; margin-top: 18px; padding-top: 24px; padding-bottom: 26px; }
+}
+/* Con la barra fija de reservar, la portada llega hasta ella, menos lo que asoma. */
 @media (max-width: 899px) {
-  .portada { min-height: calc(100svh - 68px - env(safe-area-inset-bottom)); }
+  .portada { min-height: calc(100svh - 68px - env(safe-area-inset-bottom) - var(--asoma)); }
 }
 
 /* ---------- Tira de reseñas: entre la portada y los servicios ----------
@@ -580,7 +622,8 @@ p { margin: 0; }
   --s: calc(100cqi / 4.75);
   position: relative;
   z-index: 1;
-  margin: calc(var(--s) * -.74) 0 0;
+  /* Con --tilde, la mayúscula se queda en su sitio y la cursiva sube sobre la foto. */
+  margin: calc(var(--s) * -.74 - var(--tilde, 0px)) 0 0;
   padding-left: .06em;
   font-weight: 400;
 }
@@ -600,6 +643,7 @@ p { margin: 0; }
   font-size: calc(var(--s) * .5);
   font-variation-settings: "opsz" 72;
   line-height: 1;
+  text-wrap: balance;
   margin-bottom: -.4em;
   padding-left: .06em;
   --r: max(.09em, 3px);
@@ -655,7 +699,7 @@ p { margin: 0; }
     margin-top: var(--escalon);
     margin-bottom: calc(var(--escalon) * -1);
   }
-  .servicio__nombre { margin-top: calc(var(--s) * -.5); }
+  .servicio__nombre { margin-top: calc(var(--s) * -.5 - var(--tilde, 0px)); }
   /* Con la mayúscula pequeña, la cursiva solo roza: no tapa más de un quinto de la letra. */
   .servicio__cursiva { font-size: max(18px, calc(var(--s) * .6)); margin-bottom: -.15em; --r: max(.05em, 2px); }
   .servicio__descripcion { font-size: .9375rem; line-height: 1.45; }
@@ -872,8 +916,24 @@ p { margin: 0; }
   letter-spacing: .12em;
   text-transform: uppercase;
 }
-.dato p + p, .dato p + .enlace { margin-top: 8px; }
-.dato .enlace { font-size: 1.0625rem; margin-top: 14px; }
+.dato p + p { margin-top: 8px; }
+.dato .enlace { font-size: 1.0625rem; padding-block: 10px; }
+/* Los datos de contacto son lo que más se toca: cada enlace, 44 px de alto para el
+   dedo, y uno debajo de otro sin hueco de más (05-12-2026). */
+.dato p > a:only-child,
+.pie__enlaces a,
+.pie__redes a,
+.cabecera__menu-pie a { display: inline-flex; align-items: center; min-height: 44px; }
+.dato p:has(> a:only-child) + p:has(> a:only-child) { margin-top: 0; }
+.pie__enlaces { display: flex; flex-wrap: wrap; column-gap: 18px; }
+/* El mapa (regla 17 de la galería): una imagen servida desde la propia web, sin
+   cookies, que lleva a Google Maps. En la muestra, un plano de mentira; en la web de
+   la clienta, la captura de Google Maps de su calle, tal cual: con sus colores y su
+   "Datos del mapa ©… Google" a la vista. Por eso no se recorta (sin object-fit): la
+   captura llega ya a 3:2. El enlace de la imagen se salta con el teclado y el lector
+   de pantalla: "Cómo llegar", debajo, lleva al mismo sitio. */
+.mapa { display: block; margin-top: 16px; }
+.mapa img { width: 100%; height: auto; outline: 1px solid var(--raya); outline-offset: -1px; }
 .boton--borde {
   background: transparent;
   color: var(--tinta);
@@ -1111,22 +1171,40 @@ p { margin: 0; }
     font-style: normal;
   }
   .cabecera__menu-pie {
-    display: block;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
     font-style: italic;
     color: color-mix(in oklab, var(--mantequilla) 84%, var(--cacao));
   }
+  /* La dirección y el teléfono son enlaces, pero no del menú: su letra, no la grande. */
+  .cabecera__nav .cabecera__menu-pie a {
+    font: inherit;
+    text-transform: none;
+    background: none;
+    padding: 0;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: .25em;
+  }
   .menu-abierto body { overflow: hidden; }
 
+  /* La barra fija: "Reservar cita" a lo ancho y "Llamar" al lado (05-12-2026). Se
+     aparta cuando se ve el bloque de reservar o el pie, que ya llevan los dos. */
   .reservar-fijo {
     position: fixed;
     inset: auto 0 0;
     z-index: 40;
-    display: block;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 10px;
     padding: 10px var(--margen) calc(10px + env(safe-area-inset-bottom));
     background: var(--mantequilla);
     border-top: 1px solid color-mix(in oklab, var(--cacao) 22%, var(--mantequilla));
   }
-  .reservar-fijo .boton { width: 100%; }
+  .reservar-fijo .boton--borde { padding-inline: 1.35em; }
+  .cita-a-la-vista .reservar-fijo { transform: translateY(110%); }
+  .con-movimiento .reservar-fijo { transition: transform .45s var(--expo); }
   body { padding-bottom: calc(68px + env(safe-area-inset-bottom)); }
 }
 
