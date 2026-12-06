@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="es">
+<html lang="es" data-portada="velo" data-secciones="bandas" data-servicios="tarjetas">
 <head>
 <meta charset="utf-8">
 <meta name="robots" content="noindex">
@@ -16,11 +16,14 @@
 <meta name="theme-color" content="#fff2ba">
 <link rel="preload" href="fonts/intertight.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/greatvibes.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/rubrica.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/tema.css">
+<link rel="stylesheet" href="css/firma.css">
 <link rel="icon" href="favicon.ico" sizes="48x48">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<script src="js/rubrica.js" defer></script>
+<script src="js/base.js" defer></script>
+<script src="js/firma.js" defer></script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -69,7 +72,7 @@
 
 <header class="cabecera" data-desde="cabecera">
   <div class="cabecera__marco">
-    <a class="logo con-pluma" href="./" data-pieza="negocio-nombre" aria-label="Tu nombre: inicio">Tu nombre</a>
+    <a class="logo" href="./" data-pieza="negocio-nombre" aria-label="Tu nombre: inicio">Tu nombre</a>
     <button class="cabecera__menu" type="button" aria-expanded="false" aria-controls="menu">Menú</button>
     <nav class="cabecera__nav" id="menu" aria-label="Principal">
       <ul>
@@ -92,16 +95,18 @@
       <img src="img/portada-local-1920.webp" srcset="img/portada-local-960.webp 960w, img/portada-local-1920.webp 1920w, img/portada-local.webp 2560w" sizes="100vw" width="2560" height="1429" fetchpriority="high" alt="La recepción del salón: dos butacas de lino junto a la ventana, un ficus, un arco con cortina de lino y el mostrador de roble con ramas de olivo">
     </picture>
     <div class="portada__texto">
-      <h1 class="portada__titulo">
-        <span class="portada__nombre con-pluma" data-pieza="portada-nombre">Tu nombre</span>
-        <span class="portada__oficio" data-pieza="portada-titulo">Tu oficio en tu ciudad</span>
-      </h1>
-      <p class="portada__subtitulo" data-pieza="portada-subtitulo">Dos líneas con lo que haces, dónde estás y por qué te eligen. Las escribimos nosotros con lo que nos cuentes.</p>
-      <p class="acciones">
-        <a class="boton boton--claro" href="https://wa.me/34600000000?text=Hola%2C%20quiero%20pedir%20cita" data-pieza="portada-boton">Reservar cita</a>
-        <a class="enlace" href="#servicios" data-pieza="portada-enlace">Ver precios</a>
-      </p>
-      <p class="portada__direccion"><a href="https://www.google.com/maps"><svg class="icono-sitio" viewBox="0 0 16 20" width="16" height="20" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M8 0C3.6 0 0 3.4 0 7.7 0 13.4 8 20 8 20s8-6.6 8-12.3C16 3.4 12.4 0 8 0Zm0 10.7a3 3 0 1 1 0-6 3 3 0 0 1 0 6Z"/></svg><span data-pieza="portada-direccion">Tu calle, 0 · 00000 Tu ciudad</span></a></p>
+      <div class="portada__etiqueta">
+        <h1 class="portada__titulo">
+          <span class="portada__nombre" data-pieza="portada-nombre">Tu nombre</span>
+          <span class="portada__oficio" data-pieza="portada-titulo">Tu oficio en tu ciudad</span>
+        </h1>
+        <p class="portada__subtitulo" data-pieza="portada-subtitulo">Dos líneas con lo que haces, dónde estás y por qué te eligen. Las escribimos nosotros con lo que nos cuentes.</p>
+        <p class="acciones">
+          <a class="boton" href="https://wa.me/34600000000?text=Hola%2C%20quiero%20pedir%20cita" data-pieza="portada-boton">Reservar cita</a>
+          <a class="enlace" href="#servicios" data-pieza="portada-enlace">Ver precios</a>
+        </p>
+        <p class="portada__direccion"><a href="https://www.google.com/maps"><svg class="icono-sitio" viewBox="0 0 16 20" width="16" height="20" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M8 0C3.6 0 0 3.4 0 7.7 0 13.4 8 20 8 20s8-6.6 8-12.3C16 3.4 12.4 0 8 0Zm0 10.7a3 3 0 1 1 0-6 3 3 0 0 1 0 6Z"/></svg><span data-pieza="portada-direccion">Tu calle, 0 · 00000 Tu ciudad</span></a></p>
+      </div>
     </div>
   </section>
 
@@ -132,11 +137,11 @@
   
   <section class="seccion nosotros" id="nosotros" data-nombre="Quiénes somos">
     <div class="marco nosotros__marco">
-      <h2 class="titulo con-pluma nosotros__titulo" data-pieza="nosotros-titulo">Quiénes somos</h2>
+      <h2 class="titulo nosotros__titulo" data-pieza="nosotros-titulo">Quiénes somos</h2>
       <img class="nosotros__foto" src="img/nosotros-600.webp" srcset="img/nosotros-600.webp 600w, img/nosotros.webp 1080w" sizes="(min-width: 900px) 30vw, 8.5rem" width="1080" height="1350" data-pieza="nosotros-foto" loading="lazy" alt="La dueña del salón, sentada junto a la camilla, habla con una clienta antes de empezar">
       <p class="nosotros__carta" data-pieza="nosotros-texto">Cuatro o cinco líneas, en primera persona, con quién está detrás, desde cuándo abriste y cómo trabajas, como se lo contarías a alguien que viene por primera vez. Con cosas concretas que te diferencian: dónde aprendiste, qué productos usas o por qué trabajas solo con cita. Lo escribimos nosotros con lo que nos cuentes.</p>
       <p class="nosotros__firma">
-        <span class="nosotros__nombre con-pluma" data-pieza="nosotros-firma">Nombre</span>
+        <span class="nosotros__nombre" data-pieza="nosotros-firma">Nombre</span>
         <span class="nosotros__desde" data-pieza="nosotros-desde">Desde 0000</span>
       </p>
     </div>
@@ -145,7 +150,7 @@
   <section class="seccion servicios" id="servicios" data-nombre="Servicios destacados">
     <div class="marco">
       <div class="cabeza">
-        <h2 class="titulo con-pluma" data-pieza="servicios-titulo">Servicios y precios</h2>
+        <h2 class="titulo" data-pieza="servicios-titulo">Servicios y precios</h2>
         <div class="cabeza__texto">
           <p class="cabeza__entrada" data-pieza="servicios-entrada">De tres a seis cosas que haces todos los días, con lo que cuestan. Las demás, en la página de servicios.</p>
           <a class="enlace" href="servicios/" data-pieza="servicios-enlace">Ver todos los servicios</a>
@@ -204,10 +209,10 @@
     </div>
   </section>
 
-  <section class="seccion seccion--azul resultados" id="resultados" data-nombre="Resultados">
+  <section class="seccion seccion--banda resultados" id="resultados" data-nombre="Resultados">
     <div class="marco">
       <div class="cabeza">
-        <h2 class="titulo con-pluma" data-pieza="resultados-titulo">Resultados</h2>
+        <h2 class="titulo" data-pieza="resultados-titulo">Resultados</h2>
         <div class="cabeza__texto">
           <p class="cabeza__entrada" data-pieza="resultados-nota">Fotos de tus clientas, con su permiso.</p>
         </div>
@@ -244,13 +249,13 @@
   <section class="seccion equipo" id="equipo" data-nombre="Equipo">
     <div class="marco">
       <div class="cabeza cabeza--sola">
-        <h2 class="titulo con-pluma" data-pieza="equipo-titulo">Equipo</h2>
+        <h2 class="titulo" data-pieza="equipo-titulo">Equipo</h2>
       </div>
       <ul class="equipo__lista">
         <li class="persona">
           <img class="persona__foto" src="img/equipo-1-600.webp" srcset="img/equipo-1-600.webp 600w, img/equipo-1.webp 1200w" sizes="(min-width: 900px) 26vw, 7.5rem" width="1200" height="1807" data-pieza="equipo-1-foto" loading="lazy" alt="Retrato de una profesional sonriente, con el pelo recogido y la túnica de color arena">
           <div class="persona__texto">
-            <h3 class="persona__nombre con-pluma" data-pieza="equipo-1-nombre">Nombre</h3>
+            <h3 class="persona__nombre" data-pieza="equipo-1-nombre">Nombre</h3>
             <p class="persona__especialidad" data-pieza="equipo-1-especialidad">Su especialidad</p>
             <p class="persona__formacion" data-pieza="equipo-1-formacion">Su formación y sus años de oficio.</p>
           </div>
@@ -258,7 +263,7 @@
         <li class="persona">
           <img class="persona__foto" src="img/equipo-2-600.webp" srcset="img/equipo-2-600.webp 600w, img/equipo-2.webp 1200w" sizes="(min-width: 900px) 26vw, 7.5rem" width="1200" height="1807" data-pieza="equipo-2-foto" loading="lazy" alt="Retrato de una profesional sonriente, con el pelo rizado y la túnica de color arena">
           <div class="persona__texto">
-            <h3 class="persona__nombre con-pluma" data-pieza="equipo-2-nombre">Nombre</h3>
+            <h3 class="persona__nombre" data-pieza="equipo-2-nombre">Nombre</h3>
             <p class="persona__especialidad" data-pieza="equipo-2-especialidad">Su especialidad</p>
             <p class="persona__formacion" data-pieza="equipo-2-formacion">Dónde aprendió y desde cuándo trabaja aquí.</p>
           </div>
@@ -266,7 +271,7 @@
         <li class="persona">
           <img class="persona__foto" src="img/equipo-3-600.webp" srcset="img/equipo-3-600.webp 600w, img/equipo-3.webp 1200w" sizes="(min-width: 900px) 26vw, 7.5rem" width="1200" height="1807" data-pieza="equipo-3-foto" loading="lazy" alt="Retrato de una profesional con gafas y coleta, con la túnica de color arena">
           <div class="persona__texto">
-            <h3 class="persona__nombre con-pluma" data-pieza="equipo-3-nombre">Nombre</h3>
+            <h3 class="persona__nombre" data-pieza="equipo-3-nombre">Nombre</h3>
             <p class="persona__especialidad" data-pieza="equipo-3-especialidad">Su especialidad</p>
             <p class="persona__formacion" data-pieza="equipo-3-formacion">Si el equipo es más pequeño, sale solo quien haya.</p>
           </div>
@@ -279,7 +284,7 @@
     <div class="marco preguntas__marco">
       <div class="cabeza cabeza--sola">
         
-        <h2 class="titulo con-pluma" data-pieza="preguntas-titulo">Pre<span class="dentro">g</span>untas frecuentes</h2>
+        <h2 class="titulo" data-pieza="preguntas-titulo">Pre<span class="dentro">g</span>untas frecuentes</h2>
       </div>
       <div class="preguntas__lista">
         <details class="pregunta" open>
@@ -309,7 +314,7 @@
   <section class="seccion contacto" id="contacto" data-nombre="Contacto y ubicación">
     <div class="marco">
       <div class="cabeza cabeza--sola">
-        <h2 class="titulo con-pluma" data-pieza="contacto-titulo">Dónde estamos</h2>
+        <h2 class="titulo" data-pieza="contacto-titulo">Dónde estamos</h2>
       </div>
       <div class="contacto__rejilla">
         <figure class="contacto__foto" data-pieza="fachada-foto">
@@ -339,13 +344,13 @@
     </div>
   </section>
 
-  <section class="seccion seccion--azul reservar" id="cita" data-nombre="Reservar cita" data-desde="cierre">
+  <section class="seccion seccion--banda reservar" id="cita" data-nombre="Reservar cita" data-desde="cierre">
     <div class="marco reservar__marco">
-      <h2 class="titulo con-pluma" data-pieza="cierre-titulo">Reserva tu cita</h2>
+      <h2 class="titulo" data-pieza="cierre-titulo">Reserva tu cita</h2>
       <p class="reservar__texto" data-pieza="cierre-texto">Un botón que lleva a tu plataforma de reservas o a tu WhatsApp, y el teléfono para quien prefiera llamar.</p>
       <p class="acciones">
-        <a class="boton boton--claro" href="https://wa.me/34600000000?text=Hola%2C%20quiero%20pedir%20cita" data-pieza="cierre-boton">Reservar cita</a>
-        <a class="boton boton--borde" href="tel:+34600000000" data-pieza="telefono">Llamar</a>
+        <a class="boton" href="https://wa.me/34600000000?text=Hola%2C%20quiero%20pedir%20cita" data-pieza="cierre-boton">Reservar cita</a>
+        <a class="boton boton--secundario" href="tel:+34600000000" data-pieza="telefono">Llamar</a>
       </p>
     </div>
   </section>
@@ -356,7 +361,7 @@
   <div class="marco">
     <div class="pie__arriba">
       <p class="pie__marca">
-        <span class="pie__nombre con-pluma">Tu nombre</span>
+        <span class="pie__nombre">Tu nombre</span>
         <span class="pie__oficio">Tu oficio</span>
       </p>
       <div class="pie__columnas">
@@ -387,7 +392,7 @@
 
 <div class="reservar-fijo" data-desde="barra">
   <a class="boton reservar-fijo__cita" href="https://wa.me/34600000000?text=Hola%2C%20quiero%20pedir%20cita">Reservar cita</a>
-  <a class="boton boton--linea reservar-fijo__llamar" href="tel:+34600000000"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" aria-hidden="true"><path d="M6.6 3.2 8.4 3a1.6 1.6 0 0 1 1.7 1l1 2.7a1.6 1.6 0 0 1-.4 1.7L9.5 9.6a12 12 0 0 0 4.9 4.9l1.2-1.2a1.6 1.6 0 0 1 1.7-.4l2.7 1a1.6 1.6 0 0 1 1 1.7l-.2 1.8a3 3 0 0 1-3 2.6C10.6 20 4 13.4 4 6.2a3 3 0 0 1 2.6-3Z"/></svg>Llamar</a>
+  <a class="boton boton--secundario reservar-fijo__llamar" href="tel:+34600000000"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" aria-hidden="true"><path d="M6.6 3.2 8.4 3a1.6 1.6 0 0 1 1.7 1l1 2.7a1.6 1.6 0 0 1-.4 1.7L9.5 9.6a12 12 0 0 0 4.9 4.9l1.2-1.2a1.6 1.6 0 0 1 1.7-.4l2.7 1a1.6 1.6 0 0 1 1 1.7l-.2 1.8a3 3 0 0 1-3 2.6C10.6 20 4 13.4 4 6.2a3 3 0 0 1 2.6-3Z"/></svg>Llamar</a>
 </div>
 
 </body>

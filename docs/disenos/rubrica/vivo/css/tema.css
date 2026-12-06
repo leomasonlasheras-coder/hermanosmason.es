@@ -1,0 +1,45 @@
+/* tema.css · Rúbrica (06-12-2026; sobre la base desde ese mismo día)
+   Tranquilo. Dos tintas, mantequilla y azul medianoche, y dos letras: Inter Tight en
+   negrita para los titulares y el texto, y Great Vibes para la primera letra de cada
+   titular (la firma, en firma.css). La mecánica está en base.css. */
+
+@font-face {
+  font-family: "Inter Tight";
+  src: url("../fonts/intertight.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Great Vibes";
+  src: url("../fonts/greatvibes.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: block;   /* una inicial en otra letra se leería mal: mejor un instante en blanco */
+}
+
+:root {
+  /* Las dos tintas del usuario, tal cual: dan 10:1. Todo lo demás sale de ellas. */
+  --papel: #fff2ba;          /* Buttermilk */
+  --tinta: #0f3c65;          /* Midnight Blue */
+  --mezcla-suave: 80%;
+  --mezcla-raya: 24%;
+  /* El velo de la portada: el azul con algo de negro, para que la foto tome el tono de
+     la casa sin pedir tanto velo (guía de portadas, variación 8). */
+  --velo: color-mix(in oklab, var(--tinta) 60%, #000);
+
+  --letra-titulos: "Inter Tight", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --letra-texto: "Inter Tight", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --peso-titulos: 700;
+  --peso-rotulo: 500;
+  /* Los titulares, de tamaño medio, en negrita y mayúsculas, como en la lámina. */
+  --caja-titulos: uppercase;
+  --caja-rotulos: uppercase;
+  --espaciar-rotulos: 1;
+  --espaciado-titulos: -.005em;
+  --espaciado-portada: -.02em;
+
+  /* Botones rectos, filetes finos, sin sombras. */
+  --radio: 2px;
+  --forma-foto: 2px;
+}

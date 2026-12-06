@@ -1,0 +1,21 @@
+/* firma.css · Etiqueta: los precios en su etiqueta
+   La portada lleva el texto en una etiqueta de papel (data-portada="etiqueta"), y cada
+   precio, en la suya: un filete fino alrededor de la cifra, como la etiqueta colgada de
+   una prenda. Es lo único que se sale de la base; sin tocar el HTML. */
+
+.servicio__precio,
+.linea__precio {
+  display: inline-block;
+  padding: .3em .65em .25em;
+  border: 1px solid var(--raya);
+  border-radius: 3px;
+  line-height: 1.2;
+}
+
+/* El hueco de la etiqueta, a la línea base del nombre. */
+.servicio__texto { align-items: center; }
+.linea { align-items: center; }
+.linea > .linea__precio { justify-self: end; }
+
+/* En las variantes (por largo, por persona), cada cifra en su etiqueta pequeña. */
+.linea__variantes .linea__precio { padding: .15em .5em .1em; }

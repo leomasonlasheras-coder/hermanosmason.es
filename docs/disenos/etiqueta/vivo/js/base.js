@@ -1,14 +1,18 @@
-/* Folio: el movimiento solo si la visitante no pide menos, el menú del móvil, la
-   cabecera que se aclara sobre la foto y se aparta al bajar, el titulillo (dice en
-   qué capítulo estás) y el botón de reservar del móvil (no sale en la portada ni al
-   final, y "Llamar" solo en horario). */
+/* base.js · la mecánica común de los diseños de la galería de Hermanos Mason
+   (06-12-2026, sacada de Rúbrica). NO SE EDITA DENTRO DE UN DISEÑO: se copia de
+   _base\js\base.js (`py -3 herramientas/nuevo-diseno.py --base`). Lo propio del diseño
+   va en js/firma.js.
+
+   El movimiento solo si la visitante no pide menos, el menú del móvil, la cabecera que
+   se aclara sobre la foto y se aparta al bajar (regla 15 de la galería) y la barra de
+   reservar del móvil, con "Llamar" solo en horario (regla 16). */
 (function () {
   var raiz = document.documentElement;
   if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
     raiz.classList.add("con-movimiento");
   }
 
-  /* El menú del móvil. */
+  /* ---------------------------------------------------------------- el menú del móvil */
   var boton = document.querySelector(".cabecera__menu");
   var menu = document.getElementById("menu");
   if (boton && menu) {
@@ -31,12 +35,13 @@
     });
   }
 
-  /* La cabecera (regla 15 de la galería): sin fondo en lo alto de la página (los
-     primeros 10 px: más abajo, lo de la portada ya le pasa por detrás), sobre la foto
-     de la portada, donde la foto va oscurecida; más abajo, con su fondo. Al bajar se esconde y al subir vuelve. El fondo no cambia
-     mientras se mueve: se le pone cuando ya está escondida (el retraso va en el CSS) y
-     se le quita antes de que vuelva. En lo alto, con el menú abierto o con el foco del
-     teclado dentro, a la vista; con menos movimiento, no se esconde. */
+  /* ---------------------------------------------------------------- la cabecera
+     Regla 15 de la galería: sin fondo en lo alto de la página (los primeros 10 px),
+     sobre la foto de la portada; más abajo, con su fondo. Al bajar se esconde y al subir
+     vuelve. El fondo no cambia mientras se mueve: se le pone cuando ya está escondida
+     (el retraso va en el CSS) y se le quita antes de que vuelva. En lo alto, con el
+     menú abierto o con el foco del teclado dentro, a la vista; con menos movimiento,
+     no se esconde. */
   var cabecera = document.querySelector(".cabecera");
   var conFoto = !!document.querySelector(".portada__foto");
   if (cabecera) {
@@ -47,10 +52,8 @@
       pedido = false;
       var y = window.scrollY;
       var alto = cabecera.offsetHeight;
-      /* Lo alto: con foto, los primeros 10 px; sin foto, el alto de la cabecera. */
       var enLoAlto = function (v) { return conFoto ? v < 10 : v <= alto; };
       if (enLoAlto(y)) {
-        /* Vuelve de escondida a lo alto: el fondo se quita antes de que se vea. */
         if (conFoto && raiz.classList.contains("cabecera-oculta")) {
           raiz.classList.add("cabecera-al-momento");
           setTimeout(function () { raiz.classList.remove("cabecera-al-momento"); }, 700);
@@ -60,12 +63,9 @@
         antes = y;
         return;
       }
-      /* El rebote del final en el iPhone (la página se pasa y vuelve) no cuenta: si no,
-         la cabecera salía y se iba de golpe. */
+      /* El rebote del final en el iPhone no cuenta. */
       if (y > document.documentElement.scrollHeight - window.innerHeight) return;
-      /* Para cambiar de sentido hay que mover 20 px: los ajustes del dedo no la mueven.
-         Al salir de lo alto bajando se esconde a la vez que pierde la foto, sin esperar:
-         así el CSS le pone el fondo cuando ya no se ve. */
+      /* Para cambiar de sentido hay que mover 20 px. */
       var desdeArriba = enLoAlto(antes);
       if (!desdeArriba && Math.abs(y - antes) < 20) return;
       var baja = y > antes;
@@ -85,40 +85,11 @@
     mirarCabecera();
   }
 
-  if (!("IntersectionObserver" in window)) return;
-
-  /* El titulillo: el capítulo que cruza la línea del 40 % de la pantalla. */
-  var titulillo = document.querySelector(".cabecera__capitulo");
-  if (titulillo) {
-    var partes = [].slice.call(document.querySelectorAll("main > section, main > aside, main article"));
-    var dentro = [];
-    var leer = function (el) {
-      var titulo = el.querySelector(":scope > .pliego .apertura__titulo, :scope > .apertura .apertura__titulo, :scope > .reservar__marco .apertura__titulo, :scope > .grupo__texto .apertura__titulo");
-      if (!titulo || titulo.tagName === "H1") return "";
-      var numero = titulo.querySelector(".numero");
-      var texto = titulo.querySelector("[data-pieza]");
-      return [numero ? numero.textContent : "", texto ? texto.textContent : ""].filter(Boolean).join(" · ");
-    };
-    var mirar = new IntersectionObserver(function (cambios) {
-      cambios.forEach(function (c) {
-        var i = dentro.indexOf(c.target);
-        if (c.isIntersecting && i < 0) dentro.push(c.target);
-        if (!c.isIntersecting && i >= 0) dentro.splice(i, 1);
-      });
-      var actual = partes.filter(function (p) { return dentro.indexOf(p) >= 0; }).pop();
-      var texto = actual ? leer(actual) : "";
-      if (texto) titulillo.textContent = texto;
-      titulillo.classList.toggle("esta", !!texto);
-    }, { rootMargin: "-40% 0px -59% 0px" });
-    partes.forEach(function (p) { mirar.observe(p); });
-  }
-
-  /* El botón de reservar del móvil (regla 16 de la galería, 05-12-2026). Sale con
-     barra-a-la-vista en <html> cuando no se ve ni el "Reservar cita" de arriba de la
-     página (el de la portada: así nunca hay dos a la vez) ni el bloque de reservar o
-     el pie, que ya llevan los dos; con el menú abierto lo aparta el CSS. Al bajar no se
-     esconde, como la cabecera: la cabecera es para moverse por la web, y esto es a lo
-     que se viene. Sin IntersectionObserver, siempre a la vista. */
+  /* ---------------------------------------------------------------- la barra del móvil
+     Regla 16 de la galería: sale (barra-a-la-vista en <html>) cuando no se ve ni el
+     "Reservar cita" de arriba de la página ni el bloque de reservar o el pie, que ya
+     llevan los dos; con el menú abierto la aparta el CSS. Al bajar no se esconde. Sin
+     IntersectionObserver, siempre a la vista. "Llamar", solo en horario. */
   var barra = document.querySelector(".reservar-fijo");
   if (barra) {
     var aparte = document.querySelectorAll('[data-pieza="portada-boton"], .cabeza-pagina .boton, #cita, .pie');
@@ -137,10 +108,6 @@
       raiz.classList.add("barra-a-la-vista");
     }
 
-    /* "Llamar", solo en horario: el del JSON-LD de la página (regla 20), a la hora de
-       España. Con el salón cerrado se quita y queda reservar, que por WhatsApp o por
-       la plataforma de reservas vale a cualquier hora. Sin horario (las páginas sin
-       JSON-LD, o la muestra, de 00:00 a 00:00), siempre a la vista. */
     var llamar = barra.querySelector(".reservar-fijo__llamar");
     var tramos = horario();
     if (llamar && tramos.length) {
@@ -150,6 +117,8 @@
     }
   }
 
+  /* El horario del JSON-LD de la página (regla 20), a la hora de España. Sin horario, o
+     de 00:00 a 00:00 como en la muestra, no hay tramos y "Llamar" se queda siempre. */
   function horario() {
     var tramos = [];
     [].forEach.call(document.querySelectorAll('script[type="application/ld+json"]'), function (s) {

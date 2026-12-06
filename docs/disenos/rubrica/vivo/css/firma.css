@@ -1,0 +1,30 @@
+/* firma.css · Rúbrica: la pluma
+   La primera letra de cada titular, del nombre y de los nombres del equipo, en Great
+   Vibes, a la altura de la mayúscula de Inter Tight y con el trazo grueso tan grueso
+   como su palo: una rúbrica en cada titular. La pone js/firma.js; sin JS, el titular sale
+   entero en Inter Tight, que también se lee. Lo medido, en js/firma.js. */
+
+:root {
+  --letra-pluma: "Great Vibes", cursive;
+  /* A la altura de la mayúscula de Inter Tight y engordada con un contorno de su color
+     hasta el grosor de su palo. */
+  --pluma-tam: .922em;
+  --pluma-contorno: .064em;
+}
+
+/* La primera letra (la pone el JS) y la mayúscula que va dentro de un rótulo fijo. */
+.ini, .dentro {
+  font-family: var(--letra-pluma);
+  font-size: var(--pluma-tam);
+  font-weight: 400;
+  font-style: normal;
+  line-height: 0;
+  letter-spacing: 0;
+  text-transform: none;
+  -webkit-text-stroke: var(--pluma-contorno) currentColor;
+  paint-order: stroke fill;
+}
+
+/* La mayúscula de pluma metida en la palabra va siempre en mayúscula, como la G de
+   "DESIGN"; en el HTML, el texto sigue siendo "Preguntas". */
+.dentro { text-transform: uppercase; }

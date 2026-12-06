@@ -1,0 +1,144 @@
+/* firma.css · Folio: la web se lee como un libro
+   Una idea, en tres sitios: la portada es una cubierta (la etiqueta de papel con su
+   filete por dentro y el rombo), cada bloque abre como un capítulo con su número
+   romano (la cabecera dice en cuál estás: js/firma.js) y los precios son un índice,
+   con puntos guía hasta la cifra. Todo, sobre las clases de la base, sin tocar el HTML. */
+
+/* ---------------------------------------------------------------- la cubierta
+   La etiqueta centrada (data-portada="cubierta"), con un filete fino por dentro. Debajo
+   del nombre, "Tu oficio en tu ciudad" en versalitas y el filete con su rombo. */
+.portada__etiqueta {
+  width: min(100%, 36rem);
+  padding: clamp(36px, 4.5vw, 60px) clamp(28px, 4.5vw, 60px);
+  outline: 1px solid var(--texto);
+  outline-offset: -10px;
+}
+.portada__oficio {
+  order: 0;
+  font-size: clamp(1.0625rem, 1.5vw, 1.25rem);
+  letter-spacing: .14em;
+}
+/* El rombo, de cuatro triángulos (un cuarto en cada esquina de un cuadro de 8 px), y
+   el filete a los dos lados. */
+.portada__titulo::after {
+  content: "";
+  order: 1;
+  width: 7.5rem;
+  height: 8px;
+  margin-top: .35rem;
+  background:
+    linear-gradient(to bottom right, transparent 50%, var(--texto) 50%) calc(50% - 2px) 0 / 4px 4px no-repeat,
+    linear-gradient(to bottom left, transparent 50%, var(--texto) 50%) calc(50% + 2px) 0 / 4px 4px no-repeat,
+    linear-gradient(to top right, transparent 50%, var(--texto) 50%) calc(50% - 2px) 100% / 4px 4px no-repeat,
+    linear-gradient(to top left, transparent 50%, var(--texto) 50%) calc(50% + 2px) 100% / 4px 4px no-repeat,
+    linear-gradient(var(--texto-suave), var(--texto-suave)) 0 50% / calc(50% - 11px) 1px no-repeat,
+    linear-gradient(var(--texto-suave), var(--texto-suave)) 100% 50% / calc(50% - 11px) 1px no-repeat;
+}
+.portada__subtitulo { max-width: 30ch; font-size: var(--t-texto); }
+
+/* "Desde 0000" de la firma del prólogo, en Inter: en versalitas de Garamond, las cifras
+   salen redondas ("OOOO"). */
+.nosotros__desde {
+  font-family: var(--letra-ui);
+  font-variant-caps: normal;
+  letter-spacing: .02em;
+}
+
+/* ---------------------------------------------------------------- los capítulos
+   Cada titular de bloque lleva su número romano encima, con un filete corto debajo.
+   Quiénes somos es el prólogo: sin número. Los cuenta el CSS; el lector de pantalla no
+   los lee (el texto alternativo, vacío). */
+main { counter-reset: capitulo; }
+.seccion:not(.nosotros, .cabeza-pagina) h2.titulo::before {
+  counter-increment: capitulo;
+  content: counter(capitulo, upper-roman);
+  content: counter(capitulo, upper-roman) / "";
+  display: block;
+  width: max-content;
+  margin-bottom: .45em;
+  padding-bottom: .2em;
+  border-bottom: 1px solid currentColor;
+  font-size: 1.45em;
+  font-style: normal;
+  line-height: .9;
+  letter-spacing: .03em;
+}
+.reservar .titulo::before { margin-inline: auto; }
+
+/* El titulillo de la cabecera (lo pone js/firma.js junto al nombre). */
+.cabecera__titulillo {
+  justify-self: start;
+  display: flex;
+  align-items: baseline;
+  gap: .9rem;
+  min-width: 0;
+}
+/* El nombre, con sus márgenes negativos (base.css), cabe entero en su hueco. */
+.cabecera__titulillo .logo { max-width: calc(100% + .6em); }
+.cabecera__capitulo {
+  display: flex;
+  align-items: baseline;
+  gap: .9rem;
+  overflow: hidden;
+  font-size: var(--t-texto);
+  font-variant-caps: all-small-caps;
+  letter-spacing: .09em;
+  white-space: nowrap;
+  color: var(--texto-suave);
+  opacity: 0;
+  transition: opacity .45s var(--curva);
+}
+.cabecera__capitulo::before {
+  content: "";
+  flex: 0 0 1px;
+  align-self: center;
+  height: 1.1em;
+  background: var(--raya);
+}
+.cabecera__capitulo.esta { opacity: 1; }
+.cabecera-sobre-foto .cabecera__capitulo { opacity: 0; }
+@media (max-width: 899px) {
+  .cabecera__capitulo { display: none; }
+}
+
+/* ---------------------------------------------------------------- el índice
+   Del nombre al precio, puntos guía, como en el índice de un libro. "desde", en
+   cursiva. */
+.desde,
+.linea__unidad { font-style: italic; }
+
+.servicio__texto { grid-template-columns: minmax(0, max-content) minmax(1.5rem, 1fr) auto; }
+.servicio__texto::before,
+.linea::before {
+  content: "";
+  align-self: last baseline;
+  min-width: 1.5rem;
+  height: 3px;
+  margin-bottom: .12em;
+  background: radial-gradient(circle at 1.5px 1.5px, var(--texto-suave) .95px, transparent 1.25px) 0 0 / 7px 3px repeat-x;
+}
+.servicio__texto::before { grid-column: 2; grid-row: 1; }
+
+.linea {
+  grid-template-columns: minmax(0, max-content) minmax(1.5rem, 1fr) auto;
+  grid-template-areas:
+    "nombre puntos precio"
+    "duracion duracion duracion";
+}
+.linea::before { grid-area: puntos; }
+.linea--varias { grid-template-areas: "nombre nombre nombre" "duracion duracion duracion" "variantes variantes variantes"; }
+.linea--varias::before { display: none; }
+
+@media (min-width: 900px) {
+  .linea {
+    grid-template-columns: minmax(0, max-content) minmax(1.5rem, 1fr) 6.5rem 9rem;
+    grid-template-areas: "nombre puntos duracion precio";
+  }
+  /* Sin duración, los puntos llegan hasta el precio. */
+  .linea:not(:has(.linea__duracion))::before { grid-area: 1 / 2 / 2 / 4; }
+  .linea--varias {
+    grid-template-areas:
+      "nombre nombre duracion ."
+      "variantes variantes variantes variantes";
+  }
+}

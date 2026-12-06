@@ -1,0 +1,77 @@
+/* tema.css · Folio (04-12-2026; sobre la base desde el 06-12-2026)
+   Tranquilo, familia Elegante. Dos tintas del usuario, asfalto y papel, y EB Garamond
+   para todo lo que se lee, con el nombre en cursiva; Inter (gemela libre de TT
+   Interphases, de pago) solo para lo práctico: menú, botones, enlaces, reseñas,
+   duraciones y la letra pequeña del pie. La firma (la web como un libro) está en
+   firma.css y firma.js; la mecánica, en base.css. */
+
+@font-face {
+  font-family: "EB Garamond";
+  src: url("../fonts/garamond.woff2") format("woff2");
+  font-weight: 400 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "EB Garamond";
+  src: url("../fonts/garamond-italic.woff2") format("woff2");
+  font-weight: 400 600;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Inter";
+  src: url("../fonts/inter.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  /* Las dos tintas del usuario, tal cual: dan 11,4:1. Todo lo demás sale de ellas. */
+  --papel: #efede3;          /* Paper */
+  --tinta: #302f2c;          /* Asphalt */
+  --mezcla-suave: 74%;       /* el texto suave: 6,8:1 sobre papel */
+  --mezcla-raya: 24%;
+  /* El velo de arriba de la portada, el asfalto tal cual. */
+  --velo: var(--tinta);
+
+  /* ---------------------------------------------------------------- letras */
+  --letra-titulos: "EB Garamond", Garamond, "Times New Roman", serif;
+  --letra-texto: "EB Garamond", Garamond, "Times New Roman", serif;
+  --letra-ui: Inter, "Helvetica Neue", Arial, sans-serif;
+  --peso-titulos: 400;
+  --peso-rotulo: 500;
+  --peso-ui: 500;
+  --peso-partida: 400;       /* los nombres de servicio y las preguntas, en redonda */
+  --estilo-nombre: italic;   /* el nombre, en cursiva, como el título de un libro */
+  --caja-titulos: none;
+  /* Los rótulos (Dónde, Horario, Tu oficio) en versalitas; los botones, en minúscula. */
+  --caja-rotulos: none;
+  --versalitas: all-small-caps;
+  --espaciar-rotulos: .7;
+  --caja-botones: none;
+  --espaciar-botones: .05;
+  --espaciado-titulos: -.01em;
+  --espaciado-portada: -.012em;
+
+  /* Garamond tiene poco ojo: todo lo que se lee, un escalón más grande. */
+  --t-pequeno: 1rem;
+  --t-texto: 1.1875rem;
+  --t-destacado: 1.375rem;
+  --t-logo: 1.5rem;
+  --t-nombre: 1.75rem;
+  --t-nombre-grande: 2rem;
+  --t-titulo: clamp(2.375rem, 4vw, 3.375rem);
+  --t-cierre: clamp(2.75rem, 5.2vw, 4.25rem);
+  --t-pagina: clamp(3rem, 6.5vw, 5.25rem);
+  --t-grupo: clamp(2.125rem, 3.4vw, 2.875rem);
+  --t-portada-etiqueta: clamp(3.25rem, 6.2vw, 6rem);
+  --t-portada-movil: clamp(3.25rem, 14.5vw, 5rem);
+  --t-portada-baja: clamp(3.25rem, 5.6vw, 5rem);
+
+  /* ---------------------------------------------------------------- formas
+     Rectos, como el papel cortado. */
+  --radio: 0;
+  --forma-foto: 0;
+}

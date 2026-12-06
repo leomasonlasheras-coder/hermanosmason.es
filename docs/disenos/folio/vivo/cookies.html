@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="es">
+<html lang="es" data-portada="cubierta" data-secciones="cierre" data-servicios="indice">
 <head>
 <meta charset="utf-8">
 <meta name="robots" content="noindex">
@@ -16,22 +16,21 @@
 <meta name="theme-color" content="#efede3">
 <link rel="preload" href="fonts/garamond-italic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/garamond.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/folio.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/tema.css">
+<link rel="stylesheet" href="css/firma.css">
 <link rel="icon" href="favicon.ico" sizes="48x48">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<script src="js/folio.js" defer></script>
+<script src="js/base.js" defer></script>
+<script src="js/firma.js" defer></script>
 </head>
 <body>
-
 <a class="saltar" href="#contenido">Saltar al contenido</a>
 
 <header class="cabecera" data-desde="cabecera">
   <div class="cabecera__marco">
-    <div class="cabecera__titulillo">
-      <a class="logo" href="./" data-pieza="negocio-nombre" aria-label="Tu nombre: inicio">Tu nombre</a>
-      <span class="cabecera__capitulo" aria-hidden="true"></span>
-    </div>
+    <a class="logo" href="./" data-pieza="negocio-nombre" aria-label="Tu nombre: inicio">Tu nombre</a>
     <button class="cabecera__menu" type="button" aria-expanded="false" aria-controls="menu">Menú</button>
     <nav class="cabecera__nav" id="menu" aria-label="Principal">
       <ul>
@@ -48,15 +47,15 @@
 
 <main id="contenido">
 
-  <section class="capitulo cabeza-pagina" data-nombre="Portada">
-    <div class="apertura apertura--centro">
-      <h1 class="apertura__titulo apertura__titulo--pagina">Política de cookies</h1>
-      <p class="apertura__entrada">Tu nombre · Tu calle, 0 · 00000 Tu ciudad</p>
+  <section class="seccion cabeza-pagina cabeza-pagina--legal" data-nombre="Portada">
+    <div class="marco">
+      <h1 class="titulo">Política de cookies</h1>
+      <p class="cabeza__entrada">Tu nombre · Tu calle, 0 · 00000 Tu ciudad</p>
     </div>
   </section>
 
-  <section class="capitulo capitulo--texto" data-nombre="Texto">
-    <div class="legal">
+  <section class="seccion seccion--texto" data-nombre="Texto">
+    <div class="marco legal">
       <p>Esta web no usa cookies propias ni de terceros para analizar visitas ni para publicidad.</p>
       <p>Si se añade algo que las use, como un mapa o un vídeo incrustado, hay que actualizar este texto y pedir consentimiento.</p>
       <p><a class="enlace" href="./">Volver al inicio</a></p>
@@ -66,20 +65,22 @@
 </main>
 
 <footer class="pie" data-desde="pie">
-  <div class="pie__marco">
-    <p class="pie__marca">
-      <span class="pie__nombre">Tu nombre</span>
-      <span class="pie__oficio">Tu oficio</span>
-    </p>
-    <div class="pie__columnas">
-      <div class="dato">
-        <p class="dato__titulo">Contacto</p>
-        <p><a href="https://www.google.com/maps">Tu calle, 0 · 00000 Tu ciudad</a></p>
-        <p class="pie__enlaces"><a href="tel:+34600000000">600 000 000</a> <a href="https://wa.me/34600000000">WhatsApp</a> <a href="mailto:hola@dominio.es" data-pieza="correo">hola@dominio.es</a></p>
-      </div>
-      <div class="dato">
-        <p class="dato__titulo">Síguenos</p>
-        <p class="pie__redes" data-pieza="redes"><a href="https://www.instagram.com/">Instagram</a> <a href="https://www.google.com/maps">Google</a></p>
+  <div class="marco">
+    <div class="pie__arriba">
+      <p class="pie__marca">
+        <span class="pie__nombre">Tu nombre</span>
+        <span class="pie__oficio">Tu oficio</span>
+      </p>
+      <div class="pie__columnas">
+        <div class="dato">
+          <p class="dato__titulo">Contacto</p>
+          <p><a class="dato__enlace" href="https://www.google.com/maps">Tu calle, 0 · 00000 Tu ciudad</a></p>
+          <p class="pie__enlaces"><a class="dato__enlace" href="tel:+34600000000">600 000 000</a> <a class="dato__enlace" href="https://wa.me/34600000000">WhatsApp</a> <a class="dato__enlace" href="mailto:hola@dominio.es" data-pieza="correo">hola@dominio.es</a></p>
+        </div>
+        <div class="dato">
+          <p class="dato__titulo">Síguenos</p>
+          <p class="pie__enlaces" data-pieza="redes"><a class="dato__enlace" href="https://www.instagram.com/">Instagram</a> <a class="dato__enlace" href="https://www.google.com/maps">Google</a></p>
+        </div>
       </div>
     </div>
     <div class="pie__legal">
@@ -98,7 +99,7 @@
 
 <div class="reservar-fijo" data-desde="barra">
   <a class="boton reservar-fijo__cita" href="https://wa.me/34600000000?text=Hola%2C%20quiero%20pedir%20cita">Reservar cita</a>
-  <a class="boton boton--linea reservar-fijo__llamar" href="tel:+34600000000"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M6.6 3.2 8.4 3a1.6 1.6 0 0 1 1.7 1l1 2.7a1.6 1.6 0 0 1-.4 1.7L9.5 9.6a12 12 0 0 0 4.9 4.9l1.2-1.2a1.6 1.6 0 0 1 1.7-.4l2.7 1a1.6 1.6 0 0 1 1 1.7l-.2 1.8a3 3 0 0 1-3 2.6C10.6 20 4 13.4 4 6.2a3 3 0 0 1 2.6-3Z"/></svg>Llamar</a>
+  <a class="boton boton--secundario reservar-fijo__llamar" href="tel:+34600000000"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" aria-hidden="true"><path d="M6.6 3.2 8.4 3a1.6 1.6 0 0 1 1.7 1l1 2.7a1.6 1.6 0 0 1-.4 1.7L9.5 9.6a12 12 0 0 0 4.9 4.9l1.2-1.2a1.6 1.6 0 0 1 1.7-.4l2.7 1a1.6 1.6 0 0 1 1 1.7l-.2 1.8a3 3 0 0 1-3 2.6C10.6 20 4 13.4 4 6.2a3 3 0 0 1 2.6-3Z"/></svg>Llamar</a>
 </div>
 
 </body>

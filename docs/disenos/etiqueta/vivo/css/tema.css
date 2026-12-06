@@ -1,0 +1,58 @@
+/* tema.css · Etiqueta (06-12-2026, sobre la base)
+   Tranquilo, familia Claro. Crema y carbón, Inter Tight para todo y un solo acento,
+   palo de rosa, para «Reservar cita». La portada lleva el texto en una etiqueta de
+   papel, y los precios, en su etiqueta (la firma, en firma.css). La mecánica, en
+   base.css.
+
+   Antes de darlo por bueno: py -3 herramientas/comprobar-diseno.py etiqueta */
+
+/* ---------------------------------------------------------------- las letras
+   Autoalojadas en fonts\, woff2 del subconjunto latin con su OFL (regla 5). La
+   familia "normal" (font-style: normal) es la que enseña el taller. */
+@font-face {
+  font-family: "Inter Tight";
+  src: url("../fonts/intertight.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  /* ---------------------------------------------------------------- colores
+     Las dos tintas. Si nos las dan, se pueden ajustar a medida para que cumplan la
+     guía (contrastes) y encajen en el sistema: se apunta aquí lo que se dio y por qué
+     se cambió. Todo lo demás sale de ellas.
+     Las puso Claude en la prueba de la base (06-12-2026), y el usuario la pasó a la
+     galería así. Las dos tintas cumplen tal cual; el acento, ajustado a medida para
+     que el botón se distinga del papel y lleve la letra blanca (#e8a0a0 → #a56263). */
+  --papel: #f4f1ea;          /* el fondo: el 60 % */
+  --tinta: #2b2b2b;          /* el texto y las bandas: el 30 % */
+  /* El acento: solo «Reservar cita» (el 10 %). */
+  --acento: #a56263;
+  --sobre-acento: #ffffff;
+  --mezcla-suave: 80%;       /* tinta del texto suave (más baja, más clara) */
+  --mezcla-raya: 24%;        /* tinta de los filetes */
+  --velo: color-mix(in oklab, var(--tinta) 60%, #000);
+
+  /* ---------------------------------------------------------------- letras */
+  --letra-titulos: "Inter Tight", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --letra-texto: "Inter Tight", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --peso-titulos: 700;
+  --peso-rotulo: 500;
+  --caja-titulos: none;      /* uppercase: titulares en mayúsculas */
+  --caja-rotulos: uppercase; /* none: botones y rótulos en minúscula */
+  --espaciar-rotulos: 1;     /* 0 si los rótulos van en minúscula */
+  --espaciado-titulos: -.005em;
+  --espaciado-portada: -.02em;
+
+  /* Tamaños: los de base.css valen para casi todo. Se afinan aquí si la letra lo pide
+     (una de mucho ojo, más pequeña; una fina, más grande). La guía: de 5 a 7 tamaños,
+     y entre un nivel y el siguiente, ×1,25 como poco.
+  --t-texto: 1.0625rem;
+  --t-titulo: clamp(1.75rem, 2.6vw, 2.375rem);
+  --t-portada: clamp(3.25rem, 7.2vw, 7rem); */
+
+  /* ---------------------------------------------------------------- formas */
+  --radio: 2px;              /* botones, mapa y fachada: 0, 2px, 8px, 999px (píldora) */
+  --forma-foto: 2px;         /* fotos verticales: 0, 2px, 16px, 999px 999px 0 0 (arco) */
+}

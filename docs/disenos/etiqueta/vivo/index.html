@@ -1,0 +1,396 @@
+<!doctype html>
+<html lang="es" data-portada="etiqueta" data-secciones="aire" data-servicios="tarjetas">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="format-detection" content="telephone=no">
+<title>Tu nombre · Tu oficio en tu ciudad</title>
+<meta name="description" content="Web de muestra de Hermanos Mason: así quedaría tu web, con tus servicios, tus precios y tus fotos.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<meta property="og:title" content="Tu nombre · Tu oficio en tu ciudad">
+<meta property="og:description" content="Web de muestra de Hermanos Mason: así quedaría tu web, con tus servicios, tus precios y tus fotos.">
+<meta property="og:url" content="https://dominio.es/">
+<meta property="og:image" content="https://dominio.es/img/portada-local-1920.webp">
+<meta name="theme-color" content="#f4f1ea">
+<link rel="preload" href="fonts/intertight.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/tema.css">
+<link rel="stylesheet" href="css/firma.css">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<script src="js/base.js" defer></script>
+<script src="js/firma.js" defer></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BeautySalon",
+  "name": "Tu nombre",
+  "description": "Web de muestra de Hermanos Mason.",
+  "url": "https://dominio.es/",
+  "image": "https://dominio.es/img/portada-local-1920.webp",
+  "telephone": "+34600000000",
+  "email": "hola@dominio.es",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Tu calle, 0",
+    "postalCode": "00000",
+    "addressLocality": "Tu ciudad",
+    "addressCountry": "ES"
+  },
+  "geo": {
+    "@type": "GeoCoordinates",
+    "latitude": 0,
+    "longitude": 0
+  },
+  "hasMap": "https://www.google.com/maps",
+  "sameAs": ["https://www.instagram.com/", "https://www.google.com/maps"],
+  "priceRange": "00 € - 00 €",
+  "openingHoursSpecification": [
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+      "opens": "00:00",
+      "closes": "00:00"
+    },
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": "Saturday",
+      "opens": "00:00",
+      "closes": "00:00"
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+
+<header class="cabecera" data-desde="cabecera">
+  <div class="cabecera__marco">
+    <a class="logo" href="./" data-pieza="negocio-nombre" aria-label="Tu nombre: inicio">Tu nombre</a>
+    <button class="cabecera__menu" type="button" aria-expanded="false" aria-controls="menu">Menú</button>
+    <nav class="cabecera__nav" id="menu" aria-label="Principal">
+      <ul>
+        <li><a href="servicios/">Servicios</a></li>
+        <li><a href="./#resultados">Resultados</a></li>
+        <li><a href="./#equipo">Equipo</a></li>
+        <li><a href="./#contacto">Contacto</a></li>
+      </ul>
+      <p class="cabecera__menu-pie"><a href="https://www.google.com/maps">Tu calle, 0 · 00000 Tu ciudad</a> <a href="tel:+34600000000">600 000 000</a></p>
+    </nav>
+    <a class="boton boton--chico cabecera__reservar" href="https://wa.me/34600000000?text=Hola%2C%20quiero%20pedir%20cita" data-pieza="reservar-enlace"><span data-pieza="reservar-texto">Reservar cita</span></a>
+  </div>
+</header>
+
+<main id="contenido">
+
+  <section class="portada" data-nombre="Portada" data-desde="portada">
+    <picture class="portada__foto" data-pieza="portada-foto">
+      <source media="(max-aspect-ratio: 4/5)" srcset="img/portada-local-vertical-600.webp 600w, img/portada-local-vertical.webp 864w" sizes="100vw" width="864" height="1536">
+      <img src="img/portada-local-1920.webp" srcset="img/portada-local-960.webp 960w, img/portada-local-1920.webp 1920w, img/portada-local.webp 2560w" sizes="100vw" width="2560" height="1429" fetchpriority="high" alt="La recepción del salón: dos butacas de lino junto a la ventana, un ficus, un arco con cortina de lino y el mostrador de roble con ramas de olivo">
+    </picture>
+    <div class="portada__texto">
+      <div class="portada__etiqueta">
+        <h1 class="portada__titulo">
+          <span class="portada__nombre" data-pieza="portada-nombre">Tu nombre</span>
+          <span class="portada__oficio" data-pieza="portada-titulo">Tu oficio en tu ciudad</span>
+        </h1>
+        <p class="portada__subtitulo" data-pieza="portada-subtitulo">Dos líneas con lo que haces, dónde estás y por qué te eligen. Las escribimos nosotros con lo que nos cuentes.</p>
+        <p class="acciones">
+          <a class="boton" href="https://wa.me/34600000000?text=Hola%2C%20quiero%20pedir%20cita" data-pieza="portada-boton">Reservar cita</a>
+          <a class="enlace" href="#servicios" data-pieza="portada-enlace">Ver precios</a>
+        </p>
+        <p class="portada__direccion"><a href="https://www.google.com/maps"><svg class="icono-sitio" viewBox="0 0 16 20" width="16" height="20" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M8 0C3.6 0 0 3.4 0 7.7 0 13.4 8 20 8 20s8-6.6 8-12.3C16 3.4 12.4 0 8 0Zm0 10.7a3 3 0 1 1 0-6 3 3 0 0 1 0 6Z"/></svg><span data-pieza="portada-direccion">Tu calle, 0 · 00000 Tu ciudad</span></a></p>
+      </div>
+    </div>
+  </section>
+
+  <aside class="tira" aria-label="Reseñas de Google">
+    <div class="tira__marco">
+      <div class="tira__sello">
+        <p class="tira__marca"><img class="tira__g" src="img/logo-google.svg" width="28" height="28" alt="" data-pieza="resenas-google"> <span data-pieza="resenas-titulo">Reseñas de Google</span></p>
+        <p class="tira__nota" data-pieza="resenas-nota"><span class="tira__media">0,0</span> <svg class="estrellas" viewBox="0 0 120 22" aria-hidden="true"><polygon points="11,1 13.9,7.6 21,8.2 15.6,12.9 17.2,20 11,16.2 4.8,20 6.4,12.9 1,8.2 8.1,7.6" transform="translate(0 0)"/><polygon points="11,1 13.9,7.6 21,8.2 15.6,12.9 17.2,20 11,16.2 4.8,20 6.4,12.9 1,8.2 8.1,7.6" transform="translate(24.5 0)"/><polygon points="11,1 13.9,7.6 21,8.2 15.6,12.9 17.2,20 11,16.2 4.8,20 6.4,12.9 1,8.2 8.1,7.6" transform="translate(49 0)"/><polygon points="11,1 13.9,7.6 21,8.2 15.6,12.9 17.2,20 11,16.2 4.8,20 6.4,12.9 1,8.2 8.1,7.6" transform="translate(73.5 0)"/><polygon points="11,1 13.9,7.6 21,8.2 15.6,12.9 17.2,20 11,16.2 4.8,20 6.4,12.9 1,8.2 8.1,7.6" transform="translate(98 0)"/></svg></p>
+        <p class="tira__total"><span data-pieza="resenas-total">000 reseñas</span> · <a href="https://www.google.com/maps" data-pieza="resenas-enlace">Ver todas en Google</a></p>
+      </div>
+      <ul class="tira__lista">
+        <li class="resena">
+          <blockquote><p data-pieza="resena-1-texto">Aquí va una reseña corta de tu Google, copiada tal cual.</p></blockquote>
+          <p class="resena__autora"><img class="resena__g" src="img/logo-google.svg" width="16" height="16" alt="" aria-hidden="true"> <span data-pieza="resena-1-autora">Nombre y apellido</span> <span class="resena__fecha" data-pieza="resena-1-fecha">mes y año</span></p>
+        </li>
+        <li class="resena">
+          <blockquote><p data-pieza="resena-2-texto">Otra, de una o dos líneas como mucho.</p></blockquote>
+          <p class="resena__autora"><img class="resena__g" src="img/logo-google.svg" width="16" height="16" alt="" aria-hidden="true"> <span data-pieza="resena-2-autora">Nombre y apellido</span> <span class="resena__fecha" data-pieza="resena-2-fecha">mes y año</span></p>
+        </li>
+        <li class="resena">
+          <blockquote><p data-pieza="resena-3-texto">Y una tercera: las que cuentan algo concreto.</p></blockquote>
+          <p class="resena__autora"><img class="resena__g" src="img/logo-google.svg" width="16" height="16" alt="" aria-hidden="true"> <span data-pieza="resena-3-autora">Nombre y apellido</span> <span class="resena__fecha" data-pieza="resena-3-fecha">mes y año</span></p>
+        </li>
+      </ul>
+    </div>
+  </aside>
+
+  
+  <section class="seccion nosotros" id="nosotros" data-nombre="Quiénes somos">
+    <div class="marco nosotros__marco">
+      <h2 class="titulo nosotros__titulo" data-pieza="nosotros-titulo">Quiénes somos</h2>
+      <img class="nosotros__foto" src="img/nosotros-600.webp" srcset="img/nosotros-600.webp 600w, img/nosotros.webp 1080w" sizes="(min-width: 900px) 30vw, 8.5rem" width="1080" height="1350" data-pieza="nosotros-foto" loading="lazy" alt="La dueña del salón, sentada junto a la camilla, habla con una clienta antes de empezar">
+      <p class="nosotros__carta" data-pieza="nosotros-texto">Cuatro o cinco líneas, en primera persona, con quién está detrás, desde cuándo abriste y cómo trabajas, como se lo contarías a alguien que viene por primera vez. Con cosas concretas que te diferencian: dónde aprendiste, qué productos usas o por qué trabajas solo con cita. Lo escribimos nosotros con lo que nos cuentes.</p>
+      <p class="nosotros__firma">
+        <span class="nosotros__nombre" data-pieza="nosotros-firma">Nombre</span>
+        <span class="nosotros__desde" data-pieza="nosotros-desde">Desde 0000</span>
+      </p>
+    </div>
+  </section>
+
+  <section class="seccion servicios" id="servicios" data-nombre="Servicios destacados">
+    <div class="marco">
+      <div class="cabeza">
+        <h2 class="titulo" data-pieza="servicios-titulo">Servicios y precios</h2>
+        <div class="cabeza__texto">
+          <p class="cabeza__entrada" data-pieza="servicios-entrada">De tres a seis cosas que haces todos los días, con lo que cuestan. Las demás, en la página de servicios.</p>
+          <a class="enlace" href="servicios/" data-pieza="servicios-enlace">Ver todos los servicios</a>
+        </div>
+      </div>
+      <ul class="servicios__lista">
+        <li class="servicio">
+          <img class="servicio__foto" src="img/servicio-1-600.webp" srcset="img/servicio-1-600.webp 600w, img/servicio-1.webp 1200w" sizes="(min-width: 900px) 28vw, 6.5rem" width="1200" height="1807" data-pieza="servicio-1-foto" loading="lazy" alt="Una profesional retira el limpiador de la cara de una clienta con dos esponjas">
+          <div class="servicio__texto">
+            <h3 class="servicio__nombre" data-pieza="servicio-1-nombre"><a href="servicios/#servicio-uno" data-pieza="servicio-1-enlace">Servicio uno</a></h3>
+            <p class="servicio__precio" data-pieza="servicio-1-precio"><span class="desde">desde</span> 00 €</p>
+            <p class="servicio__descripcion" data-pieza="servicio-1-descripcion">Una frase que diga qué es y para quién.</p>
+          </div>
+        </li>
+        <li class="servicio">
+          <img class="servicio__foto" src="img/servicio-2-600.webp" srcset="img/servicio-2-600.webp 600w, img/servicio-2.webp 1200w" sizes="(min-width: 900px) 28vw, 6.5rem" width="1200" height="1807" data-pieza="servicio-2-foto" loading="lazy" alt="Drenaje linfático en las piernas de una clienta tumbada en la camilla">
+          <div class="servicio__texto">
+            <h3 class="servicio__nombre" data-pieza="servicio-2-nombre"><a href="servicios/#servicio-dos" data-pieza="servicio-2-enlace">Servicio dos</a></h3>
+            <p class="servicio__precio" data-pieza="servicio-2-precio">00 €</p>
+            <p class="servicio__descripcion" data-pieza="servicio-2-descripcion">Qué incluye, cuánto dura o qué lo hace distinto, en dos líneas como mucho.</p>
+          </div>
+        </li>
+        <li class="servicio">
+          <img class="servicio__foto" src="img/servicio-3-600.webp" srcset="img/servicio-3-600.webp 600w, img/servicio-3.webp 1200w" sizes="(min-width: 900px) 28vw, 6.5rem" width="1200" height="1807" data-pieza="servicio-3-foto" loading="lazy" alt="Una profesional lima las uñas de una clienta junto a la ventana">
+          <div class="servicio__texto">
+            <h3 class="servicio__nombre" data-pieza="servicio-3-nombre"><a href="servicios/#servicio-con-nombre-largo" data-pieza="servicio-3-enlace">Servicio con nombre largo</a></h3>
+            <p class="servicio__precio" data-pieza="servicio-3-precio"><span class="desde">desde</span> 00 €</p>
+            <p class="servicio__descripcion" data-pieza="servicio-3-descripcion">Si el nombre es largo, la tarjeta crece.</p>
+          </div>
+        </li>
+        <li class="servicio">
+          <img class="servicio__foto" src="img/servicio-4-600.webp" srcset="img/servicio-4-600.webp 600w, img/servicio-4.webp 1200w" sizes="(min-width: 900px) 28vw, 6.5rem" width="1200" height="1807" data-pieza="servicio-4-foto" loading="lazy" alt="Cera tibia extendida con espátula en la pierna de una clienta">
+          <div class="servicio__texto">
+            <h3 class="servicio__nombre" data-pieza="servicio-4-nombre"><a href="servicios/#servicio-cuatro" data-pieza="servicio-4-enlace">Servicio cuatro</a></h3>
+            <p class="servicio__precio" data-pieza="servicio-4-precio"><span class="desde">desde</span> 00 €</p>
+            <p class="servicio__descripcion" data-pieza="servicio-4-descripcion">Lo que más te piden.</p>
+          </div>
+        </li>
+        <li class="servicio">
+          <img class="servicio__foto" src="img/servicio-5-600.webp" srcset="img/servicio-5-600.webp 600w, img/servicio-5.webp 1200w" sizes="(min-width: 900px) 28vw, 6.5rem" width="1200" height="1807" data-pieza="servicio-5-foto" loading="lazy" alt="Una profesional peina hacia arriba las cejas de una clienta durante un laminado">
+          <div class="servicio__texto">
+            <h3 class="servicio__nombre" data-pieza="servicio-5-nombre"><a href="servicios/#servicio-cinco" data-pieza="servicio-5-enlace">Servicio cinco</a></h3>
+            <p class="servicio__precio" data-pieza="servicio-5-precio"><span class="desde">desde</span> 00 €</p>
+            <p class="servicio__descripcion" data-pieza="servicio-5-descripcion">Con su precio a la vista, aunque sea «desde».</p>
+          </div>
+        </li>
+        <li class="servicio">
+          <img class="servicio__foto" src="img/servicio-6-600.webp" srcset="img/servicio-6-600.webp 600w, img/servicio-6.webp 1200w" sizes="(min-width: 900px) 28vw, 6.5rem" width="1200" height="1807" data-pieza="servicio-6-foto" loading="lazy" alt="Una profesional da un masaje de espalda con aceite a una clienta tumbada boca abajo">
+          <div class="servicio__texto">
+            <h3 class="servicio__nombre" data-pieza="servicio-6-nombre"><a href="servicios/#servicio-seis" data-pieza="servicio-6-enlace">Servicio seis</a></h3>
+            <p class="servicio__precio" data-pieza="servicio-6-precio"><span class="desde">desde</span> 00 €</p>
+            <p class="servicio__descripcion" data-pieza="servicio-6-descripcion">Si haces menos de seis, sobra y se quita.</p>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="seccion seccion--banda resultados" id="resultados" data-nombre="Resultados">
+    <div class="marco">
+      <div class="cabeza">
+        <h2 class="titulo" data-pieza="resultados-titulo">Resultados</h2>
+        <div class="cabeza__texto">
+          <p class="cabeza__entrada" data-pieza="resultados-nota">Fotos de tus clientas, con su permiso.</p>
+        </div>
+      </div>
+      <ol class="laminas">
+        <li>
+          <figure class="lamina">
+            <img src="img/resultado-1-600.webp" srcset="img/resultado-1-600.webp 600w, img/resultado-1.webp 1200w" sizes="(min-width: 900px) 22vw, 44vw" width="1200" height="1807" data-pieza="resultado-1-foto" loading="lazy" alt="Mejilla y mandíbula de una clienta después de una limpieza facial, con la piel luminosa">
+            <figcaption><span class="lamina__numero" aria-hidden="true">01</span> <span data-pieza="resultado-1-pie">Servicio uno</span></figcaption>
+          </figure>
+        </li>
+        <li>
+          <figure class="lamina">
+            <img src="img/resultado-2-600.webp" srcset="img/resultado-2-600.webp 600w, img/resultado-2.webp 1200w" sizes="(min-width: 900px) 22vw, 44vw" width="1200" height="1807" data-pieza="resultado-2-foto" loading="lazy" alt="Cejas laminadas, peinadas hacia arriba">
+            <figcaption><span class="lamina__numero" aria-hidden="true">02</span> <span data-pieza="resultado-2-pie">Servicio dos</span></figcaption>
+          </figure>
+        </li>
+        <li>
+          <figure class="lamina">
+            <img src="img/resultado-3-600.webp" srcset="img/resultado-3-600.webp 600w, img/resultado-3.webp 1200w" sizes="(min-width: 900px) 22vw, 44vw" width="1200" height="1807" data-pieza="resultado-3-foto" loading="lazy" alt="Ojo con las pestañas rizadas y teñidas después de un lifting">
+            <figcaption><span class="lamina__numero" aria-hidden="true">03</span> <span data-pieza="resultado-3-pie">Servicio con nombre largo</span></figcaption>
+          </figure>
+        </li>
+        <li>
+          <figure class="lamina">
+            <img src="img/resultado-4-600.webp" srcset="img/resultado-4-600.webp 600w, img/resultado-4.webp 1200w" sizes="(min-width: 900px) 22vw, 44vw" width="1200" height="1807" data-pieza="resultado-4-foto" loading="lazy" alt="Manos con las uñas pintadas en rosa empolvado sujetando una taza">
+            <figcaption><span class="lamina__numero" aria-hidden="true">04</span> <span data-pieza="resultado-4-pie">Servicio cuatro</span></figcaption>
+          </figure>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="seccion equipo" id="equipo" data-nombre="Equipo">
+    <div class="marco">
+      <div class="cabeza cabeza--sola">
+        <h2 class="titulo" data-pieza="equipo-titulo">Equipo</h2>
+      </div>
+      <ul class="equipo__lista">
+        <li class="persona">
+          <img class="persona__foto" src="img/equipo-1-600.webp" srcset="img/equipo-1-600.webp 600w, img/equipo-1.webp 1200w" sizes="(min-width: 900px) 26vw, 7.5rem" width="1200" height="1807" data-pieza="equipo-1-foto" loading="lazy" alt="Retrato de una profesional sonriente, con el pelo recogido y la túnica de color arena">
+          <div class="persona__texto">
+            <h3 class="persona__nombre" data-pieza="equipo-1-nombre">Nombre</h3>
+            <p class="persona__especialidad" data-pieza="equipo-1-especialidad">Su especialidad</p>
+            <p class="persona__formacion" data-pieza="equipo-1-formacion">Su formación y sus años de oficio.</p>
+          </div>
+        </li>
+        <li class="persona">
+          <img class="persona__foto" src="img/equipo-2-600.webp" srcset="img/equipo-2-600.webp 600w, img/equipo-2.webp 1200w" sizes="(min-width: 900px) 26vw, 7.5rem" width="1200" height="1807" data-pieza="equipo-2-foto" loading="lazy" alt="Retrato de una profesional sonriente, con el pelo rizado y la túnica de color arena">
+          <div class="persona__texto">
+            <h3 class="persona__nombre" data-pieza="equipo-2-nombre">Nombre</h3>
+            <p class="persona__especialidad" data-pieza="equipo-2-especialidad">Su especialidad</p>
+            <p class="persona__formacion" data-pieza="equipo-2-formacion">Dónde aprendió y desde cuándo trabaja aquí.</p>
+          </div>
+        </li>
+        <li class="persona">
+          <img class="persona__foto" src="img/equipo-3-600.webp" srcset="img/equipo-3-600.webp 600w, img/equipo-3.webp 1200w" sizes="(min-width: 900px) 26vw, 7.5rem" width="1200" height="1807" data-pieza="equipo-3-foto" loading="lazy" alt="Retrato de una profesional con gafas y coleta, con la túnica de color arena">
+          <div class="persona__texto">
+            <h3 class="persona__nombre" data-pieza="equipo-3-nombre">Nombre</h3>
+            <p class="persona__especialidad" data-pieza="equipo-3-especialidad">Su especialidad</p>
+            <p class="persona__formacion" data-pieza="equipo-3-formacion">Si el equipo es más pequeño, sale solo quien haya.</p>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="seccion preguntas" id="preguntas" data-nombre="Preguntas frecuentes">
+    <div class="marco preguntas__marco">
+      <div class="cabeza cabeza--sola">
+        <h2 class="titulo" data-pieza="preguntas-titulo">Preguntas frecuentes</h2>
+      </div>
+      <div class="preguntas__lista">
+        <details class="pregunta" open>
+          <summary data-pieza="pregunta-1">¿Cuánto dura una cita?</summary>
+          <p data-pieza="respuesta-1">Lo que tarde cada servicio, que va al lado de su precio. Si depende, una horquilla: entre 00 y 00 minutos.</p>
+        </details>
+        <details class="pregunta">
+          <summary data-pieza="pregunta-2">¿Hace falta cita previa?</summary>
+          <p data-pieza="respuesta-2">Lo que hagas tú: solo con cita, o también sin ella si hay hueco.</p>
+        </details>
+        <details class="pregunta">
+          <summary data-pieza="pregunta-3">¿Qué hago después?</summary>
+          <p data-pieza="respuesta-3">Los cuidados de después, si tus servicios los tienen. Si no, esta pregunta se cambia por otra.</p>
+        </details>
+        <details class="pregunta">
+          <summary data-pieza="pregunta-4">¿Cómo puedo pagar?</summary>
+          <p data-pieza="respuesta-4">En efectivo, con tarjeta o por Bizum: lo que aceptes.</p>
+        </details>
+        <details class="pregunta">
+          <summary data-pieza="pregunta-5">¿Y si no puedo venir?</summary>
+          <p data-pieza="respuesta-5">Tu política de cancelación en dos líneas: con cuánto hay que avisar y si pides señal.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="seccion contacto" id="contacto" data-nombre="Contacto y ubicación">
+    <div class="marco">
+      <div class="cabeza cabeza--sola">
+        <h2 class="titulo" data-pieza="contacto-titulo">Dónde estamos</h2>
+      </div>
+      <div class="contacto__rejilla">
+        <figure class="contacto__foto" data-pieza="fachada-foto">
+          <img src="img/fachada-960.webp" srcset="img/fachada-960.webp 960w, img/fachada.webp 1920w" sizes="(min-width: 900px) 46vw, calc(100vw - 40px)" width="1920" height="1275" loading="lazy" alt="La fachada del salón: escaparate y puerta pintados de verde y un olivo en una maceta">
+        </figure>
+        <div class="contacto__datos">
+          <div class="dato dato--donde">
+            <h3 class="dato__titulo">Dónde</h3>
+            <p data-pieza="direccion">Tu calle, 0<br>00000 Tu ciudad</p>
+            <p class="dato__pista" data-pieza="direccion-pista">Una pista para encontrarte</p>
+            <a class="mapa" href="https://www.google.com/maps" tabindex="-1" aria-hidden="true" data-pieza="mapa-imagen"><img src="img/mapa.webp" width="1200" height="800" loading="lazy" alt=""></a>
+            <p><a class="enlace" href="https://www.google.com/maps" data-pieza="mapa-enlace">Cómo llegar</a></p>
+          </div>
+          <div class="dato">
+            <h3 class="dato__titulo">Horario</h3>
+            <p data-pieza="horario">Lunes a viernes, de 00:00 a 00:00</p>
+            <p>Sábados, de 00:00 a 00:00</p>
+          </div>
+          <div class="dato">
+            <h3 class="dato__titulo">Contacto</h3>
+            <p><a class="dato__enlace" href="tel:+34600000000">600 000 000</a></p>
+            <p><a class="dato__enlace" href="https://wa.me/34600000000" data-pieza="whatsapp">WhatsApp</a></p>
+            <p><a class="dato__enlace" href="mailto:hola@dominio.es">hola@dominio.es</a></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="seccion seccion--banda reservar" id="cita" data-nombre="Reservar cita" data-desde="cierre">
+    <div class="marco reservar__marco">
+      <h2 class="titulo" data-pieza="cierre-titulo">Reserva tu cita</h2>
+      <p class="reservar__texto" data-pieza="cierre-texto">Un botón que lleva a tu plataforma de reservas o a tu WhatsApp, y el teléfono para quien prefiera llamar.</p>
+      <p class="acciones">
+        <a class="boton" href="https://wa.me/34600000000?text=Hola%2C%20quiero%20pedir%20cita" data-pieza="cierre-boton">Reservar cita</a>
+        <a class="boton boton--secundario" href="tel:+34600000000" data-pieza="telefono">Llamar</a>
+      </p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="pie" data-desde="pie">
+  <div class="marco">
+    <div class="pie__arriba">
+      <p class="pie__marca">
+        <span class="pie__nombre">Tu nombre</span>
+        <span class="pie__oficio">Tu oficio</span>
+      </p>
+      <div class="pie__columnas">
+        <div class="dato">
+          <p class="dato__titulo">Contacto</p>
+          <p><a class="dato__enlace" href="https://www.google.com/maps">Tu calle, 0 · 00000 Tu ciudad</a></p>
+          <p class="pie__enlaces"><a class="dato__enlace" href="tel:+34600000000">600 000 000</a> <a class="dato__enlace" href="https://wa.me/34600000000">WhatsApp</a> <a class="dato__enlace" href="mailto:hola@dominio.es" data-pieza="correo">hola@dominio.es</a></p>
+        </div>
+        <div class="dato">
+          <p class="dato__titulo">Síguenos</p>
+          <p class="pie__enlaces" data-pieza="redes"><a class="dato__enlace" href="https://www.instagram.com/">Instagram</a> <a class="dato__enlace" href="https://www.google.com/maps">Google</a></p>
+        </div>
+      </div>
+    </div>
+    <div class="pie__legal">
+      <ul>
+        <li><a href="aviso-legal.html">Aviso legal</a></li>
+        <li><a href="privacidad.html">Privacidad</a></li>
+        <li><a href="cookies.html">Cookies</a></li>
+      </ul>
+      <p>© Tu nombre</p>
+      
+      <p class="pie__muestra">Web de muestra de Hermanos Mason: los textos y las fotos son de ejemplo.</p>
+      
+    </div>
+  </div>
+</footer>
+
+<div class="reservar-fijo" data-desde="barra">
+  <a class="boton reservar-fijo__cita" href="https://wa.me/34600000000?text=Hola%2C%20quiero%20pedir%20cita">Reservar cita</a>
+  <a class="boton boton--secundario reservar-fijo__llamar" href="tel:+34600000000"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" aria-hidden="true"><path d="M6.6 3.2 8.4 3a1.6 1.6 0 0 1 1.7 1l1 2.7a1.6 1.6 0 0 1-.4 1.7L9.5 9.6a12 12 0 0 0 4.9 4.9l1.2-1.2a1.6 1.6 0 0 1 1.7-.4l2.7 1a1.6 1.6 0 0 1 1 1.7l-.2 1.8a3 3 0 0 1-3 2.6C10.6 20 4 13.4 4 6.2a3 3 0 0 1 2.6-3Z"/></svg>Llamar</a>
+</div>
+
+</body>
+</html>
