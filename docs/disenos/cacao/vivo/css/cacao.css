@@ -472,10 +472,6 @@ p { margin: 0; }
   .portada { --arriba: 10px; }
   .portada__texto { gap: 16px; margin-top: 18px; padding-top: 24px; padding-bottom: 26px; }
 }
-/* Con la barra fija de reservar, la portada llega hasta ella, menos lo que asoma. */
-@media (max-width: 899px) {
-  .portada { min-height: calc(100svh - 68px - env(safe-area-inset-bottom) - var(--asoma)); }
-}
 
 /* ---------- Tira de reseñas: entre la portada y los servicios ----------
    No es una sección: en la galería sale en la captura de la portada. */
@@ -1189,23 +1185,58 @@ p { margin: 0; }
   }
   .menu-abierto body { overflow: hidden; }
 
-  /* La barra fija: "Reservar cita" a lo ancho y "Llamar" al lado (05-12-2026). Se
-     aparta cuando se ve el bloque de reservar o el pie, que ya llevan los dos. */
+  /* El botón de reservar del móvil (regla 16 de la galería, 05-12-2026): una barra de
+     lado a lado, pegada abajo, de cristal: un velo mantequilla a la mitad que
+     desenfoca mucho lo que pasa por debajo. Se ve la web detrás, así que no pesa como
+     una franja opaca, y no se confunde con ningún bloque, porque ninguno es de
+     cristal. Debajo se adivina el color y el movimiento, nunca letras. Un filete cacao
+     fino marca el borde sobre las secciones mantequilla. Los dos botones son opacos
+     (la píldora cacao y "Llamar" en mantequilla con borde): con un velo tan claro, un
+     texto puesto sobre el cristal perdería el contraste encima de una sección cacao o
+     de una foto oscura. "Llamar" solo sale en horario (lo quita el JS). Sale con
+     barra-a-la-vista (la pone el JS): ni en la portada, que ya lleva su "Reservar
+     cita", ni con el bloque de reservar o el pie a la vista, ni con el menú abierto.
+     Escondida, no se puede tocar ni llegar con el teclado (visibility). */
   .reservar-fijo {
     position: fixed;
     inset: auto 0 0;
     z-index: 40;
-    display: grid;
-    grid-template-columns: 1fr auto;
+    display: flex;
     gap: 10px;
     padding: 10px var(--margen) calc(10px + env(safe-area-inset-bottom));
-    background: var(--mantequilla);
-    border-top: 1px solid color-mix(in oklab, var(--cacao) 22%, var(--mantequilla));
+    border-top: 1px solid color-mix(in oklab, var(--cacao) 24%, transparent);
+    visibility: hidden;
+    transform: translateY(100%);
   }
-  .reservar-fijo .boton--borde { padding-inline: 1.35em; }
-  .cita-a-la-vista .reservar-fijo { transform: translateY(110%); }
-  .con-movimiento .reservar-fijo { transition: transform .45s var(--expo); }
-  body { padding-bottom: calc(68px + env(safe-area-inset-bottom)); }
+  /* El cristal va en una capa aparte. Pegado al borde de la pantalla el navegador
+     apenas desenfoca y lo de debajo se leería: el velo se espesa hacia abajo, a la
+     mitad donde van los botones y casi opaco en el borde. Si el navegador no
+     desenfoca, opaca. */
+  .reservar-fijo::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--mantequilla);
+  }
+  @supports ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
+    .reservar-fijo::before {
+      background: linear-gradient(color-mix(in oklab, var(--mantequilla) 50%, transparent) 45%, color-mix(in oklab, var(--mantequilla) 92%, transparent));
+      -webkit-backdrop-filter: blur(36px) saturate(1.4);
+      backdrop-filter: blur(36px) saturate(1.4);
+    }
+  }
+  .barra-a-la-vista:not(.menu-abierto) .reservar-fijo { visibility: visible; transform: none; }
+  .con-movimiento .reservar-fijo { transition: transform .45s var(--expo), visibility 0s linear .45s; }
+  .con-movimiento.barra-a-la-vista:not(.menu-abierto) .reservar-fijo { transition: transform .45s var(--expo), visibility 0s; }
+  .reservar-fijo__cita { flex: 1; padding-inline: 1em; }
+  .reservar-fijo__cita:hover { background: var(--cacao); color: var(--mantequilla); box-shadow: none; }
+  .reservar-fijo__llamar,
+  .reservar-fijo__llamar:hover { gap: .5em; padding-inline: 1.1em; background: var(--mantequilla); color: var(--cacao); box-shadow: inset 0 0 0 1.5px var(--cacao); }
+  .reservar-fijo__llamar svg { flex: none; margin-top: -.12em; }
+  .reservar-fijo__llamar[hidden] { display: none; }
+  .reservar-fijo a { transition: transform .15s var(--expo); }
+  .reservar-fijo a:active { transform: scale(.97); }
 }
 
 /* ---------- El momento: la mordida de la portada ----------

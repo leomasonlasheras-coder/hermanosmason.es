@@ -24,7 +24,7 @@
 <body>
 <a class="saltar" href="#contenido">Saltar al contenido</a>
 
-<header class="cabecera tono-cacao">
+<header class="cabecera tono-cacao" data-desde="cabecera">
   <a class="logo" href="./" data-pieza="negocio-nombre" aria-label="Tu nombre: inicio">
     <span class="logo__nombre">Tu nombre</span>
     <span class="logo__tipo" data-pieza="negocio-tipo">Tu oficio</span>
@@ -69,7 +69,7 @@
 
 </main>
 
-<footer class="pie tono-mantequilla">
+<footer class="pie tono-mantequilla" data-desde="pie">
   <div class="pie__columnas rejilla">
     <div class="dato">
       <p class="dato__titulo">Contacto</p>
@@ -98,9 +98,9 @@
   </div>
 </footer>
 
-<div class="reservar-fijo">
-  <a class="boton boton--oscuro" href="https://wa.me/34600000000?text=Hola%2C%20quiero%20pedir%20cita">Reservar cita</a>
-  <a class="boton boton--borde" href="tel:+34600000000">Llamar</a>
+<div class="reservar-fijo" data-desde="barra">
+  <a class="boton boton--oscuro reservar-fijo__cita" href="https://wa.me/34600000000?text=Hola%2C%20quiero%20pedir%20cita">Reservar cita</a>
+  <a class="boton boton--borde reservar-fijo__llamar" href="tel:+34600000000"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M6.6 3.2 8.4 3a1.6 1.6 0 0 1 1.7 1l1 2.7a1.6 1.6 0 0 1-.4 1.7L9.5 9.6a12 12 0 0 0 4.9 4.9l1.2-1.2a1.6 1.6 0 0 1 1.7-.4l2.7 1a1.6 1.6 0 0 1 1 1.7l-.2 1.8a3 3 0 0 1-3 2.6C10.6 20 4 13.4 4 6.2a3 3 0 0 1 2.6-3Z"/></svg>Llamar</a>
 </div>
 
 </body>

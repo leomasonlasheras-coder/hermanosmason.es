@@ -1,5 +1,5 @@
 {
-  "generado": "2026-12-05",
+  "generado": "2026-12-06",
   "disenos": [
     {
       "slug": "cacao",
@@ -49,7 +49,7 @@
               "movil": {
                 "src": "cacao/p1-movil-01-portada.webp",
                 "ancho": 780,
-                "alto": 1970
+                "alto": 2106
               }
             },
             {
@@ -127,7 +127,7 @@
               "movil": {
                 "src": "cacao/p1-movil-07-reservar-cita.webp",
                 "ancho": 780,
-                "alto": 2628
+                "alto": 2492
               }
             }
           ]
@@ -182,7 +182,7 @@
               "movil": {
                 "src": "folio/p1-movil-01-portada.webp",
                 "ancho": 780,
-                "alto": 1964
+                "alto": 2116
               }
             },
             {
@@ -260,7 +260,7 @@
               "movil": {
                 "src": "folio/p1-movil-07-reservar-cita.webp",
                 "ancho": 780,
-                "alto": 2354
+                "alto": 2202
               }
             }
           ]

@@ -995,7 +995,6 @@ a {
   }
   .menu-abierto .cabecera__nav { display: block; }
   .menu-abierto body { overflow: hidden; }
-  .menu-abierto .reservar-fijo { transform: translateY(110%); }
   .cabecera__nav ul { flex-direction: column; gap: 0; }
   .cabecera__nav li + li { border-top: 1px solid var(--raya); }
   .cabecera__nav a {
@@ -1022,11 +1021,11 @@ a {
     text-underline-offset: .3em;
   }
 
-  /* Portada del móvil: la foto hasta la barra fija de reservar y la etiqueta arriba,
-     sobre la pared; la foto se ve alrededor y debajo. */
+  /* Portada del móvil: la foto a toda la pantalla menos lo que asoma, y la etiqueta
+     arriba, sobre la pared; la foto se ve alrededor y debajo. */
   .portada {
     place-items: start center;
-    min-height: calc(100svh - 76px - var(--asoma));
+    min-height: calc(100svh - var(--asoma));
     padding: calc(var(--cabecera) + 20px) 16px 24px;
   }
   .portada__foto img { object-position: 50% 50%; }
@@ -1036,22 +1035,65 @@ a {
   .portada .acciones { margin-top: 1.5rem; }
   .portada__direccion { margin-top: .5rem; }
 
-  /* La barra fija: "Reservar cita" a lo ancho y "Llamar" al lado (05-12-2026). */
+  /* El botón de reservar del móvil (regla 16 de la galería, 05-12-2026): una barra de
+     lado a lado, pegada abajo, como papel vegetal sobre la página: un velo de papel a
+     la mitad que desenfoca mucho lo que pasa por debajo. Se ve el libro detrás, así
+     que no pesa como una franja opaca, y no se confunde con ninguna página, porque
+     ninguna es translúcida. Debajo se adivina el color y el movimiento, nunca letras.
+     Encima, un filete de asfalto. Los dos botones son opacos: "Reservar cita", la
+     etiqueta de la cubierta en negativo, con su filete de papel por dentro, y
+     "Llamar", de papel con borde; con un velo tan claro, un texto puesto sobre el
+     cristal perdería el contraste encima de una foto oscura. "Llamar" solo sale en
+     horario (lo quita el JS). Sin sombra ni radio, como todo el libro. Sale con
+     barra-a-la-vista (la pone el JS): ni en la portada, que ya lleva su "Reservar
+     cita", ni con el bloque de reservar o el pie a la vista, ni con el menú abierto.
+     Escondida, no se puede tocar ni llegar con el teclado (visibility). */
   .reservar-fijo {
-    display: grid;
-    grid-template-columns: 1fr auto;
+    display: flex;
     gap: .625rem;
     position: fixed;
-    inset: auto 0 0 0;
+    inset: auto 0 0;
     z-index: 40;
     padding: .75rem var(--margen) calc(.75rem + env(safe-area-inset-bottom));
-    background: var(--papel);
-    border-top: 1px solid var(--raya);
-    transition: transform .45s var(--suave);
+    border-top: 1px solid var(--asfalto);
+    visibility: hidden;
+    transform: translateY(100%);
+    transition: transform .45s var(--suave), visibility 0s linear .45s;
   }
-  .reservar-fijo .boton--linea { padding-inline: 1.35em; }
-  .cita-a-la-vista .reservar-fijo { transform: translateY(110%); }
-  .pie { padding-bottom: 76px; }
+  /* El cristal va en una capa aparte. Pegado al borde de la pantalla el navegador
+     apenas desenfoca y lo de debajo se leería: el velo se espesa hacia abajo, a la
+     mitad donde van los botones y casi opaco en el borde. Si el navegador no
+     desenfoca, opaca. */
+  .reservar-fijo::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--papel);
+  }
+  @supports ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
+    .reservar-fijo::before {
+      background: linear-gradient(color-mix(in oklab, var(--papel) 50%, transparent) 45%, color-mix(in oklab, var(--papel) 92%, transparent));
+      -webkit-backdrop-filter: blur(32px) saturate(1.2);
+      backdrop-filter: blur(32px) saturate(1.2);
+    }
+  }
+  .barra-a-la-vista:not(.menu-abierto) .reservar-fijo {
+    visibility: visible;
+    transform: none;
+    transition: transform .45s var(--suave), visibility 0s;
+  }
+  .reservar-fijo__cita {
+    flex: 1;
+    padding-inline: 1em;
+    outline: 1px solid var(--papel);
+    outline-offset: -5px;
+  }
+  .reservar-fijo__cita:hover { background: var(--asfalto); color: var(--papel); }
+  .reservar-fijo__llamar,
+  .reservar-fijo__llamar:hover { gap: .5em; padding-inline: 1.2em; background: var(--papel); color: var(--asfalto); }
+  .reservar-fijo__llamar svg { flex: none; }
+  .reservar-fijo__llamar[hidden] { display: none; }
 
   .indice__fila { grid-template-columns: 4.5rem minmax(0, max-content) minmax(1rem, 1fr) auto; column-gap: .8rem; }
   .indice__nombre { font-size: 1.3125rem; }

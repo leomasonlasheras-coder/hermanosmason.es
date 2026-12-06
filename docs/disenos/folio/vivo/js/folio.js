@@ -1,7 +1,7 @@
 /* Folio: el movimiento solo si la visitante no pide menos, el menú del móvil, la
    cabecera que se aclara sobre la foto y se aparta al bajar, el titulillo (dice en
-   qué capítulo estás) y la barra de reservar del móvil, que se aparta cuando ya se ve
-   el bloque de reservar. */
+   qué capítulo estás) y el botón de reservar del móvil (no sale en la portada ni al
+   final, y "Llamar" solo en horario). */
 (function () {
   var raiz = document.documentElement;
   if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
@@ -113,18 +113,74 @@
     partes.forEach(function (p) { mirar.observe(p); });
   }
 
-  /* La barra de reservar del móvil se aparta cuando se ve el bloque de reservar o el pie. */
-  var finales = document.querySelectorAll("#cita, .pie");
-  if (finales.length) {
-    var vistos = [];
-    var aparta = new IntersectionObserver(function (cambios) {
-      cambios.forEach(function (c) {
-        var i = vistos.indexOf(c.target);
-        if (c.isIntersecting && i < 0) vistos.push(c.target);
-        if (!c.isIntersecting && i >= 0) vistos.splice(i, 1);
+  /* El botón de reservar del móvil (regla 16 de la galería, 05-12-2026). Sale con
+     barra-a-la-vista en <html> cuando no se ve ni el "Reservar cita" de arriba de la
+     página (el de la portada: así nunca hay dos a la vez) ni el bloque de reservar o
+     el pie, que ya llevan los dos; con el menú abierto lo aparta el CSS. Al bajar no se
+     esconde, como la cabecera: la cabecera es para moverse por la web, y esto es a lo
+     que se viene. Sin IntersectionObserver, siempre a la vista. */
+  var barra = document.querySelector(".reservar-fijo");
+  if (barra) {
+    var aparte = document.querySelectorAll('[data-pieza="portada-boton"], .cabeza-pagina .boton, #cita, .pie');
+    if ("IntersectionObserver" in window && aparte.length) {
+      var vistos = [];
+      var aparta = new IntersectionObserver(function (cambios) {
+        cambios.forEach(function (c) {
+          var i = vistos.indexOf(c.target);
+          if (c.isIntersecting && i < 0) vistos.push(c.target);
+          if (!c.isIntersecting && i >= 0) vistos.splice(i, 1);
+        });
+        raiz.classList.toggle("barra-a-la-vista", vistos.length === 0);
       });
-      raiz.classList.toggle("cita-a-la-vista", vistos.length > 0);
+      [].forEach.call(aparte, function (el) { aparta.observe(el); });
+    } else {
+      raiz.classList.add("barra-a-la-vista");
+    }
+
+    /* "Llamar", solo en horario: el del JSON-LD de la página (regla 20), a la hora de
+       España. Con el salón cerrado se quita y queda reservar, que por WhatsApp o por
+       la plataforma de reservas vale a cualquier hora. Sin horario (las páginas sin
+       JSON-LD, o la muestra, de 00:00 a 00:00), siempre a la vista. */
+    var llamar = barra.querySelector(".reservar-fijo__llamar");
+    var tramos = horario();
+    if (llamar && tramos.length) {
+      var mirarHora = function () { llamar.hidden = !abierto(tramos); };
+      mirarHora();
+      setInterval(mirarHora, 60000);
+    }
+  }
+
+  function horario() {
+    var tramos = [];
+    [].forEach.call(document.querySelectorAll('script[type="application/ld+json"]'), function (s) {
+      var datos;
+      try { datos = JSON.parse(s.textContent); } catch (e) { return; }
+      [].concat(datos["@graph"] || datos).forEach(function (cosa) {
+        [].concat((cosa && cosa.openingHoursSpecification) || []).forEach(function (t) {
+          var abre = minutos(t.opens), cierra = minutos(t.closes);
+          if (abre === null || cierra === null || abre === cierra) return;
+          [].concat(t.dayOfWeek || []).forEach(function (dia) {
+            tramos.push({ dia: String(dia).replace(/^.*\//, ""), abre: abre, cierra: cierra });
+          });
+        });
+      });
     });
-    [].forEach.call(finales, function (f) { aparta.observe(f); });
+    return tramos;
+  }
+  function minutos(hora) {
+    var m = /^(\d{1,2}):(\d{2})/.exec(hora || "");
+    return m ? +m[1] * 60 + +m[2] : null;
+  }
+  /* Un tramo que cierra antes de abrir ("closes": "00:00") vale hasta medianoche. */
+  function abierto(tramos) {
+    var p = {};
+    try {
+      new Intl.DateTimeFormat("en-US", { timeZone: "Europe/Madrid", weekday: "long", hour: "numeric", minute: "numeric", hourCycle: "h23" })
+        .formatToParts(new Date()).forEach(function (x) { p[x.type] = x.value; });
+    } catch (e) { return true; }
+    var ahora = (+p.hour % 24) * 60 + +p.minute;
+    return tramos.some(function (t) {
+      return t.dia === p.weekday && ahora >= t.abre && (t.cierra < t.abre || ahora < t.cierra);
+    });
   }
 })();
