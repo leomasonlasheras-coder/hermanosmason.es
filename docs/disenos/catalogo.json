@@ -266,6 +266,139 @@
           ]
         }
       ]
+    },
+    {
+      "slug": "rubrica",
+      "nombre": "Rúbrica",
+      "frase": "Mantequilla y azul, y una letra de pluma que firma cada titular.",
+      "orden": 3,
+      "colores": [
+        {
+          "nombre": "Mantequilla",
+          "hex": "#FFF2BA"
+        },
+        {
+          "nombre": "Azul",
+          "hex": "#0F3C65"
+        }
+      ],
+      "letras": [
+        {
+          "nombre": "Inter Tight",
+          "uso": "Texto",
+          "archivo": "rubrica/vivo/fonts/intertight.woff2"
+        },
+        {
+          "nombre": "Great Vibes",
+          "uso": "Titulares",
+          "archivo": "rubrica/vivo/fonts/greatvibes.woff2"
+        }
+      ],
+      "tarjeta": {
+        "src": "rubrica/tarjeta.webp",
+        "ancho": 800,
+        "alto": 500
+      },
+      "vivo": "rubrica/vivo/",
+      "paginas": [
+        {
+          "nombre": "Inicio",
+          "ruta": "",
+          "secciones": [
+            {
+              "nombre": "Portada",
+              "ordenador": {
+                "src": "rubrica/p1-ordenador-01-portada.webp",
+                "ancho": 1920,
+                "alto": 1328
+              },
+              "movil": {
+                "src": "rubrica/p1-movil-01-portada.webp",
+                "ancho": 780,
+                "alto": 2084
+              }
+            },
+            {
+              "nombre": "Servicios destacados",
+              "ordenador": {
+                "src": "rubrica/p1-ordenador-02-servicios-destacados.webp",
+                "ancho": 1920,
+                "alto": 2300
+              },
+              "movil": {
+                "src": "rubrica/p1-movil-02-servicios-destacados.webp",
+                "ancho": 780,
+                "alto": 2846
+              }
+            },
+            {
+              "nombre": "Resultados",
+              "ordenador": {
+                "src": "rubrica/p1-ordenador-03-resultados.webp",
+                "ancho": 1920,
+                "alto": 1034
+              },
+              "movil": {
+                "src": "rubrica/p1-movil-03-resultados.webp",
+                "ancho": 780,
+                "alto": 1572
+              }
+            },
+            {
+              "nombre": "Equipo",
+              "ordenador": {
+                "src": "rubrica/p1-ordenador-04-equipo.webp",
+                "ancho": 1920,
+                "alto": 1320
+              },
+              "movil": {
+                "src": "rubrica/p1-movil-04-equipo.webp",
+                "ancho": 780,
+                "alto": 1436
+              }
+            },
+            {
+              "nombre": "Preguntas frecuentes",
+              "ordenador": {
+                "src": "rubrica/p1-ordenador-05-preguntas-frecuentes.webp",
+                "ancho": 1920,
+                "alto": 950
+              },
+              "movil": {
+                "src": "rubrica/p1-movil-05-preguntas-frecuentes.webp",
+                "ancho": 780,
+                "alto": 1346
+              }
+            },
+            {
+              "nombre": "Contacto y ubicación",
+              "ordenador": {
+                "src": "rubrica/p1-ordenador-06-contacto-y-ubicacion.webp",
+                "ancho": 1920,
+                "alto": 1557
+              },
+              "movil": {
+                "src": "rubrica/p1-movil-06-contacto-y-ubicacion.webp",
+                "ancho": 780,
+                "alto": 2358
+              }
+            },
+            {
+              "nombre": "Reservar cita",
+              "ordenador": {
+                "src": "rubrica/p1-ordenador-07-reservar-cita.webp",
+                "ancho": 1920,
+                "alto": 1155
+              },
+              "movil": {
+                "src": "rubrica/p1-movil-07-reservar-cita.webp",
+                "ancho": 780,
+                "alto": 1788
+              }
+            }
+          ]
+        }
+      ]
     }
   ]
 }
