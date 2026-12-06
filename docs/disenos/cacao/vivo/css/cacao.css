@@ -159,8 +159,8 @@ p { margin: 0; }
 /* Con los textos de verdad (regla 10 de la galería; js/cacao.js los mide al cargar y al
    cambiar el ancho, y encoge la palabra que no cabe):
    - Si una tilde de la mayúscula cae debajo de la cursiva de arriba, la cursiva sube
-     lo que mide la tilde (--tilde): con ella, la letra es más alta. En la portada, el
-     nombre baja lo mismo para no meterse en la cabecera.
+     lo que mide la tilde (--tilde): con ella, la letra es más alta. En la portada no
+     hay nada encima del nombre: la tilde muerde la foto.
    - Si la tilde va en la segunda línea, la mayúscula lleva el hueco del color del
      fondo, como en la portada, y la tilde muerde la línea de arriba en vez de fundirse
      con ella. Con .93 de interlínea el hueco no toca las demás letras. */
@@ -327,10 +327,12 @@ p { margin: 0; }
 /* ---------- Portada ---------- */
 
 /* La portada es la foto a sangre, a todo el ancho y alto de la primera pantalla
-   (regla 14 de la galería). Lo que va encima muerde: el nombre con su hueco cacao y,
-   abajo a la izquierda, un bloque cacao con el subtítulo y los botones que sube desde
-   la esquina. --lado es el margen de la portada medido con 100vw (sobra la barra de
-   desplazamiento, que recorta el overflow). */
+   (regla 14 de la galería). Lo que va encima es una sola pieza en la esquina de abajo
+   a la izquierda (06-12-2026, antes el nombre ocupaba todo el ancho y tapaba media
+   foto): el bloque cacao con el nombre apoyado en su borde de arriba, media letra
+   sobre la foto con su hueco cacao y media dentro, y debajo el subtítulo, los botones
+   y la dirección. El resto de la foto, libre. --lado es el margen de la portada medido
+   con 100vw (sobra la barra de desplazamiento, que recorta el overflow). */
 .portada {
   --arriba: clamp(14px, 2.2vw, 30px);
   --lado: max(var(--margen), (100vw - var(--maximo)) / 2);
@@ -374,20 +376,34 @@ p { margin: 0; }
     color-mix(in oklab, var(--velo) 8%, transparent) 100%);
 }
 .portada__marco {
-  --s: calc(100cqi / 4.26); /* TU NOMBRE, 4,201 em en Anton, más 0,06 */
+  /* TU NOMBRE (4,201 em en Anton, más 0,06) cabe en el bloque, media portada menos su
+     relleno: con 1440 px de ancho, a 153 px (antes, a todo el ancho, a 338). */
+  --s: calc(100cqi / 9.4);
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
-  grid-template-rows: auto 1fr;
   column-gap: var(--hueco);
 }
-/* El nombre va encima de la foto con su contorno del color del bloque: se lee con
-   cualquier foto (regla 13). */
-.rotulo--portada {
+/* El bloque: su fondo cacao empieza a media altura del nombre (::before), así la
+   mitad de arriba de las letras queda sobre la foto, con su contorno del color del
+   bloque, y se lee con cualquier foto (regla 13). Sale del borde de la pantalla. */
+.portada__texto {
+  --media-letra: calc(var(--s) * .43); /* media línea de la mayúscula (interlínea .86) */
   position: relative;
-  z-index: 2;
-  grid-column: 1 / -1;
-  grid-row: 1;
-  padding-top: var(--tilde, 0px); /* con tilde en la primera línea, baja lo que mide */
+  z-index: 0;
+  grid-column: 1 / 7;
+  align-self: end;
+  display: grid;
+  align-content: start;
+  gap: clamp(20px, 2.4vw, 32px);
+  margin: 0 0 0 calc(var(--lado) * -1);
+  padding: 0 clamp(26px, 3vw, 44px) clamp(34px, 4.4vw, 64px) var(--lado);
+}
+.portada__texto::before {
+  content: "";
+  position: absolute;
+  inset: var(--media-letra) 0 0 0;
+  z-index: -1;
+  background: var(--fondo);
 }
 .rotulo--portada .rotulo__cursiva--arriba {
   font-size: calc(var(--s) * .58);
@@ -395,25 +411,12 @@ p { margin: 0; }
   padding-left: .03em;
   text-transform: lowercase;
 }
-/* El nombre manda: "Tu oficio en tu ciudad" va debajo, más pequeña; si el de la
-   clienta es más largo que 41cqi, pasa a dos líneas. */
+/* El nombre manda: "Tu oficio en tu ciudad" va debajo, más pequeña, mordiéndole el
+   pie; si el de la clienta no cabe en el bloque, pasa a dos líneas. */
 .rotulo--portada .rotulo__cursiva--abajo {
-  font-size: calc(var(--s) * .2);
-  max-width: 41cqi;
-  margin-top: -.56em;
-  padding-left: .12em;
-}
-
-.portada__texto {
-  grid-column: 1 / 6;
-  grid-row: 2;
-  align-self: end;
-  display: grid;
-  align-content: start;
-  gap: clamp(20px, 2.4vw, 32px);
-  margin: clamp(32px, 4vw, 56px) 0 0 calc(var(--lado) * -1);
-  padding: clamp(26px, 3vw, 44px) clamp(26px, 3vw, 44px) clamp(34px, 4.4vw, 64px) var(--lado);
-  background: var(--fondo);
+  font-size: calc(var(--s) * .3);
+  margin-top: -.5em;
+  padding-left: .08em;
 }
 .portada__subtitulo {
   max-width: 34ch;
@@ -445,7 +448,7 @@ p { margin: 0; }
 
 @container bloque (max-width: 699px) {
   .portada__marco {
-    --s: calc(100cqi / 3.16); /* NOMBRE, 3,097 em, más 0,06: TU y NOMBRE en dos líneas */
+    --s: calc(100cqi / 4.26); /* TU NOMBRE en una línea, a todo el ancho */
     grid-template-columns: minmax(0, 1fr);
   }
   .rotulo--portada .rotulo__cursiva--arriba {
@@ -453,16 +456,15 @@ p { margin: 0; }
     margin-bottom: -.46em;
   }
   .rotulo--portada .rotulo__cursiva--abajo {
-    font-size: calc(var(--s) * .34);
-    max-width: none;
+    font-size: calc(var(--s) * .4);
   }
-  .rotulo--portada .rotulo__mayus { line-height: .93; } /* aire entre TU y NOMBRE */
-  /* En el móvil, el bloque cacao abajo, a todo el ancho. */
+  /* En el móvil, el bloque cacao abajo, a todo el ancho, con el nombre en su borde de
+     arriba: la foto queda libre desde la cabecera hasta el nombre. */
   .portada__texto {
     grid-column: 1;
     gap: 22px;
-    margin: 32px calc(var(--margen) * -1) 0;
-    padding: 26px var(--margen) 30px;
+    margin: 0 calc(var(--margen) * -1);
+    padding: 0 var(--margen) 30px;
   }
   .portada__foto img { object-position: 50% 50%; }
 }
@@ -470,7 +472,7 @@ p { margin: 0; }
    portada pasaba de la pantalla y la tira no asomaba. */
 @media (min-width: 900px) and (max-height: 820px) {
   .portada { --arriba: 10px; }
-  .portada__texto { gap: 16px; margin-top: 18px; padding-top: 24px; padding-bottom: 26px; }
+  .portada__texto { gap: 16px; padding-bottom: 26px; }
 }
 
 /* ---------- Tira de reseñas: entre la portada y los servicios ----------

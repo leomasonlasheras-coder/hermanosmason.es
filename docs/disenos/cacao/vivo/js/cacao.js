@@ -138,7 +138,8 @@
      - Una palabra que no cabe en su sitio (la tarjeta, la columna) encoge hasta caber.
      - Si una tilde de la primera línea cae debajo de la cursiva de arriba, la cursiva
        sube lo que mide la tilde (--tilde en el CSS): como si la letra fuera más alta.
-       En la portada, con la cabecera encima, el nombre baja lo mismo.
+       En la portada no hay nada encima: la tilde muerde la foto.
+     - El nombre de la portada no pasa de dos líneas: si no, encoge.
      - Si una tilde cae en la segunda línea o más abajo, la mayúscula lleva su hueco del
        color del fondo (tilde-abajo) y la tilde muerde la línea de arriba, como en la
        portada, en vez de fundirse con ella. */
@@ -188,6 +189,7 @@
     /* Todo como lo pide el CSS, antes de medir. */
     cajas.forEach(function (c) { c.style.fontSize = ""; c.classList.remove("tilde-abajo"); });
     rotulos.forEach(function (r) { r.style.removeProperty("--tilde"); });
+    [].forEach.call(document.querySelectorAll(".portada__texto"), function (b) { b.style.removeProperty("--media-letra"); });
 
     /* 1. Las palabras que no caben. El sitio es la primera caja de alrededor que no crece
        con la palabra (la tarjeta, la columna): las que se ajustan a lo que llevan
@@ -207,6 +209,19 @@
     });
     cajas.forEach(function (c, i) { if (cambios[i]) c.style.fontSize = cambios[i]; });
 
+    /* 1b. El nombre de la portada, en dos líneas como mucho (06-12-2026): con tres o
+       más ("ESTUDIO DE UÑAS PATRICIA ESTRADA") el bloque se comería la foto. Encoge
+       hasta caber en dos. */
+    var nombre = document.querySelector(".rotulo--portada .rotulo__mayus");
+    if (nombre) {
+      for (var vuelta = 0; vuelta < 15; vuelta++) {
+        var tam = parseFloat(getComputedStyle(nombre).fontSize);
+        var interlinea = parseFloat(getComputedStyle(nombre).lineHeight) || tam * .93;
+        if (nombre.getBoundingClientRect().height <= interlinea * 2 + 1) break;
+        nombre.style.fontSize = Math.floor(tam * .93 * 10) / 10 + "px";
+      }
+    }
+
     /* 2. Las tildes. */
     rotulos.forEach(function (r) {
       var mayus = r.querySelector(".rotulo__mayus, .servicio__mayus");
@@ -216,11 +231,9 @@
       var l = letras(mayus);
       var enLaPrimera = l.conTilde.filter(function (t) { return t.top < l.primera.top + alto / 2; });
       if (enLaPrimera.length < l.conTilde.length) mayus.classList.add("tilde-abajo");
-      /* En la portada no hay cursiva encima, sino la cabecera: el nombre baja. */
-      if (r.classList.contains("rotulo--portada")) {
-        if (enLaPrimera.length) r.style.setProperty("--tilde", (tamano * ALTO_TILDE).toFixed(1) + "px");
-        return;
-      }
+      /* En la portada no hay nada encima del nombre, solo la foto: la tilde de la
+         primera línea muerde la foto con su contorno, como las letras. */
+      if (r.classList.contains("rotulo--portada")) return;
       var cursiva = r.querySelector(".rotulo__cursiva--arriba, .servicio__cursiva");
       var linea = cursiva && ultimaLinea(cursiva);
       if (!linea) return;
@@ -230,6 +243,14 @@
       });
       if (debajo) r.style.setProperty("--tilde", (tamano * ALTO_TILDE).toFixed(1) + "px");
     });
+
+    /* 3. El fondo del bloque de la portada empieza a media altura de la primera línea
+       del nombre, con el tamaño que le haya quedado (--media-letra en el CSS). */
+    if (nombre) {
+      var bloque = nombre.closest(".portada__texto");
+      var linea = parseFloat(getComputedStyle(nombre).lineHeight) || parseFloat(getComputedStyle(nombre).fontSize) * .86;
+      if (bloque && nombre.style.fontSize) bloque.style.setProperty("--media-letra", (linea / 2).toFixed(1) + "px");
+    }
   }
 
   var medida = false;
