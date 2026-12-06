@@ -531,6 +531,62 @@ a {
 }
 .dato__enlace:hover { text-decoration-color: currentColor; }
 
+/* ------------------------------------------------------------- quiénes somos
+   Una carta corta de quien está detrás, firmada al pie con su nombre y su inicial de
+   pluma: la rúbrica del diseño, puesta donde va una rúbrica. En el móvil, el titular, la
+   carta y, debajo, la foto pequeña junto a la firma, como los retratos del equipo: así
+   los precios quedan a menos de una pantalla. */
+
+.nosotros__marco {
+  display: grid;
+  grid-template-columns: 8.5rem minmax(0, 1fr);
+  grid-template-areas:
+    "titulo titulo"
+    "carta carta"
+    "foto firma";
+  column-gap: 1.25rem;
+  align-items: center;
+}
+.nosotros__titulo { grid-area: titulo; margin-bottom: 1.25rem; }
+.nosotros__carta {
+  grid-area: carta;
+  max-width: 44ch;
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+.nosotros__foto {
+  grid-area: foto;
+  width: 100%;
+  margin-top: 2rem;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border-radius: 2px;
+}
+.nosotros__firma {
+  grid-area: firma;
+  display: grid;
+  justify-items: start;
+  gap: .55rem;
+  margin-top: 2rem;
+}
+.nosotros__nombre {
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -.005em;
+  text-transform: uppercase;
+  overflow-wrap: break-word;
+}
+.nosotros__desde {
+  font-size: .8125rem;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--tinta-suave);
+}
+
 /* ------------------------------------------------------------- servicios */
 
 .servicios__lista { display: grid; }
@@ -771,6 +827,26 @@ body:not(:has(#cita)) .pie__arriba { border-top-color: transparent; }
     align-items: end;
   }
   .cabeza--sola { grid-template-columns: 1fr; }
+
+  /* La carta a la izquierda, con el titular alineado con los de las demás secciones, y
+     la foto a la derecha; la carta baja hasta que la firma queda a la altura del pie de
+     la foto. */
+  .nosotros__marco {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
+    grid-template-rows: 1fr auto auto auto;
+    grid-template-areas:
+      ". foto"
+      "titulo foto"
+      "carta foto"
+      "firma foto";
+    column-gap: clamp(2rem, 6vw, 6rem);
+    align-items: start;
+  }
+  .nosotros__titulo { margin-bottom: 1.5rem; }
+  .nosotros__carta { font-size: 1.3125rem; line-height: 1.55; }
+  .nosotros__foto { margin-top: 0; }
+  .nosotros__firma { margin-top: 2.25rem; }
+  .nosotros__nombre { font-size: 1.75rem; }
 
   .servicios__lista {
     grid-template-columns: repeat(3, minmax(0, 1fr));

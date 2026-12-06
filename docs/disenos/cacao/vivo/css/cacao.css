@@ -736,6 +736,61 @@ p { margin: 0; }
 /* Una foto que muerde: anillo del color del fondo para cortar la letra que tapa. */
 .anillo { box-shadow: 0 0 0 clamp(7px, .9vw, 13px) var(--fondo); }
 
+/* ---------- 3 · Quiénes somos ----------
+   Cacao, entre la tira y los servicios. "Quiénes" muerde "SOMOS" (con quien trabaja
+   sola, "Quién" muerde "SOY": se vuelve a medir --ancho). La carta, en las cinco
+   columnas del texto; la foto, a la derecha; y la firma, el nombre en la cursiva grande
+   de la voz, muerde el pie de la foto con su hueco cacao, como la mayúscula de una
+   tarjeta de servicio muerde la suya. */
+
+.nosotros__marco { align-items: start; row-gap: clamp(28px, 3.4cqi, 48px); }
+.nosotros .rotulo { grid-column: 1 / 8; grid-row: 1; }
+.nosotros .rotulo .rotulo__cursiva { --c: .5; }
+.nosotros__carta {
+  grid-column: 1 / 6;
+  grid-row: 2;
+  max-width: 38ch;
+  font-size: clamp(1.125rem, 1rem + .3vw, 1.3125rem);
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+.nosotros__foto { grid-column: 9 / -1; grid-row: 1 / 3; align-self: end; position: relative; z-index: 1; }
+.nosotros__foto img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
+.nosotros__firma {
+  grid-column: 7 / -1;
+  grid-row: 2;
+  align-self: end;
+  position: relative;
+  z-index: 2;
+  display: grid;
+  justify-items: start;
+  gap: 12px;
+  margin-bottom: clamp(20px, 3cqi, 44px);
+}
+.nosotros__nombre {
+  font-family: var(--serifa);
+  font-style: italic;
+  font-weight: 500;
+  font-variation-settings: "opsz" 144;
+  font-size: clamp(56px, 7.6cqi, 112px);
+  line-height: 1;
+  text-wrap: balance;
+}
+.nosotros__desde {
+  font: 400 14px / 1 var(--mayus);
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--tinta-suave);
+}
+
+@container bloque (max-width: 699px) {
+  .nosotros .rotulo, .nosotros__carta { grid-column: 1 / -1; }
+  .nosotros__carta { font-size: 1.0625rem; }
+  .nosotros__foto { grid-column: 7 / -1; grid-row: 3; }
+  .nosotros__firma { grid-column: 1 / -1; grid-row: 3; align-self: center; margin-bottom: 0; }
+  .nosotros__nombre { font-size: calc(100cqi / 5.6); }
+}
+
 /* ---------- 5 · Resultados ---------- */
 
 .rotulo--resultados { display: grid; }

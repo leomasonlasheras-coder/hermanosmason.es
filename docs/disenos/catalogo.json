@@ -53,14 +53,27 @@
               }
             },
             {
+              "nombre": "Quiénes somos",
+              "ordenador": {
+                "src": "cacao/p1-ordenador-02-quienes-somos.webp",
+                "ancho": 1920,
+                "alto": 1082
+              },
+              "movil": {
+                "src": "cacao/p1-movil-02-quienes-somos.webp",
+                "ancho": 780,
+                "alto": 1496
+              }
+            },
+            {
               "nombre": "Servicios destacados",
               "ordenador": {
-                "src": "cacao/p1-ordenador-02-servicios-destacados.webp",
+                "src": "cacao/p1-ordenador-03-servicios-destacados.webp",
                 "ancho": 1920,
                 "alto": 2904
               },
               "movil": {
-                "src": "cacao/p1-movil-02-servicios-destacados.webp",
+                "src": "cacao/p1-movil-03-servicios-destacados.webp",
                 "ancho": 780,
                 "alto": 3474
               }
@@ -68,12 +81,12 @@
             {
               "nombre": "Resultados",
               "ordenador": {
-                "src": "cacao/p1-ordenador-03-resultados.webp",
+                "src": "cacao/p1-ordenador-04-resultados.webp",
                 "ancho": 1920,
                 "alto": 1464
               },
               "movil": {
-                "src": "cacao/p1-movil-03-resultados.webp",
+                "src": "cacao/p1-movil-04-resultados.webp",
                 "ancho": 780,
                 "alto": 1816
               }
@@ -81,12 +94,12 @@
             {
               "nombre": "Equipo",
               "ordenador": {
-                "src": "cacao/p1-ordenador-04-equipo.webp",
+                "src": "cacao/p1-ordenador-05-equipo.webp",
                 "ancho": 1920,
                 "alto": 1710
               },
               "movil": {
-                "src": "cacao/p1-movil-04-equipo.webp",
+                "src": "cacao/p1-movil-05-equipo.webp",
                 "ancho": 780,
                 "alto": 2058
               }
@@ -94,12 +107,12 @@
             {
               "nombre": "Preguntas frecuentes",
               "ordenador": {
-                "src": "cacao/p1-ordenador-05-preguntas-frecuentes.webp",
+                "src": "cacao/p1-ordenador-06-preguntas-frecuentes.webp",
                 "ancho": 1920,
                 "alto": 1056
               },
               "movil": {
-                "src": "cacao/p1-movil-05-preguntas-frecuentes.webp",
+                "src": "cacao/p1-movil-06-preguntas-frecuentes.webp",
                 "ancho": 780,
                 "alto": 1456
               }
@@ -107,12 +120,12 @@
             {
               "nombre": "Contacto y ubicación",
               "ordenador": {
-                "src": "cacao/p1-ordenador-06-contacto-y-ubicacion.webp",
+                "src": "cacao/p1-ordenador-07-contacto-y-ubicacion.webp",
                 "ancho": 1920,
                 "alto": 1752
               },
               "movil": {
-                "src": "cacao/p1-movil-06-contacto-y-ubicacion.webp",
+                "src": "cacao/p1-movil-07-contacto-y-ubicacion.webp",
                 "ancho": 780,
                 "alto": 2576
               }
@@ -120,12 +133,12 @@
             {
               "nombre": "Reservar cita",
               "ordenador": {
-                "src": "cacao/p1-ordenador-07-reservar-cita.webp",
+                "src": "cacao/p1-ordenador-08-reservar-cita.webp",
                 "ancho": 1920,
-                "alto": 2012
+                "alto": 2013
               },
               "movil": {
-                "src": "cacao/p1-movil-07-reservar-cita.webp",
+                "src": "cacao/p1-movil-08-reservar-cita.webp",
                 "ancho": 780,
                 "alto": 2492
               }
@@ -186,27 +199,40 @@
               }
             },
             {
-              "nombre": "Servicios destacados",
+              "nombre": "Quiénes somos",
               "ordenador": {
-                "src": "folio/p1-ordenador-02-servicios-destacados.webp",
+                "src": "folio/p1-ordenador-02-quienes-somos.webp",
                 "ancho": 1920,
-                "alto": 1661
+                "alto": 1079
               },
               "movil": {
-                "src": "folio/p1-movil-02-servicios-destacados.webp",
+                "src": "folio/p1-movil-02-quienes-somos.webp",
                 "ancho": 780,
-                "alto": 2522
+                "alto": 1196
+              }
+            },
+            {
+              "nombre": "Servicios destacados",
+              "ordenador": {
+                "src": "folio/p1-ordenador-03-servicios-destacados.webp",
+                "ancho": 1920,
+                "alto": 1677
+              },
+              "movil": {
+                "src": "folio/p1-movil-03-servicios-destacados.webp",
+                "ancho": 780,
+                "alto": 2538
               }
             },
             {
               "nombre": "Resultados",
               "ordenador": {
-                "src": "folio/p1-ordenador-03-resultados.webp",
+                "src": "folio/p1-ordenador-04-resultados.webp",
                 "ancho": 1920,
                 "alto": 1263
               },
               "movil": {
-                "src": "folio/p1-movil-03-resultados.webp",
+                "src": "folio/p1-movil-04-resultados.webp",
                 "ancho": 780,
                 "alto": 1826
               }
@@ -214,12 +240,12 @@
             {
               "nombre": "Equipo",
               "ordenador": {
-                "src": "folio/p1-ordenador-04-equipo.webp",
+                "src": "folio/p1-ordenador-05-equipo.webp",
                 "ancho": 1920,
-                "alto": 1388
+                "alto": 1389
               },
               "movil": {
-                "src": "folio/p1-movil-04-equipo.webp",
+                "src": "folio/p1-movil-05-equipo.webp",
                 "ancho": 780,
                 "alto": 1738
               }
@@ -227,12 +253,12 @@
             {
               "nombre": "Preguntas frecuentes",
               "ordenador": {
-                "src": "folio/p1-ordenador-05-preguntas-frecuentes.webp",
+                "src": "folio/p1-ordenador-06-preguntas-frecuentes.webp",
                 "ancho": 1920,
-                "alto": 965
+                "alto": 963
               },
               "movil": {
-                "src": "folio/p1-movil-05-preguntas-frecuentes.webp",
+                "src": "folio/p1-movil-06-preguntas-frecuentes.webp",
                 "ancho": 780,
                 "alto": 1510
               }
@@ -240,12 +266,12 @@
             {
               "nombre": "Contacto y ubicación",
               "ordenador": {
-                "src": "folio/p1-ordenador-06-contacto-y-ubicacion.webp",
+                "src": "folio/p1-ordenador-07-contacto-y-ubicacion.webp",
                 "ancho": 1920,
                 "alto": 1538
               },
               "movil": {
-                "src": "folio/p1-movil-06-contacto-y-ubicacion.webp",
+                "src": "folio/p1-movil-07-contacto-y-ubicacion.webp",
                 "ancho": 780,
                 "alto": 2702
               }
@@ -253,14 +279,14 @@
             {
               "nombre": "Reservar cita",
               "ordenador": {
-                "src": "folio/p1-ordenador-07-reservar-cita.webp",
+                "src": "folio/p1-ordenador-08-reservar-cita.webp",
                 "ancho": 1920,
-                "alto": 1778
+                "alto": 1779
               },
               "movil": {
-                "src": "folio/p1-movil-07-reservar-cita.webp",
+                "src": "folio/p1-movil-08-reservar-cita.webp",
                 "ancho": 780,
-                "alto": 2202
+                "alto": 2200
               }
             }
           ]
@@ -319,27 +345,40 @@
               }
             },
             {
-              "nombre": "Servicios destacados",
+              "nombre": "Quiénes somos",
               "ordenador": {
-                "src": "rubrica/p1-ordenador-02-servicios-destacados.webp",
+                "src": "rubrica/p1-ordenador-02-quienes-somos.webp",
                 "ancho": 1920,
-                "alto": 2300
+                "alto": 1053
               },
               "movil": {
-                "src": "rubrica/p1-movil-02-servicios-destacados.webp",
+                "src": "rubrica/p1-movil-02-quienes-somos.webp",
                 "ancho": 780,
-                "alto": 2846
+                "alto": 1154
+              }
+            },
+            {
+              "nombre": "Servicios destacados",
+              "ordenador": {
+                "src": "rubrica/p1-ordenador-03-servicios-destacados.webp",
+                "ancho": 1920,
+                "alto": 2325
+              },
+              "movil": {
+                "src": "rubrica/p1-movil-03-servicios-destacados.webp",
+                "ancho": 780,
+                "alto": 2868
               }
             },
             {
               "nombre": "Resultados",
               "ordenador": {
-                "src": "rubrica/p1-ordenador-03-resultados.webp",
+                "src": "rubrica/p1-ordenador-04-resultados.webp",
                 "ancho": 1920,
-                "alto": 1034
+                "alto": 1035
               },
               "movil": {
-                "src": "rubrica/p1-movil-03-resultados.webp",
+                "src": "rubrica/p1-movil-04-resultados.webp",
                 "ancho": 780,
                 "alto": 1572
               }
@@ -347,25 +386,25 @@
             {
               "nombre": "Equipo",
               "ordenador": {
-                "src": "rubrica/p1-ordenador-04-equipo.webp",
+                "src": "rubrica/p1-ordenador-05-equipo.webp",
                 "ancho": 1920,
-                "alto": 1320
+                "alto": 1319
               },
               "movil": {
-                "src": "rubrica/p1-movil-04-equipo.webp",
+                "src": "rubrica/p1-movil-05-equipo.webp",
                 "ancho": 780,
-                "alto": 1436
+                "alto": 1434
               }
             },
             {
               "nombre": "Preguntas frecuentes",
               "ordenador": {
-                "src": "rubrica/p1-ordenador-05-preguntas-frecuentes.webp",
+                "src": "rubrica/p1-ordenador-06-preguntas-frecuentes.webp",
                 "ancho": 1920,
                 "alto": 950
               },
               "movil": {
-                "src": "rubrica/p1-movil-05-preguntas-frecuentes.webp",
+                "src": "rubrica/p1-movil-06-preguntas-frecuentes.webp",
                 "ancho": 780,
                 "alto": 1346
               }
@@ -373,25 +412,25 @@
             {
               "nombre": "Contacto y ubicación",
               "ordenador": {
-                "src": "rubrica/p1-ordenador-06-contacto-y-ubicacion.webp",
+                "src": "rubrica/p1-ordenador-07-contacto-y-ubicacion.webp",
                 "ancho": 1920,
                 "alto": 1557
               },
               "movil": {
-                "src": "rubrica/p1-movil-06-contacto-y-ubicacion.webp",
+                "src": "rubrica/p1-movil-07-contacto-y-ubicacion.webp",
                 "ancho": 780,
-                "alto": 2358
+                "alto": 2360
               }
             },
             {
               "nombre": "Reservar cita",
               "ordenador": {
-                "src": "rubrica/p1-ordenador-07-reservar-cita.webp",
+                "src": "rubrica/p1-ordenador-08-reservar-cita.webp",
                 "ancho": 1920,
                 "alto": 1155
               },
               "movil": {
-                "src": "rubrica/p1-movil-07-reservar-cita.webp",
+                "src": "rubrica/p1-movil-08-reservar-cita.webp",
                 "ancho": 780,
                 "alto": 1788
               }

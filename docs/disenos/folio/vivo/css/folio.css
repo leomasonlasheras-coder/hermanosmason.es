@@ -563,6 +563,58 @@ a {
 .apertura--centro .numero { margin-inline: auto; }
 .apertura--centro .apertura__entrada { max-width: 40ch; }
 
+/* ------------------------------------------------------------- el prólogo: quiénes somos
+   Antes del capítulo I, sin número, como el prólogo de un libro: una carta corta de
+   quien está detrás, firmada al pie con su nombre en cursiva y el año en Inter.
+   En el móvil, el título, la carta y, debajo, la foto pequeña junto a la firma, como
+   los retratos del equipo: así el índice de precios queda a menos de una pantalla. */
+
+.prologo__pliego {
+  grid-template-columns: 6.5rem minmax(0, 1fr);
+  grid-template-areas:
+    "titulo titulo"
+    "carta carta"
+    "foto firma";
+  gap: 0 1.25rem;
+  align-items: center;
+}
+.prologo__titulo { grid-area: titulo; }
+.prologo__texto { display: contents; }
+.prologo__carta {
+  grid-area: carta;
+  max-width: 36ch;
+  margin-top: 1.5rem;
+  font-size: 1.1875rem;
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+.prologo__foto {
+  grid-area: foto;
+  width: 100%;
+  margin-top: 2rem;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+}
+.prologo__firma {
+  grid-area: firma;
+  display: grid;
+  justify-items: start;
+  gap: .35rem;
+  margin-top: 2rem;
+}
+.prologo__nombre {
+  font-size: 1.75rem;
+  font-style: italic;
+  line-height: 1.1;
+}
+/* El año va en Inter, como las fechas de las reseñas: en versalitas de Garamond, las
+   cifras salían redondas y "0000" se leía "OOOO". */
+.prologo__desde {
+  font: 500 .8125rem / 1.3 var(--sans);
+  letter-spacing: .04em;
+  color: var(--tinta-suave);
+}
+
 /* ------------------------------------------------------------- I. servicios: el índice */
 
 .indice { border-top: 1px solid var(--tinta); }
@@ -1140,6 +1192,24 @@ a {
   }
 
   .pliego { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--lomo); }
+
+  /* El prólogo en el pliego: la lámina en la página izquierda, pegada al lomo, y la
+     carta en la derecha, arriba como ella, con la firma al pie a la derecha de la
+     medida, como se firma un prólogo. */
+  .prologo__pliego {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-areas:
+      "foto titulo"
+      "foto texto";
+    grid-template-rows: auto 1fr;
+    column-gap: var(--lomo);
+    align-items: start;
+  }
+  .prologo__foto { justify-self: end; width: min(100%, 25rem); margin-top: 0; }
+  .prologo__texto { display: block; grid-area: texto; max-width: 33ch; font-size: 1.3125rem; }
+  .prologo__carta { max-width: none; margin-top: 1.75rem; font-size: inherit; line-height: 1.5; }
+  .prologo__firma { justify-items: end; margin-top: 2.25rem; text-align: right; }
+  .prologo__nombre { font-size: 2rem; }
 
   .servicios .pliego,
   .preguntas .pliego { align-items: start; }
