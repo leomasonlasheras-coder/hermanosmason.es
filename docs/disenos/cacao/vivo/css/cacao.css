@@ -715,6 +715,17 @@ p { margin: 0; }
   .precio__cifra { font-size: 2rem; }
 }
 
+/* Con cuatro (la muestra, desde el 07-12-2026), los cuatro en una fila, y bajan la
+   segunda y la cuarta: con tres por fila, la cuarta se quedaba sola. */
+@container bloque (min-width: 700px) {
+  .servicios__lista:has(> :nth-child(4):last-child) { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .servicios__lista:has(> :nth-child(4):last-child) > .servicio:nth-child(n) { margin-top: 0; margin-bottom: 0; }
+  .servicios__lista:has(> :nth-child(4):last-child) > .servicio:nth-child(even) {
+    margin-top: var(--escalon);
+    margin-bottom: calc(var(--escalon) * -1);
+  }
+}
+
 /* ---------- Bloques: medidas comunes ---------- */
 
 .bloque {
@@ -827,6 +838,11 @@ p { margin: 0; }
 .resultado:nth-child(3) { margin-top: clamp(10px, 1.5cqi, 24px); }
 .resultado:nth-child(4) { margin-top: clamp(40px, 7cqi, 104px); }
 .resultado img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
+/* En el inicio, cada resultado lleva a su categoría: la foto entera. */
+.resultado figure { position: relative; }
+.resultado figcaption a { color: inherit; text-decoration: none; }
+.resultado figcaption a::after { content: ""; position: absolute; inset: 0; }
+.resultado:hover figcaption a { text-decoration: underline; text-underline-offset: .25em; }
 .resultado figcaption {
   margin-top: 14px;
   font-style: italic;
@@ -1194,6 +1210,37 @@ p { margin: 0; }
   .ficha-servicio:nth-child(even) .ficha-servicio__texto { grid-column: 1 / -1; grid-row: auto; }
   .ficha-servicio .rotulo { margin: calc(var(--s) * -.7) 0 0; }
   .ficha-servicio__foto img { aspect-ratio: 4 / 3; }
+}
+
+/* ---------- La página de cada categoría ----------
+   Desde el 07-12-2026 cada grupo de servicios tiene su página (servicios/<grupo>/), y
+   ya no hay una con todos: la cabeza en cacao, con el nombre mordido, "en tu ciudad",
+   el texto, «Reservar cita» y la foto; los precios en claro, la carta a la derecha de
+   PRECIOS; sus tres resultados en cacao; los otros servicios en claro, como las
+   tarjetas del inicio, y el cierre. Los tonos se turnan como en el inicio. */
+
+.cabeza-pagina__texto .categoria__descripcion { color: var(--texto); }
+/* En el ordenador, el nombre y el texto a la izquierda y la foto a su lado, desde
+   arriba: debajo del nombre quedaba media pantalla vacía. */
+@container bloque (min-width: 700px) {
+  .categoria .cabeza-pagina__marco { grid-template-rows: auto 1fr; }
+  .categoria .rotulo { grid-column: 1 / 8; }
+  .categoria .cabeza-pagina__texto { grid-column: 1 / 7; }
+  .categoria .cabeza-pagina__foto { grid-column: 8 / -1; grid-row: 1 / span 2; margin-top: 0; }
+  .categoria .cabeza-pagina__foto img { aspect-ratio: 4 / 5; }
+}
+
+.precios__marco { align-items: start; }
+.precios .rotulo { grid-column: 1 / 5; }
+.precios .carta { grid-column: 6 / -1; }
+
+@container bloque (min-width: 700px) {
+  .resultados--grupo .resultados__lista { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+@container bloque (max-width: 699px) {
+  .precios .rotulo, .precios .carta { grid-column: 1 / -1; }
+  .precios .carta { margin-top: 28px; }
 }
 
 /* ---------- Legales ---------- */

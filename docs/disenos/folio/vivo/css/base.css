@@ -91,7 +91,7 @@
   --t-titulo: clamp(1.75rem, 2.6vw, 2.375rem);
   --t-cierre: clamp(2rem, 3.6vw, 3.125rem);
   --t-pagina: clamp(2.25rem, 4.4vw, 3.75rem);
-  --t-grupo: clamp(1.5rem, 2.2vw, 2rem);            /* los grupos de la página de Servicios */
+  --t-grupo: clamp(1.5rem, 2.2vw, 2rem);            /* sin uso desde el 07-12-2026 (era la página de Servicios) */
   --t-portada: clamp(3.25rem, 7.2vw, 7rem);
   --t-portada-movil: clamp(2.75rem, 13vw, 4.5rem);
   --t-portada-baja: clamp(3.25rem, 6vw, 5.75rem);   /* portátiles bajos */
@@ -241,7 +241,7 @@ a {
    Tres y solo tres (guía de diseño: coherencia y jerarquía):
    - .boton, el primario: «Reservar cita». Relleno, el único de su color en la vista.
    - .boton.boton--secundario: con borde (Llamar).
-   - .enlace: el terciario (Ver precios, Ver todos los servicios, Cómo llegar).
+   - .enlace: el terciario (Ver precios, Cómo llegar).
    Los colores salen del contexto: sobre papel, tinta; en una banda o sobre la foto,
    al revés. Con la guía de paletas, de sus funciones: el primario se rellena de otro
    escalón con el ratón encima (hover) y de otro al pulsarlo. */
@@ -758,7 +758,7 @@ a {
   text-wrap: balance;
 }
 .servicio__nombre a { text-decoration: none; }
-/* La tarjeta entera lleva a su grupo en Servicios. */
+/* La tarjeta entera lleva a la página de su categoría. */
 .servicio__nombre a::after { content: ""; position: absolute; inset: 0; }
 .servicio:hover .servicio__nombre a { text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: .22em; }
 .servicio__precio {
@@ -781,6 +781,11 @@ a {
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 1.75rem 1rem;
 }
+.lamina { position: relative; }
+/* En el inicio, cada resultado lleva a su categoría: la lámina entera. */
+.lamina figcaption a { text-decoration: none; }
+.lamina figcaption a::after { content: ""; position: absolute; inset: 0; }
+.lamina:hover figcaption a { text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: .22em; }
 .lamina img {
   width: 100%;
   aspect-ratio: 4 / 5;
@@ -1009,6 +1014,9 @@ a {
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 3.5rem clamp(1.5rem, 2.5vw, 2.5rem);
   }
+  /* Con cuatro (la muestra, desde el 07-12-2026), los cuatro en una fila: con tres por
+     fila, el cuarto se quedaba solo. */
+  :where(html:not([data-servicios="indice"])) .servicios__lista:has(> :nth-child(4):last-child) { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .servicio {
     grid-template-columns: 1fr;
     gap: 0;
@@ -1051,7 +1059,7 @@ a {
 }
 
 /* ------------------------------------------------------------- cabeza de las páginas
-   Servicios y las legales: sin foto; el titular, un escalón más grande que el de las
+   Las categorías y las legales: el titular, un escalón más grande que el de las
    secciones, con lo que hace debajo. */
 
 .cabeza-pagina { padding-top: calc(var(--bloque) * .8); }
@@ -1070,61 +1078,50 @@ a {
 .cabeza-pagina--legal .cabeza__entrada { margin-top: 1rem; }
 .cabeza-pagina--legal { padding-bottom: calc(var(--bloque) * .5); }
 
-/* El índice de los grupos: a qué parte de la página saltar. */
-.sumario { margin-top: 2.5rem; border-top: 1px solid var(--raya); }
-.sumario ul { display: flex; flex-wrap: wrap; column-gap: 2rem; padding-top: .5rem; }
-.sumario a {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  font-weight: var(--peso-partida);
-  text-decoration: underline;
-  text-decoration-color: var(--raya);
-  text-decoration-thickness: 1.5px;
-  text-underline-offset: .3em;
-}
-.sumario a:hover { text-decoration-color: currentColor; }
+/* ------------------------------------------------------------- la página de cada categoría
+   Desde el 07-12-2026 cada grupo de servicios tiene su página (servicios/<grupo>/):
+   la portada con su nombre y la ciudad en el h1, lo que es, «Reservar cita» y su foto;
+   luego sus precios, sus resultados, los otros servicios y el cierre. */
 
-/* ------------------------------------------------------------- los grupos de Servicios */
-
-.grupo { scroll-margin-top: var(--cabecera); }
-/* Los grupos van más juntos que las secciones del inicio: son partes de una carta. El
-   primero, sin filete: ya lo lleva el índice. */
-.seccion.grupo { padding-bottom: calc(var(--bloque) * .55); }
-.seccion.grupo > .marco { padding-top: calc(var(--bloque) * .55); }
-:where(html:not([data-secciones]), [data-secciones="bandas"], [data-secciones="superficie"]) .seccion.grupo + .seccion--banda,
-:where([data-secciones="cierre"]) .seccion.grupo + .reservar { margin-top: calc(var(--bloque) * .45); }
-.cabeza-pagina + .grupo > .marco { padding-top: 0; background: none; }
-.cabeza-pagina:has(+ .grupo) { padding-bottom: calc(var(--bloque) * .6); }
-.grupo__marco {
-  display: grid;
-  grid-template-columns: 6.5rem minmax(0, 1fr);
-  grid-template-areas:
-    "foto titulo"
-    "foto descripcion"
-    "lista lista";
-  column-gap: 1.25rem;
-  align-content: start;
-}
-.grupo__texto { display: contents; }
-.grupo__foto { grid-area: foto; align-self: start; }
-.grupo__foto img {
+.seccion.categoria { padding-bottom: calc(var(--bloque) * .7); }
+.categoria__marco { display: grid; gap: 1.75rem; }
+.categoria__texto { display: grid; gap: 1rem; justify-items: start; max-width: 56ch; }
+.categoria__descripcion { font-size: var(--t-destacado); line-height: 1.45; text-wrap: pretty; }
+.categoria__entrada { color: var(--texto-suave); text-wrap: pretty; }
+.categoria .acciones { margin-top: .75rem; }
+.categoria__foto img {
   width: 100%;
-  aspect-ratio: 4 / 5;
+  aspect-ratio: 4 / 3;
   object-fit: cover;
   border-radius: var(--forma-foto);
 }
-.grupo__titulo { grid-area: titulo; align-self: end; font-size: var(--t-grupo); }
-.grupo__descripcion {
-  grid-area: descripcion;
-  margin-top: .6rem;
-  color: var(--texto-suave);
-  text-wrap: pretty;
+
+/* Los precios: el titular a un lado y la lista al otro, como las preguntas. */
+.precios .cabeza { grid-template-columns: 1fr; }
+
+/* Los resultados de la categoría: tres por fila en el ordenador; en el móvil se
+   deslizan de lado, como las reseñas, para no alejar «Otros servicios». */
+@media (max-width: 899px) {
+  .resultados--grupo .laminas {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: 72%;
+    gap: 1rem;
+    margin-inline: calc(-1 * var(--margen));
+    padding-inline: var(--margen);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--margen);
+    scrollbar-width: none;
+  }
+  .resultados--grupo .laminas::-webkit-scrollbar { display: none; }
+  .resultados--grupo .laminas > li { scroll-snap-align: start; }
 }
+
 
 /* La lista de precios (regla 9): fijo, desde, por unidad, según el largo, según quién
    lo haga, gratis, y con o sin duración. */
-.lista-precios { grid-area: lista; margin-top: 1.75rem; border-top: 1px solid var(--texto); }
+.lista-precios { border-top: 1px solid var(--texto); }
 .linea {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
@@ -1180,17 +1177,34 @@ a {
 .legal .enlace { margin-top: 1rem; }
 
 @media (min-width: 900px) {
-  .grupo__marco {
-    grid-template-columns: minmax(0, 3fr) minmax(0, 7fr);
-    grid-template-rows: auto auto 1fr;
-    grid-template-areas:
-      "foto titulo"
-      "foto descripcion"
-      "foto lista";
+  .categoria__marco {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    grid-template-rows: auto 1fr;
+    grid-template-areas: "titulo foto" "texto foto";
     column-gap: clamp(2.5rem, 6vw, 6rem);
+    row-gap: 2rem;
+    align-items: start;
   }
-  .grupo__titulo { align-self: start; }
-  .lista-precios { margin-top: 2.25rem; align-self: start; }
+  .categoria__titulo { grid-area: titulo; }
+  .categoria__texto { grid-area: texto; }
+  .categoria__foto { grid-area: foto; }
+  /* La foto, sin pasar de la primera pantalla: los precios, cerca. */
+  .categoria__foto img { aspect-ratio: 4 / 5; max-height: min(34rem, calc(100svh - var(--cabecera) - 6rem)); }
+
+  .precios__marco {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    column-gap: clamp(2rem, 6vw, 6rem);
+    align-items: start;
+  }
+  .precios .cabeza { margin-bottom: 0; }
+
+  .resultados--grupo .laminas { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1.5rem, 2.5vw, 2.5rem); }
+
+  /* Los otros servicios, pequeños: la foto al lado, como en el móvil. Son un paso a
+     otra página, no la carta del inicio. */
+  .otros .servicio { grid-template-columns: 6.5rem minmax(0, 1fr); gap: 1.25rem; }
+  .otros .servicio__texto { margin-top: 0; padding-top: 0; border-top: 0; }
   .linea {
     grid-template-columns: minmax(0, 1fr) 6.5rem 9rem;
     grid-template-areas: "nombre duracion precio";

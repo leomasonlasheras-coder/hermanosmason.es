@@ -18,7 +18,8 @@
      oscuro en el centro, donde va el texto, y más claro hacia los bordes.
    - Los servicios del inicio son cuatro, no seis (el usuario: "reduce los servicios de 6
      a 4 para que queden como en la imagen de referencia"): el damero de dos por dos.
-     La página de Servicios los lleva todos.
+     Desde el 07-12-2026, la muestra de todos los diseños lleva cuatro, cada uno con su
+     página.
    - Los rótulos pequeños (el oficio de la portada, la firma de la carta, la
      especialidad, los títulos de los datos y el "desde") van en la cursiva de la lámina.
    - Sin filetes entre secciones: el aire y las fotos ya las separan.
@@ -311,6 +312,29 @@
   .servicios__lista { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0; }
   .servicio__texto { margin-top: 0; padding-top: 0; border-top: 0; }
   .laminas { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; }
+}
+
+/* ---- la página de cada categoría (07-12-2026)
+   Los precios, centrados como las demás cabezas: el titular encima y la lista debajo.
+   Los resultados y los otros servicios, a sangre como en el inicio: los resultados, en
+   una fila (en el móvil se deslizan de lado, sin margen) y los otros servicios, tres
+   cuadros en una fila, con el texto dentro. */
+.resultados--grupo .laminas { gap: 0; }
+@media (max-width: 899px) {
+  .resultados--grupo .laminas {
+    margin-inline: calc(50% - 50vw);
+    padding-inline: 0;
+    scroll-padding-inline: 0;
+  }
+}
+.otros .servicio { grid-template-columns: minmax(0, 1fr); gap: 0; }
+@media (min-width: 900px) {
+  .precios__marco { display: block; }
+  .precios .cabeza { margin-bottom: clamp(2.25rem, 4vw, 3.5rem); }
+  .precios .lista-precios { max-width: 46rem; margin-inline: auto; }
+  .resultados--grupo .laminas { gap: 0; }
+  .otros .servicios__lista { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .otros .servicio { grid-template-columns: minmax(0, 1fr); gap: 0; }
 }
 
 /* ---- Reserva tu cita: la fachada a sangre detrás, con el mismo velo. La foto, de

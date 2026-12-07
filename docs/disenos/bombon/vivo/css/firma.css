@@ -7,7 +7,8 @@
      (07-12-2026; la primera versión las llevaba rosa, espresso y crema). Lo que se monta
      lo dicen la sombra y un filete muy fino.
    - En el ordenador, tres por fila: la del centro va un poco más abajo y por detrás, y
-     las de los lados se le montan por encima de los bordes.
+     las de los lados se le montan por encima de los bordes. Con cuatro, en una fila: la
+     segunda y la cuarta, abajo y por detrás.
    - En el móvil, una columna: cada ficha se monta sobre el pie de la anterior, una a
      la izquierda y otra a la derecha.
    - Lo que queda debajo de otra ficha es solo su margen: el nombre, el precio y la
@@ -97,9 +98,33 @@
     padding: 0 .375rem .5rem;
     border-top: 0;
   }
+  /* Con cuatro (la muestra, desde el 07-12-2026, y la base los pone en una fila): la
+     segunda y la cuarta, abajo y por detrás; la cuarta, que va en el borde, solo se mete
+     por debajo de la tercera. */
+  .servicios__lista:has(> :nth-child(4):last-child) > .servicio:nth-child(n) {
+    z-index: 1;
+    top: 0;
+    margin-inline: 0;
+    padding-inline: var(--ficha-relleno);
+    filter: drop-shadow(0 2px 4px var(--ficha-sombra-cerca)) drop-shadow(0 16px 24px var(--ficha-sombra));
+  }
+  .servicios__lista:has(> :nth-child(4):last-child) > .servicio:nth-child(even) {
+    z-index: 0;
+    top: 3rem;
+    filter: drop-shadow(0 2px 4px var(--ficha-sombra-cerca));
+  }
+  .servicios__lista:has(> :nth-child(4):last-child) > .servicio:nth-child(2) {
+    margin-inline: calc(-1 * var(--ficha-solape));
+    padding-inline: calc(var(--ficha-relleno) + var(--ficha-solape));
+  }
+  .servicios__lista:has(> :nth-child(4):last-child) > .servicio:nth-child(4) {
+    margin-inline-start: calc(-1 * var(--ficha-solape));
+    padding-inline-start: calc(var(--ficha-relleno) + var(--ficha-solape));
+  }
   /* Al pasar el ratón, delante de todas. */
   .servicio:hover,
-  .servicio:focus-within { z-index: 2; }
+  .servicio:focus-within,
+  .servicios__lista:has(> :nth-child(4):last-child) > .servicio:is(:hover, :focus-within) { z-index: 2; }
   .con-movimiento .servicio { transition: translate .45s var(--curva); }
   .con-movimiento .servicio:hover { translate: 0 -6px; }
 }
