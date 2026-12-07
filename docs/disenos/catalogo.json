@@ -143,12 +143,12 @@
               "ordenador": {
                 "src": "cacao/p1-ordenador-08-reservar-cita.webp",
                 "ancho": 1920,
-                "alto": 2013
+                "alto": 1206
               },
               "movil": {
                 "src": "cacao/p1-movil-08-reservar-cita.webp",
                 "ancho": 780,
-                "alto": 2492
+                "alto": 1620
               }
             }
           ]
@@ -297,12 +297,12 @@
               "ordenador": {
                 "src": "folio/p1-ordenador-08-reservar-cita.webp",
                 "ancho": 1920,
-                "alto": 1425
+                "alto": 1113
               },
               "movil": {
                 "src": "folio/p1-movil-08-reservar-cita.webp",
                 "ancho": 780,
-                "alto": 2042
+                "alto": 1484
               }
             }
           ]
@@ -451,12 +451,12 @@
               "ordenador": {
                 "src": "rubrica/p1-ordenador-08-reservar-cita.webp",
                 "ancho": 1920,
-                "alto": 1155
+                "alto": 843
               },
               "movil": {
                 "src": "rubrica/p1-movil-08-reservar-cita.webp",
                 "ancho": 780,
-                "alto": 1788
+                "alto": 1230
               }
             }
           ]
@@ -605,12 +605,12 @@
               "ordenador": {
                 "src": "bombon/p1-ordenador-08-reservar-cita.webp",
                 "ancho": 1920,
-                "alto": 1155
+                "alto": 843
               },
               "movil": {
                 "src": "bombon/p1-movil-08-reservar-cita.webp",
                 "ancho": 780,
-                "alto": 1876
+                "alto": 1320
               }
             }
           ]
@@ -759,12 +759,12 @@
               "ordenador": {
                 "src": "pauta/p1-ordenador-08-reservar-cita.webp",
                 "ancho": 1920,
-                "alto": 1254
+                "alto": 929
               },
               "movil": {
                 "src": "pauta/p1-movil-08-reservar-cita.webp",
                 "ancho": 780,
-                "alto": 1998
+                "alto": 1402
               }
             }
           ]

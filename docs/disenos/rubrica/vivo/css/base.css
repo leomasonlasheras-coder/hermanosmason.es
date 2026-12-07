@@ -907,29 +907,34 @@ a {
 .reservar__texto { max-width: 44ch; color: var(--texto-suave); text-wrap: balance; }
 .reservar .acciones { justify-content: center; margin-top: .75rem; }
 
-/* ------------------------------------------------------------- pie */
+/* ------------------------------------------------------------- pie
+   Compacto desde el 07-12-2026 (el usuario: "como en la parte inferior lo relevante es
+   el botón de reservar, comprime esta zona"): el nombre y el oficio en una línea, los
+   enlaces seguidos en una tira (cada uno de 44 px de alto, regla 18) y lo legal en otra.
+   Los rótulos "Contacto" y "Síguenos" no se ven, pero siguen para los lectores de
+   pantalla. Así lo que manda abajo es «Reserva tu cita». */
 
 .pie {
-  padding-bottom: 1.5rem;
+  padding-bottom: .5rem;
   background: var(--fondo);
   color: var(--texto);
 }
 .pie__arriba {
   display: grid;
-  gap: 2rem;
-  padding-top: 3.5rem;
+  gap: .5rem;
+  padding-top: 1.5rem;
   border-top: 1px solid var(--raya);
 }
 /* Con bandas o cierre, el filete de arriba del pie separa la banda del pie de la del
    cierre; sin cierre (las legales), sobra. */
 :where(html:not([data-secciones]), [data-secciones="bandas"], [data-secciones="cierre"], [data-secciones="superficie"]) body:not(:has(#cita)) .pie__arriba { border-top-color: transparent; }
-.pie__marca { display: grid; align-content: start; gap: .5rem; }
+.pie__marca { display: flex; flex-wrap: wrap; align-items: baseline; gap: .15rem .75rem; }
 .pie__nombre {
   font-family: var(--letra-nombre);
-  font-size: var(--t-nombre);
+  font-size: var(--t-destacado);
   font-weight: var(--peso-nombre);
   font-style: var(--estilo-nombre);
-  line-height: 1.1;
+  line-height: 1.2;
   text-transform: var(--caja-nombre);
 }
 .pie__oficio {
@@ -940,15 +945,27 @@ a {
   font-variant-caps: var(--versalitas);
   color: var(--texto-suave);
 }
-.pie__columnas { display: grid; gap: 1.5rem; }
-.pie__enlaces { display: flex; flex-wrap: wrap; column-gap: 1.5rem; }
+/* Los datos, en una sola tira: las cajas de "Contacto" y "Síguenos" no cuentan, y sus
+   enlaces se ponen seguidos. */
+.pie__columnas { display: flex; flex-wrap: wrap; column-gap: 1.25rem; }
+.pie .dato,
+.pie .dato > p:not(.dato__titulo) { display: contents; }
+.pie .dato__titulo {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.pie .dato__enlace { font-size: var(--t-pequeno); }
 .pie__legal {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0 1.5rem;
-  margin-top: 3rem;
-  padding-top: .75rem;
+  gap: 0 1.25rem;
+  margin-top: .5rem;
   border-top: 1px solid var(--raya);
   font-family: var(--letra-ui);
   font-size: var(--t-mini);
@@ -956,7 +973,7 @@ a {
 }
 .pie__legal ul { display: flex; flex-wrap: wrap; column-gap: 1.25rem; }
 .pie__legal a { display: inline-flex; align-items: center; min-height: 44px; text-underline-offset: .3em; }
-.pie__muestra { flex-basis: 100%; padding-block: .5rem; }
+.pie__muestra { flex-basis: 100%; padding-bottom: .5rem; }
 
 /* ------------------------------------------------------------- las secciones en el ordenador */
 
@@ -1028,8 +1045,9 @@ a {
   .contacto__datos { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.25rem 2rem; }
   .dato--donde { grid-column: 1 / -1; }
 
-  .pie__arriba { grid-template-columns: minmax(0, 1fr) auto; column-gap: 4rem; }
-  .pie__columnas { grid-template-columns: auto auto; column-gap: 4rem; }
+  .pie__arriba { grid-template-columns: auto minmax(0, 1fr); align-items: center; column-gap: 3rem; padding-top: 1.25rem; }
+  .pie__columnas { justify-content: flex-end; column-gap: 1.5rem; }
+  .pie__muestra { flex-basis: auto; margin-left: auto; padding-bottom: 0; }
 }
 
 /* ------------------------------------------------------------- cabeza de las páginas

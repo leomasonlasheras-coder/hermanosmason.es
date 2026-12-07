@@ -1041,43 +1041,48 @@ p { margin: 0; }
   .reservar__llamada { margin-top: 28px; padding-bottom: 0; }
 }
 
-/* ---------- 11 · Pie ---------- */
+/* ---------- 11 · Pie ----------
+   Compacto desde el 07-12-2026, como en todos los diseños (el usuario: "como en la
+   parte inferior lo relevante es el botón de reservar, comprime esta zona"): sin el
+   rótulo gigante del nombre (el nombre sigue en la cabecera y en «© Tu nombre»), los
+   enlaces seguidos en una tira, de 44 px de alto (regla 18), y lo legal debajo. Los
+   rótulos "Contacto" y "Síguenos", solo para los lectores de pantalla. */
 
 .pie {
   container: bloque / inline-size;
-  padding: clamp(56px, 7vw, 104px) max(var(--margen), (100% - var(--maximo)) / 2) 28px;
+  padding: 20px max(var(--margen), (100% - var(--maximo)) / 2) 12px;
   border-top: 1px solid var(--raya);
 }
-.pie__columnas { row-gap: 32px; }
-.pie__columnas .dato { grid-column: span 4; }
-.pie__columnas .dato:first-child { grid-column: span 6; }
-.pie__columnas .dato p, .pie__columnas .dato a { font-size: 1rem; }
-.pie__redes { display: flex; gap: 18px; }
-.pie__marca {
-  display: grid;
-  margin: clamp(48px, 6cqi, 88px) 0 0;
-  font-weight: 400;
-  line-height: 1;
+.pie__columnas { display: flex; flex-wrap: wrap; align-items: center; column-gap: 22px; }
+.pie .dato,
+.pie .dato > p:not(.dato__titulo),
+.pie__enlaces,
+.pie__redes { display: contents; }
+.pie .dato__titulo {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
-.pie__marca .rotulo__mayus { grid-row: 2; }
-.pie__marca .rotulo__cursiva { --c: .2; grid-row: 1; }
+.pie .dato a { display: inline-flex; align-items: center; min-height: 44px; font-size: 1rem; }
+.pie__marca { display: none; }
 .pie__legal {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
-  gap: 12px 28px;
-  margin-top: 24px;
-  padding-top: 20px;
+  align-items: center;
+  gap: 4px 28px;
+  margin-top: 8px;
+  padding-top: 8px;
   border-top: 1px solid var(--raya);
   font-size: .9375rem;
   color: var(--texto-suave);
 }
 .pie__legal ul { display: flex; flex-wrap: wrap; gap: 6px 22px; margin: 0; padding: 0; list-style: none; }
 .pie__muestra { flex-basis: 100%; font-style: italic; }
-
-@container bloque (max-width: 699px) {
-  .pie__columnas .dato, .pie__columnas .dato:first-child { grid-column: 1 / -1; }
-}
 
 /* ---------- Páginas interiores: cabeza ---------- */
 

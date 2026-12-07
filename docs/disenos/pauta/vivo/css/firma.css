@@ -63,7 +63,7 @@
 .dato__titulo { margin-bottom: .2rem; font-size: var(--t-cursiva); color: var(--texto); }
 .desde { font-size: 1.15em; color: inherit; }
 .cabeza-pagina__oficio { font-size: clamp(1.375rem, 2vw, 1.75rem); }
-.pie__oficio { font-size: var(--t-cursiva); }
+.pie__oficio { font-size: 1.1875rem; }
 
 /* ============================================================== el texto, centrado */
 
@@ -187,6 +187,13 @@
 .resultados + .seccion { padding-top: var(--bloque); }
 .servicios + .seccion > .marco,
 .resultados + .seccion > .marco { padding-top: 0; }
+
+/* Para comprobar-diseno.py: el texto de las fotos a sangre se mide en la foto, como el
+   de la portada (se hereda). */
+.servicio,
+.lamina,
+.reservar,
+.cierre-con-foto .pie { --comprobar: foto; }
 
 /* Lo de dentro, como sobre la portada: letra clara sobre el velo. */
 .servicio,
@@ -319,6 +326,54 @@
   .reservar {
     background:
       var(--velo-foto),
+      url("../img/fachada.webp") 50% 50% / cover no-repeat,
+      var(--velo);
+  }
+}
+
+/* ---- Reserva tu cita y el pie, sobre la misma foto (el usuario, 07-12-2026: "que la
+   imagen del footer fuese el fondo del footer completo"). «Reserva tu cita» va en el
+   contenido y el pie fuera, y el HTML es el de la base: la foto va en un ::before del
+   bloque de reservar tan alto como los dos juntos, y el pie, transparente, por encima.
+   Las medidas las pone js/firma.js (--cierre-reservar, --cierre-alto) con la clase
+   .cierre-con-foto; sin JS, o en las páginas sin el bloque (las legales), el bloque
+   lleva su foto (arriba) y el pie va en negro liso.
+   El velo, uno para todo: el degradado de siempre detrás de «Reserva tu cita», y en el
+   pie, del 80 % de sus bordes al 88 %, por la letra pequeña (el aviso legal). */
+:root { --velo-pie: color-mix(in oklab, var(--velo) 88%, transparent); }
+/* Sobre la foto, el texto del bloque en el crema entero, no en el suave (con el suave
+   se quedaba en 3,2:1 en el móvil con la muestra). */
+.reservar__texto { color: var(--texto); }
+.cierre-con-foto .reservar {
+  position: relative;
+  z-index: 0;
+  background: var(--velo);
+}
+.cierre-con-foto .reservar::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: -1;
+  height: var(--cierre-alto);
+  background:
+    var(--velo-foto) 0 0 / 100% var(--cierre-reservar) no-repeat,
+    linear-gradient(var(--velo-borde), var(--velo-pie) 12rem) 0 100% / 100% calc(100% - var(--cierre-reservar)) no-repeat,
+    url("../img/fachada-960.webp") 50% 50% / cover no-repeat,
+    var(--velo);
+  pointer-events: none;
+}
+.cierre-con-foto .pie {
+  position: relative;
+  z-index: 1;
+  background: transparent;
+}
+@media (min-width: 900px) {
+  .cierre-con-foto .reservar::before {
+    background:
+      var(--velo-foto) 0 0 / 100% var(--cierre-reservar) no-repeat,
+      linear-gradient(var(--velo-borde), var(--velo-pie) 12rem) 0 100% / 100% calc(100% - var(--cierre-reservar)) no-repeat,
       url("../img/fachada.webp") 50% 50% / cover no-repeat,
       var(--velo);
   }
