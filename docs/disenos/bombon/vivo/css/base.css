@@ -1288,7 +1288,8 @@ a {
   }
   @supports ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
     .reservar-fijo::before {
-      background: linear-gradient(color-mix(in oklab, var(--papel) 50%, transparent) 45%, color-mix(in oklab, var(--papel) 92%, transparent));
+      /* Más transparente desde el 07-12-2026 (el usuario): del 50 % y el 92 % al 20 % y el 65 %. */
+      background: linear-gradient(color-mix(in oklab, var(--papel) 20%, transparent) 45%, color-mix(in oklab, var(--papel) 65%, transparent));
       -webkit-backdrop-filter: blur(32px) saturate(1.2);
       backdrop-filter: blur(32px) saturate(1.2);
     }

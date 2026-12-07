@@ -39,11 +39,13 @@
   --raya-tinta: color-mix(in oklab, var(--papel) var(--mezcla-raya), var(--tinta));
 
   /* El contexto: lo que usan las piezas. Dentro de una banda o sobre la foto cambia,
-     y todo lo de dentro cambia solo. */
-  --fondo: var(--papel);
-  --texto: var(--tinta);
-  --texto-suave: var(--tinta-suave);
-  --raya: var(--raya-papel);
+     y todo lo de dentro cambia solo. En los diseños con la guía de paletas (desde el
+     07-12-2026, estructura\paleta.md) sale de sus funciones, las --color-… de su
+     tema.css; en los de antes no existen, y sale de las dos tintas. */
+  --fondo: var(--color-fondo, var(--papel));
+  --texto: var(--color-texto, var(--tinta));
+  --texto-suave: var(--color-texto-secundario, var(--tinta-suave));
+  --raya: var(--color-separador, var(--raya-papel));
 
   /* ---------------------------------------------------------------- letras */
   --letra-titulos: "Inter Tight", "Helvetica Neue", Helvetica, Arial, sans-serif;
@@ -108,18 +110,71 @@
 }
 
 /* Lo invertido: las bandas (con data-secciones="bandas"), el cierre (con "cierre"), el
-   pie de los dos y lo que lleve la clase. Dentro se dan la vuelta las tintas. */
+   pie de los tres (y de "superficie") y lo que lleve la clase. Dentro se dan la vuelta
+   las tintas; con la guía de paletas, sus funciones de lo oscuro (paso 8). */
 .invertido,
 :where(html:not([data-secciones]), [data-secciones="bandas"]) .seccion--banda,
 :where([data-secciones="cierre"]) .reservar,
-:where(html:not([data-secciones]), [data-secciones="bandas"], [data-secciones="cierre"]) .pie {
-  --fondo: var(--tinta);
-  --texto: var(--papel);
-  --texto-suave: var(--papel-suave);
-  --raya: var(--raya-tinta);
+:where(html:not([data-secciones]), [data-secciones="bandas"], [data-secciones="cierre"], [data-secciones="superficie"]) .pie {
+  --fondo: var(--color-fondo-oscuro, var(--tinta));
+  --texto: var(--color-texto-sobre-oscuro, var(--papel));
+  --texto-suave: var(--color-texto-secundario-sobre-oscuro, var(--papel-suave));
+  --raya: var(--color-separador-sobre-oscuro, var(--raya-tinta));
   background: var(--fondo);
   color: var(--texto);
 }
+
+/* La superficie (con data-secciones="superficie", o la clase): las bandas, Resultados y
+   Reservar, en la superficie destacada de la guía de paletas (el 30 %), y el pie en lo
+   oscuro. Solo para diseños con la guía; en uno de antes, un poco de tinta en el papel. */
+.superficie,
+:where([data-secciones="superficie"]) .seccion--banda {
+  --fondo: var(--color-superficie, color-mix(in oklab, var(--tinta) 8%, var(--papel)));
+  --texto: var(--color-texto-sobre-superficie, var(--color-texto, var(--tinta)));
+  --texto-suave: var(--color-texto-secundario-sobre-superficie, var(--tinta-suave));
+  --raya: var(--color-separador, var(--raya-papel));
+  --titulo: var(--color-titulo-sobre-superficie, var(--color-titulo));
+  --accion: var(--color-accion-sobre-superficie, var(--color-accion));
+  --accion-hover: var(--color-accion-hover-sobre-superficie, var(--color-accion-hover));
+  --accion-pulsado: var(--color-accion-pulsado-sobre-superficie, var(--color-accion-pulsado));
+  --enlace: var(--color-enlace-sobre-superficie, var(--color-enlace));
+  --foco: var(--color-foco-sobre-superficie, var(--color-foco));
+  background: var(--fondo);
+  color: var(--texto);
+}
+
+/* Lo que la guía de paletas pone aparte del texto y que no sale de las dos tintas: los
+   titulares, el botón (con su hover y su pulsado), los enlaces y el foco. Cada fondo
+   apunta a sus funciones. En un diseño sin la guía no existen, y cada pieza hace lo de
+   siempre: el titular y el enlace, del color del texto; el botón, de la tinta o del
+   acento, y el foco, del color de la letra. */
+:root,
+:is([data-portada="etiqueta"], [data-portada="cubierta"]) .portada__etiqueta {
+  --titulo: var(--color-titulo);
+  --accion: var(--color-accion);
+  --sobre-accion: var(--color-texto-sobre-accion);
+  --accion-hover: var(--color-accion-hover);
+  --accion-pulsado: var(--color-accion-pulsado);
+  --enlace: var(--color-enlace);
+  --foco: var(--color-foco);
+}
+.invertido,
+:where(html:not([data-secciones]), [data-secciones="bandas"]) .seccion--banda,
+:where([data-secciones="cierre"]) .reservar,
+:where(html:not([data-secciones]), [data-secciones="bandas"], [data-secciones="cierre"], [data-secciones="superficie"]) .pie,
+.portada,
+.cabecera-sobre-foto:not(.menu-abierto) .cabecera {
+  --titulo: var(--color-titulo-sobre-oscuro);
+  --accion: var(--color-accion-invertida);
+  --sobre-accion: var(--color-texto-sobre-accion-invertida);
+  --accion-hover: var(--color-accion-invertida-hover);
+  --accion-pulsado: var(--color-accion-invertida-pulsado);
+  --enlace: var(--color-enlace-sobre-oscuro);
+  --foco: var(--color-foco-sobre-oscuro);
+}
+/* Sobre la foto, los enlaces van del color del texto: la foto ya se lleva el contraste
+   (con una foto blanca, el azul de un enlace bajaba a 2,9:1). */
+.portada { --enlace: initial; }
 
 *, *::before, *::after { box-sizing: border-box; }
 
@@ -153,7 +208,7 @@ a {
   text-underline-offset: .25em;
 }
 
-:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+:focus-visible { outline: 2px solid var(--foco, currentColor); outline-offset: 4px; }
 
 .saltar {
   position: absolute;
@@ -179,6 +234,7 @@ a {
   letter-spacing: var(--espaciado-titulos);
   text-transform: var(--caja-titulos);
   text-wrap: balance;
+  color: var(--titulo, currentColor);
 }
 
 /* ------------------------------------------------------------- botones y enlaces
@@ -187,7 +243,8 @@ a {
    - .boton.boton--secundario: con borde (Llamar).
    - .enlace: el terciario (Ver precios, Ver todos los servicios, Cómo llegar).
    Los colores salen del contexto: sobre papel, tinta; en una banda o sobre la foto,
-   al revés. */
+   al revés. Con la guía de paletas, de sus funciones: el primario se rellena de otro
+   escalón con el ratón encima (hover) y de otro al pulsarlo. */
 
 .boton {
   display: inline-flex;
@@ -195,10 +252,10 @@ a {
   justify-content: center;
   min-height: 52px;
   padding: 0 1.75em;
-  border: 1.5px solid var(--acento, var(--texto));
+  border: 1.5px solid var(--accion, var(--acento, var(--texto)));
   border-radius: var(--radio);
-  background: var(--acento, var(--texto));
-  color: var(--sobre-acento, var(--fondo));
+  background: var(--accion, var(--acento, var(--texto)));
+  color: var(--sobre-accion, var(--sobre-acento, var(--fondo)));
   font-family: var(--letra-ui);
   font-size: var(--t-rotulo);
   font-weight: var(--peso-ui);
@@ -209,7 +266,15 @@ a {
   white-space: nowrap;
   transition: background-color .35s var(--curva), color .35s var(--curva), border-color .35s var(--curva);
 }
-.boton:hover { background: transparent; color: var(--acento, var(--texto)); }
+.boton:not(.boton--secundario):hover {
+  border-color: var(--accion-hover, var(--accion, var(--acento, var(--texto))));
+  background: var(--accion-hover, transparent);
+  color: var(--sobre-accion, var(--acento, var(--texto)));
+}
+.boton:not(.boton--secundario):active:hover {
+  border-color: var(--accion-pulsado, var(--accion, var(--acento, var(--texto))));
+  background: var(--accion-pulsado, transparent);
+}
 .boton--chico { min-height: 42px; padding: 0 1.25em; font-size: var(--t-mini); }
 .boton--secundario { border-color: var(--texto); background: transparent; color: var(--texto); }
 .boton--secundario:hover { background: var(--texto); color: var(--fondo); }
@@ -224,6 +289,7 @@ a {
   text-decoration: underline;
   text-decoration-thickness: 1.5px;
   text-underline-offset: .4em;
+  color: var(--enlace, currentColor);
 }
 .enlace:hover { text-decoration-thickness: 3px; }
 
@@ -540,10 +606,10 @@ a {
    abajo, con un filete del ancho del contenido (sin filete con data-secciones="aire").
    Con :where, para que lo de cada página pueda cambiarlo. */
 :where([data-secciones="filetes"], [data-secciones="aire"]) .seccion + .seccion,
-:where(html:not([data-secciones]), [data-secciones="bandas"]) .seccion:where(:not(.seccion--banda)) + .seccion:where(:not(.seccion--banda)),
+:where(html:not([data-secciones]), [data-secciones="bandas"], [data-secciones="superficie"]) .seccion:where(:not(.seccion--banda)) + .seccion:where(:not(.seccion--banda)),
 :where([data-secciones="cierre"]) .seccion:where(:not(.reservar)) + .seccion:where(:not(.reservar)) { padding-top: 0; }
 :where([data-secciones="filetes"], [data-secciones="aire"]) .seccion + .seccion > .marco,
-:where(html:not([data-secciones]), [data-secciones="bandas"]) .seccion:where(:not(.seccion--banda)) + .seccion:where(:not(.seccion--banda)) > .marco,
+:where(html:not([data-secciones]), [data-secciones="bandas"], [data-secciones="superficie"]) .seccion:where(:not(.seccion--banda)) + .seccion:where(:not(.seccion--banda)) > .marco,
 :where([data-secciones="cierre"]) .seccion:where(:not(.reservar)) + .seccion:where(:not(.reservar)) > .marco {
   padding-top: var(--bloque);
   background: linear-gradient(var(--raya), var(--raya)) 50% 0 / calc(100% - 2 * var(--margen)) 1px no-repeat;
@@ -594,6 +660,7 @@ a {
   text-decoration: underline;
   text-decoration-color: var(--raya);
   text-underline-offset: .3em;
+  color: var(--enlace, currentColor);
 }
 .dato__enlace:hover { text-decoration-color: currentColor; }
 
@@ -811,18 +878,22 @@ a {
 /* ------------------------------------------------------------- dónde estamos */
 
 .contacto__rejilla { display: grid; gap: 2.5rem; }
+/* El --radio de los botones, con tope: con 999px (botones en píldora) la foto saldría
+   ovalada. */
 .contacto__foto img {
   width: 100%;
   aspect-ratio: 3 / 2;
   object-fit: cover;
-  border-radius: var(--radio);
+  border-radius: min(var(--radio), 24px);
 }
 .contacto__datos { display: grid; gap: 2rem; }
 .dato__pista { margin-top: .2rem; font-size: var(--t-pequeno); color: var(--texto-suave); }
 /* El mapa (regla 17): una imagen servida desde la web, sin recortar (con cada clienta,
    la captura de Google Maps tal cual, con su atribución). */
 .mapa { display: block; margin-top: 1rem; }
-.mapa img { width: 100%; height: auto; border-radius: var(--radio); }
+/* El mapa, con 8px como mucho: una esquina más redonda se comería la atribución de
+   Google, que va en la esquina y no se puede recortar (regla 17). */
+.mapa img { width: 100%; height: auto; border-radius: min(var(--radio), 8px); }
 
 /* ------------------------------------------------------------- reservar */
 
@@ -851,7 +922,7 @@ a {
 }
 /* Con bandas o cierre, el filete de arriba del pie separa la banda del pie de la del
    cierre; sin cierre (las legales), sobra. */
-:where(html:not([data-secciones]), [data-secciones="bandas"], [data-secciones="cierre"]) body:not(:has(#cita)) .pie__arriba { border-top-color: transparent; }
+:where(html:not([data-secciones]), [data-secciones="bandas"], [data-secciones="cierre"], [data-secciones="superficie"]) body:not(:has(#cita)) .pie__arriba { border-top-color: transparent; }
 .pie__marca { display: grid; align-content: start; gap: .5rem; }
 .pie__nombre {
   font-family: var(--letra-nombre);
@@ -1003,7 +1074,7 @@ a {
    primero, sin filete: ya lo lleva el índice. */
 .seccion.grupo { padding-bottom: calc(var(--bloque) * .55); }
 .seccion.grupo > .marco { padding-top: calc(var(--bloque) * .55); }
-:where(html:not([data-secciones]), [data-secciones="bandas"]) .seccion.grupo + .seccion--banda,
+:where(html:not([data-secciones]), [data-secciones="bandas"], [data-secciones="superficie"]) .seccion.grupo + .seccion--banda,
 :where([data-secciones="cierre"]) .seccion.grupo + .reservar { margin-top: calc(var(--bloque) * .45); }
 .cabeza-pagina + .grupo > .marco { padding-top: 0; background: none; }
 .cabeza-pagina:has(+ .grupo) { padding-bottom: calc(var(--bloque) * .6); }
@@ -1217,7 +1288,8 @@ a {
   }
   @supports ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
     .reservar-fijo::before {
-      background: linear-gradient(color-mix(in oklab, var(--papel) 50%, transparent) 45%, color-mix(in oklab, var(--papel) 92%, transparent));
+      /* Más transparente desde el 07-12-2026 (el usuario): del 50 % y el 92 % al 20 % y el 65 %. */
+      background: linear-gradient(color-mix(in oklab, var(--papel) 20%, transparent) 45%, color-mix(in oklab, var(--papel) 65%, transparent));
       -webkit-backdrop-filter: blur(32px) saturate(1.2);
       backdrop-filter: blur(32px) saturate(1.2);
     }
@@ -1279,14 +1351,14 @@ a {
   background: linear-gradient(to bottom, color-mix(in oklab, var(--velo) 78%, transparent), color-mix(in oklab, var(--velo) 70%, transparent) var(--cabecera), color-mix(in oklab, var(--velo) 10%, transparent) 12rem, transparent 15rem);
 }
 :is([data-portada="etiqueta"], [data-portada="cubierta"]) .portada__etiqueta {
-  --fondo: var(--papel);
-  --texto: var(--tinta);
-  --texto-suave: var(--tinta-suave);
-  --raya: var(--raya-papel);
+  --fondo: var(--color-fondo, var(--papel));
+  --texto: var(--color-texto, var(--tinta));
+  --texto-suave: var(--color-texto-secundario, var(--tinta-suave));
+  --raya: var(--color-separador, var(--raya-papel));
   width: fit-content;
   max-width: min(44rem, 100%);
   padding: clamp(24px, 3.2vw, 48px);
-  border-radius: var(--radio);
+  border-radius: min(var(--radio), 24px);
   background: var(--fondo);
   color: var(--texto);
 }
@@ -1307,7 +1379,9 @@ a {
    "bandas": papel con filetes y unas bandas de tinta (Resultados, Reservar y el pie).
    "cierre": todo en papel con filetes, y en tinta solo Reservar y el pie (la
    contracubierta). "filetes": todo en papel, con filetes. "aire": todo en papel, sin
-   filetes. Todo, arriba: en "Lo invertido" y en "secciones". */
+   filetes. "superficie" (para la guía de paletas): como "bandas", pero Resultados y
+   Reservar en la superficie y solo el pie en lo oscuro. Todo, arriba: en "Lo
+   invertido", "La superficie" y "secciones". */
 
 /* ---- data-servicios: los servicios del inicio
    "tarjetas": con su foto. "indice": sin fotos, como una carta de precios a dos
