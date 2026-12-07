@@ -1,0 +1,22 @@
+/* Prueba "cristal hasta abajo" (07-12-2026). En el iPhone se vio que Safari deja
+   ver la página por detrás de la dirección mientras no haya nada fijo tocando el
+   borde de abajo, y que la barra de reservar, pegada a él, la volvía lisa. Aquí la
+   caja de la barra se separa 12 px del borde (los botones, en el mismo sitio: sale de
+   su margen de abajo) y solo su cristal (::before, que Safari no cuenta) baja hasta
+   el final, por detrás de la dirección: el mismo degradado sobre la barra y el papel
+   al 65 % por debajo, con el mismo desenfoque. */
+@media (max-width: 899px) {
+  .reservar-fijo {
+    bottom: 12px;
+    padding-bottom: env(safe-area-inset-bottom);
+    transform: translateY(calc(100% + 12px));
+  }
+  .reservar-fijo::before { bottom: -132px; }
+  @supports ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
+    .reservar-fijo::before {
+      background:
+        linear-gradient(color-mix(in oklab, var(--papel) 20%, transparent) 45%, color-mix(in oklab, var(--papel) 65%, transparent)) top / 100% calc(100% - 120px) no-repeat,
+        linear-gradient(color-mix(in oklab, var(--papel) 65%, transparent), color-mix(in oklab, var(--papel) 65%, transparent)) bottom / 100% 120px no-repeat;
+    }
+  }
+}

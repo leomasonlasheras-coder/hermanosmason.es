@@ -14,28 +14,28 @@
   a { display: block; padding: 1rem 1.1rem; border-radius: 14px; background: #fff; color: inherit; text-decoration: none; box-shadow: 0 1px 3px rgba(0,0,0,.12); }
   a b { display: block; font-size: 1.05rem; }
   a span { display: block; margin-top: .2rem; color: #666; font-size: .93rem; }
-  .nota, .datos { font-size: .93rem; color: #666; }
-  .datos { margin-top: 2rem; font: 12px/1.5 ui-monospace, monospace; color: #888; overflow-wrap: anywhere; }
+  .nota { font-size: .93rem; color: #666; }
+  .datos { margin: 2rem 0 0; padding: .75rem 1rem; border-radius: 10px; background: #fff; font: 13px/1.5 ui-monospace, monospace; color: #555; overflow-wrap: anywhere; }
   .sonda { position: fixed; visibility: hidden; padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }
 </style>
 </head>
 <body>
 <h1>Los bordes del iPhone</h1>
-<p>Cuatro versiones de Bombón. En cada una, baja hasta <b>Resultados</b> (la parte rosa) y mira arriba, junto a la hora, y abajo, junto a la dirección. Luego vuelve atrás y abre la siguiente.</p>
+<p>Tercera tanda. En cada una, baja hasta <b>Resultados</b> (la parte rosa) y sigue un poco; mira arriba, junto a la hora, y abajo, junto a la dirección. Luego sube un poco para que vuelva la cabecera.</p>
 <ol>
   <li><a href="1-ahora.html"><b>1 · Ahora</b><span>Como está publicada.</span></a></li>
-  <li><a href="2-bordes.html"><b>2 · Hasta los bordes</b><span>Con la cabecera escondida, la página se ve por detrás de la hora; el cristal de la barra de reservar sigue hasta abajo, por detrás de la dirección.</span></a></li>
-  <li><a href="3-sin-barra.html"><b>3 · Sin la barra de reservar</b><span>La 2 sin la barra de abajo, solo para saber si es ella la que deja lisa la franja de la hora. Mira arriba al bajar.</span></a></li>
-  <li><a href="4-color.html"><b>4 · Del color de lo que pasa</b><span>Las dos franjas toman el color de lo que hay debajo: rosa en Resultados, espresso en el pie; abajo, el tono del cristal, para que la barra parezca seguir hasta el final.</span></a></li>
+  <li><a href="2-propuesta.html"><b>2 · La propuesta</b><span>Arriba, la cabecera escondida se suelta del borde y la página pasa por detrás de la hora. Abajo, la barra de reservar ya no toca el borde y solo su cristal baja hasta el final, por detrás de la dirección. Mira también que los botones no queden tapados y que la cabecera vuelva bien al subir.</span></a></li>
+  <li><a href="3-sin-cabecera.html"><b>3 · Sin cabecera</b><span>Solo por si la 2 no funciona arriba: la página sin cabecera ni barra, para saber si la culpa es de la cabecera. Mira arriba al bajar.</span></a></li>
 </ol>
-<p class="nota">Con el móvil en vertical. Y mándale a Claude una captura de la línea gris de abajo.</p>
+<p class="nota">Con el móvil en vertical. Y una captura de este recuadro, para Claude:</p>
 <p class="datos" id="datos"></p>
 <div class="sonda" id="sonda"></div>
 <script>
   function datos() {
     var s = getComputedStyle(document.getElementById("sonda"));
-    var ios = (navigator.userAgent.match(/Version\/([\d.]+)/) || [])[1] || "?";
-    document.getElementById("datos").textContent = "Para Claude: Safari " + ios +
+    var v = (navigator.userAgent.match(/Version\/([\d.]+)/) || [])[1] || "?";
+    var ios = (navigator.userAgent.match(/OS (\d+)_(\d+)/) || []).slice(1).join(".") || "?";
+    document.getElementById("datos").textContent = "Safari " + v + " · iOS " + ios +
       " · márgenes " + [s.paddingTop, s.paddingRight, s.paddingBottom, s.paddingLeft].join(" ") +
       " · ventana " + innerWidth + "×" + innerHeight + " · visible " + Math.round(visualViewport.height) +
       " · html " + document.documentElement.clientHeight + " · pantalla " + screen.width + "×" + screen.height;

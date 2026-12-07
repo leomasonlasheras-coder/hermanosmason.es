@@ -1,0 +1,7 @@
+/* Prueba "la cabecera se suelta" (07-12-2026). En Safari 26.6 la página pasa por
+   detrás de la hora mientras nada esté pegado al borde de arriba; la cabecera
+   escondida seguía pegada (sticky), aunque fuera de la pantalla y con visibility
+   hidden, y Safari dejaba la franja lisa. Cuando acaba de esconderse se suelta
+   (suelta.js pone cabecera-suelta): vuelve a su sitio, arriba del todo de la página,
+   donde no se ve. Al subir se engancha otra vez y baja como siempre. */
+.cabecera-suelta .cabecera { position: relative; }
