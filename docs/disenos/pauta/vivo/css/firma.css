@@ -1,0 +1,331 @@
+/* firma.css · Pauta: el compás
+   La página alterna dos clases de bloque, como la web de referencia que pasó el usuario
+   (07-12-2026): secciones de texto centrado acompañado de una foto pequeña, y secciones
+   de fotos a sangre, de lado a lado de la pantalla y sin hueco entre ellas, con un velo
+   negro por toda la foto y el texto dentro de su marco.
+
+   - Texto con foto: Quiénes somos (la foto a la izquierda y el texto a su lado) y Equipo
+     (uno debajo de otro, la foto a un lado y al otro por turnos), con el texto a la
+     izquierda; las cabezas de Servicios, Resultados, Equipo, Preguntas y Dónde estamos,
+     centradas, como la lámina de letras: el titular en la Special Gothic, el subtítulo
+     en Inter Medium y el texto en Inter Regular. Dónde estamos, sin foto.
+   - Fotos a sangre: la portada, los cuatro servicios (dos por fila en el ordenador, como
+     el damero de la referencia; de uno en uno en el móvil), los cuatro resultados (en
+     una fila en el ordenador, dos y dos en el móvil) y, detrás de «Reserva tu cita», la
+     fachada (el usuario, 07-12-2026; es la misma foto de Dónde estamos, sin pieza nueva).
+     El velo cubre la foto entera, igual en todas, para que el texto se lea con cualquier
+     foto (regla 14), con un ligero degradado hacia dentro (el usuario, 07-12-2026): más
+     oscuro en el centro, donde va el texto, y más claro hacia los bordes.
+   - Los servicios del inicio son cuatro, no seis (el usuario: "reduce los servicios de 6
+     a 4 para que queden como en la imagen de referencia"): el damero de dos por dos.
+     La página de Servicios los lleva todos.
+   - Los rótulos pequeños (el oficio de la portada, la firma de la carta, la
+     especialidad, los títulos de los datos y el "desde") van en la cursiva de la lámina.
+   - Sin filetes entre secciones: el aire y las fotos ya las separan.
+   - Solo CSS y las variables del tema. Con movimiento reducido, quieto (regla 3): la
+     foto que crece al pasar el ratón cuelga de .con-movimiento. */
+
+:root {
+  /* El velo de las fotos a sangre: el mismo en todas, por toda la foto.
+     - En la portada, liso, sin degradado (el usuario, 07-12-2026): al 62 %, cumple
+       también la regla 15 arriba, donde va la cabecera sin fondo.
+     - En los servicios, los resultados y «Reserva tu cita», con un ligero degradado,
+       más claro en el centro y más oscuro hacia los bordes (el usuario, 07-12-2026,
+       primero lo pidió al revés y luego invertido): del 60 % al 80 %.
+     Medido con la muestra y con una foto blanca (el texto pequeño a 4,5:1). Con cada
+     clienta se mide con sus fotos. */
+  --velo-liso: color-mix(in oklab, var(--velo) 62%, transparent);
+  --velo-centro: color-mix(in oklab, var(--velo) 60%, transparent);
+  --velo-borde: color-mix(in oklab, var(--velo) 80%, transparent);
+  --velo-foto: radial-gradient(ellipse farthest-side at 50% 50%, var(--velo-centro) 30%, var(--velo-borde) 100%);
+  --t-subtitulo: clamp(1.125rem, 1.5vw, 1.3125rem);
+}
+
+/* ============================================================== la cursiva de la lámina */
+
+.portada__oficio,
+.nosotros__nombre,
+.persona__especialidad,
+.dato__titulo,
+.desde,
+.pie__oficio,
+.cabeza-pagina__oficio {
+  font-family: var(--letra-rotulo);
+  font-style: italic;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+  font-variant-caps: normal;
+}
+.portada__oficio { font-size: clamp(1.375rem, 2vw, 1.875rem); line-height: 1.1; }
+.nosotros__nombre { font-size: 1.875rem; line-height: 1; }
+.persona__especialidad { font-size: var(--t-cursiva); line-height: 1.15; }
+.dato__titulo { margin-bottom: .2rem; font-size: var(--t-cursiva); color: var(--texto); }
+.desde { font-size: 1.15em; color: inherit; }
+.cabeza-pagina__oficio { font-size: clamp(1.375rem, 2vw, 1.75rem); }
+.pie__oficio { font-size: var(--t-cursiva); }
+
+/* ============================================================== el texto, centrado */
+
+/* ---- la portada: todo al centro de la foto, con el velo por igual */
+.portada { align-content: center; text-align: center; }
+.portada__titulo { align-items: center; gap: .9rem; }
+.portada__nombre { max-width: 14ch; margin-inline: auto; line-height: 1.02; }
+.portada__subtitulo { margin-inline: auto; font-weight: 500; }
+.portada .acciones { justify-content: center; }
+.portada__foto::after { background: var(--velo-liso); }
+
+/* ---- las cabezas de sección: el titular y, debajo, la entrada como subtítulo */
+.cabeza,
+.cabeza--sola {
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  gap: 1.1rem;
+  text-align: center;
+}
+.cabeza__texto { justify-items: center; gap: .5rem; }
+.cabeza__entrada {
+  max-width: 38ch;
+  font-size: var(--t-subtitulo);
+  font-weight: 500;
+  line-height: 1.45;
+  color: var(--texto);
+  text-wrap: balance;
+}
+
+/* ---- Quiénes somos: la foto a la izquierda y el texto a su lado, a la izquierda
+   (el usuario, 07-12-2026). En el móvil, la foto pequeña encima. */
+.nosotros__marco {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: none;
+  grid-template-areas: "foto" "titulo" "carta" "firma";
+  justify-items: start;
+  text-align: left;
+}
+.nosotros__foto {
+  width: 9rem;
+  margin: 0 0 2rem;
+}
+.nosotros__titulo { margin-bottom: 1.25rem; }
+.nosotros__carta { max-width: 46ch; }
+.nosotros__firma { justify-items: start; margin-top: 2rem; }
+
+/* ---- Equipo: uno debajo de otro, la foto a la izquierda y a la derecha por turnos,
+   y el texto a la izquierda (el usuario, 07-12-2026). */
+.equipo__lista {
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(2.5rem, 5vw, 4.5rem);
+  max-width: 46rem;
+  margin-inline: auto;
+}
+.persona {
+  grid-template-columns: var(--persona-foto) minmax(0, 1fr);
+  justify-items: start;
+  align-items: center;
+  column-gap: clamp(1.25rem, 5vw, 4.5rem);
+  row-gap: 0;
+  text-align: left;
+  --persona-foto: clamp(7.5rem, 22vw, 15rem);
+}
+.persona:nth-child(even) { grid-template-columns: minmax(0, 1fr) var(--persona-foto); }
+.persona:nth-child(even) .persona__foto { order: 2; }
+.persona__foto { width: 100%; }
+.persona__nombre { margin-bottom: .55rem; font-size: var(--t-nombre); }
+.persona__formacion { max-width: 34ch; margin: .45rem 0 0; }
+
+/* ---- Preguntas: una columna al centro, con las preguntas a la izquierda */
+.preguntas__lista { max-width: 46rem; margin-inline: auto; }
+
+/* ---- Dónde estamos: sin la foto de la fachada (el usuario, 07-12-2026; la fachada va
+   detrás de «Reserva tu cita»). Los datos, a la izquierda: en el ordenador, Dónde con
+   el mapa en una columna, y Horario y Contacto en la otra. */
+.contacto__foto { display: none; }
+.contacto__datos { max-width: 64rem; margin-inline: auto; }
+
+/* ---- sin filetes entre secciones: entre dos de papel, el aire de una sola */
+.seccion + .seccion > .marco { padding-top: 0; background: none; }
+
+@media (min-width: 900px) {
+  .nosotros__marco {
+    grid-template-columns: clamp(14rem, 24vw, 20rem) minmax(0, 40rem);
+    grid-template-rows: 1fr auto auto auto 1fr;
+    grid-template-areas:
+      "foto ."
+      "foto titulo"
+      "foto carta"
+      "foto firma"
+      "foto .";
+    justify-content: center;
+    column-gap: clamp(2.5rem, 6vw, 6rem);
+  }
+  .nosotros__foto { width: 100%; margin: 0; }
+  .nosotros__carta { font-size: 1.25rem; line-height: 1.6; }
+  .nosotros__nombre { font-size: 2.125rem; }
+  .preguntas__marco { display: block; }
+  .preguntas .cabeza { margin-bottom: clamp(2.25rem, 4vw, 3.5rem); }
+  .equipo__lista { grid-template-columns: minmax(0, 1fr); }
+  .contacto__rejilla { grid-template-columns: minmax(0, 1fr); }
+  .contacto__datos { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); grid-template-rows: auto 1fr; column-gap: clamp(2.5rem, 6vw, 5rem); align-items: start; }
+  .dato--donde { grid-column: 1; grid-row: span 2; }
+  .persona__nombre { font-size: var(--t-nombre-grande); }
+}
+
+/* ============================================================== las fotos a sangre */
+
+/* De lado a lado de la pantalla, aunque vayan dentro del marco. */
+.servicios,
+.resultados { overflow-x: clip; }
+.servicios__lista,
+.laminas {
+  width: 100vw;
+  margin-inline: calc(50% - 50vw);
+}
+/* La sección acaba en las fotos: la siguiente empieza con su aire. */
+.servicios,
+.resultados { padding-bottom: 0; }
+.servicios + .seccion,
+.resultados + .seccion { padding-top: var(--bloque); }
+.servicios + .seccion > .marco,
+.resultados + .seccion > .marco { padding-top: 0; }
+
+/* Lo de dentro, como sobre la portada: letra clara sobre el velo. */
+.servicio,
+.lamina {
+  --texto: var(--sobre-foto);
+  --texto-suave: color-mix(in oklab, var(--sobre-foto) 86%, transparent);
+  --raya: color-mix(in oklab, var(--sobre-foto) 40%, transparent);
+  --enlace: currentColor;
+  --foco: var(--sobre-foto);
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: var(--velo);   /* si la foto no carga */
+  color: var(--texto);
+  text-align: center;
+}
+.servicio::before,
+.lamina::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--velo-foto);
+  pointer-events: none;
+}
+
+/* ---- los servicios: el damero, dos por dos en el ordenador */
+.servicios__lista {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0;
+}
+.servicio,
+.servicio:last-child {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  place-items: center;
+  align-content: center;
+  aspect-ratio: 1;
+  padding: clamp(1.75rem, 6vw, 4.5rem);
+  border: 0;
+}
+.servicio__foto {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  aspect-ratio: auto;
+  object-fit: cover;
+  border-radius: 0;
+}
+.servicio__texto {
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  gap: .9rem;
+  max-width: 28rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.servicio__nombre {
+  font-family: var(--letra-titulos);
+  font-size: clamp(1.25rem, 2.2vw, 2rem);
+  font-weight: var(--peso-titulos);
+  line-height: 1.12;
+  text-transform: var(--caja-titulos);
+  overflow-wrap: break-word;
+  hyphens: auto;
+}
+.servicio__precio { font-size: var(--t-subtitulo); }
+.servicio__descripcion {
+  max-width: 32ch;
+  font-size: var(--t-texto);
+  color: var(--texto);
+}
+.servicio:hover .servicio__nombre a { text-decoration-thickness: 2px; text-underline-offset: .18em; }
+.servicio:has(:focus-visible) { outline: 2px solid var(--sobre-foto); outline-offset: -10px; }
+.servicio__nombre a:focus-visible { outline: none; }
+
+/* ---- los resultados: una fila en el ordenador, dos y dos en el móvil */
+.laminas { gap: 0; }
+.lamina img { aspect-ratio: 4 / 5; border-radius: 0; }
+.lamina::before { z-index: 1; }
+.lamina figcaption {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: .55rem;
+  margin: 0;
+  padding: 1rem;
+  font-family: var(--letra-titulos);
+  font-size: clamp(.875rem, 1.2vw, 1.125rem);
+  font-weight: var(--peso-titulos);
+  line-height: 1.2;
+  text-transform: var(--caja-titulos);
+  overflow-wrap: break-word;
+  hyphens: auto;
+}
+.lamina__numero {
+  font-family: var(--letra-rotulo);
+  font-size: var(--t-cursiva);
+  font-style: italic;
+  font-weight: 500;
+  letter-spacing: 0;
+  color: var(--texto);
+  font-variant-numeric: lining-nums;
+}
+
+@media (min-width: 900px) {
+  .servicios__lista { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0; }
+  .servicio__texto { margin-top: 0; padding-top: 0; border-top: 0; }
+  .laminas { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; }
+}
+
+/* ---- Reserva tu cita: la fachada a sangre detrás, con el mismo velo. La foto, de
+   img/fachada (la de Dónde estamos): con cada clienta cambia sola con su archivo. */
+.reservar {
+  padding-block: calc(var(--bloque) * 1.25);
+  background:
+    var(--velo-foto),
+    url("../img/fachada-960.webp") 50% 50% / cover no-repeat,
+    var(--velo);
+}
+@media (min-width: 900px) {
+  .reservar {
+    background:
+      var(--velo-foto),
+      url("../img/fachada.webp") 50% 50% / cover no-repeat,
+      var(--velo);
+  }
+}
+
+/* ---- movimiento: la foto crece un poco al pasar el ratón (solo si se puede mover) */
+.con-movimiento .servicio__foto { transition: transform 1.4s var(--curva); }
+@media (hover: hover) {
+  .con-movimiento .servicio:hover .servicio__foto { transform: scale(1.04); }
+}

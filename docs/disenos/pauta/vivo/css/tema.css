@@ -1,0 +1,86 @@
+/* tema.css · Pauta (07-12-2026, sobre la base)
+   Lo que cambia de este diseño: sus letras y sus variables. La mecánica está en
+   base.css (no se toca) y lo propio del diseño, en firma.css.
+
+   Sin la guía de paletas y sin acento (el usuario, 07-12-2026: "de momento haz el
+   diseño sin color de acento y sin hacer caso a la guía de la paleta completa"): dos
+   tintas, como Rúbrica y Folio antes de la guía. Lo demás sale de ellas en base.css.
+
+   Las letras, las de la lámina que pasó el usuario: Special Gothic Expanded One en los
+   titulares (una sola, negra y ancha), Inter Medium en los subtítulos y Inter Regular en
+   el texto, y una cursiva de serifa fina, Cormorant Garamond, en los rótulos pequeños
+   que la lámina pone encima de cada bloque (aquí: el oficio, la firma, los títulos de
+   los datos, la especialidad y el "desde").
+
+   Antes de darlo por bueno: py -3 herramientas/comprobar-diseno.py pauta */
+
+/* ---------------------------------------------------------------- las letras
+   Autoalojadas en fonts\, woff2 del subconjunto latin con su OFL (regla 5). La
+   familia "normal" (font-style: normal) es la que enseña el taller. */
+@font-face {
+  font-family: "Special Gothic Expanded One";
+  src: url("../fonts/special-gothic-expanded-one.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Inter";
+  src: url("../fonts/inter.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Cormorant Garamond";
+  src: url("../fonts/cormorant-garamond-italic.woff2") format("woff2");
+  font-weight: 500;
+  font-style: italic;
+  font-display: swap;
+}
+
+:root {
+  /* ---------------------------------------------------------------- las dos tintas
+     El crema de la lámina y un negro casi puro. Sin acento: «Reservar cita» va en la
+     tinta (relleno) y todo lo demás, en papel o en tinta. */
+  --papel: #f5efe8;
+  --tinta: #141414;
+  --mezcla-suave: 76%;
+  --mezcla-raya: 20%;
+  /* El velo de las fotos a sangre (la portada y la firma): negro, sin color. */
+  --velo: #0b0b0b;
+
+  /* ---------------------------------------------------------------- letras */
+  --letra-titulos: "Special Gothic Expanded One", "Arial Black", "Helvetica Neue", Arial, sans-serif;
+  --letra-texto: "Inter", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --letra-ui: var(--letra-texto);
+  --letra-rotulo: "Cormorant Garamond", Garamond, Georgia, serif;   /* la cursiva de la lámina (firma.css) */
+  --peso-titulos: 400;       /* la Special Gothic tiene un solo peso: nada de negrita fingida */
+  --peso-rotulo: 500;
+  --peso-ui: 500;            /* Inter Medium: botones, enlaces, menú */
+  --peso-partida: 500;       /* Inter Medium: nombres de servicio, preguntas, precios */
+  --caja-titulos: uppercase;
+  --caja-rotulos: uppercase;
+  --espaciar-rotulos: 1;
+  --espaciado-titulos: 0;
+  --espaciado-portada: 0;
+
+  /* Tamaños: la Special Gothic es muy ancha (una mayúscula, casi un cuadrado), así que
+     sus tamaños van más bajos que los de la base; la cursiva, de ojo pequeño, más alta. */
+  --t-logo: .9375rem;
+  --t-nombre: 1.25rem;
+  --t-nombre-grande: 1.375rem;
+  --t-titulo: clamp(1.625rem, 2.7vw, 2.5rem);
+  --t-cierre: clamp(1.875rem, 3.6vw, 3.25rem);
+  --t-pagina: clamp(2rem, 4.2vw, 3.5rem);
+  --t-grupo: clamp(1.375rem, 2vw, 1.875rem);
+  --t-portada: clamp(2.75rem, 6.4vw, 6.25rem);
+  --t-portada-movil: clamp(2.125rem, 10vw, 3rem);
+  --t-portada-baja: clamp(2.75rem, 5.4vw, 5.25rem);
+  --t-portada-etiqueta: clamp(2.75rem, 5vw, 4.75rem);
+  --t-cursiva: 1.375rem;     /* los rótulos en cursiva (firma.css) */
+
+  /* ---------------------------------------------------------------- formas */
+  --radio: 0;              /* botones, mapa y fachada: 0, 2px, 8px, 999px (píldora) */
+  --forma-foto: 0;         /* fotos verticales: 0, 2px, 16px, 999px 999px 0 0 (arco) */
+}

@@ -616,6 +616,160 @@
           ]
         }
       ]
+    },
+    {
+      "slug": "pauta",
+      "nombre": "Pauta",
+      "frase": "Negro y crema, letra ancha, y fotos a sangre entre texto y texto.",
+      "orden": 5,
+      "colores": [
+        {
+          "nombre": "Papel",
+          "hex": "#F5EFE8"
+        },
+        {
+          "nombre": "Tinta",
+          "hex": "#141414"
+        },
+        {
+          "nombre": "Velo",
+          "hex": "#0B0B0B"
+        }
+      ],
+      "letras": [
+        {
+          "nombre": "Special Gothic Expanded One",
+          "uso": "Titulares",
+          "archivo": "pauta/vivo/fonts/special-gothic-expanded-one.woff2"
+        },
+        {
+          "nombre": "Inter",
+          "uso": "Texto",
+          "archivo": "pauta/vivo/fonts/inter.woff2"
+        },
+        {
+          "nombre": "Cormorant Garamond",
+          "uso": "Titulares"
+        }
+      ],
+      "tarjeta": {
+        "src": "pauta/tarjeta.webp",
+        "ancho": 800,
+        "alto": 500
+      },
+      "vivo": "pauta/vivo/",
+      "paginas": [
+        {
+          "nombre": "Inicio",
+          "ruta": "",
+          "secciones": [
+            {
+              "nombre": "Portada",
+              "ordenador": {
+                "src": "pauta/p1-ordenador-01-portada.webp",
+                "ancho": 1920,
+                "alto": 1328
+              },
+              "movil": {
+                "src": "pauta/p1-movil-01-portada.webp",
+                "ancho": 780,
+                "alto": 2084
+              }
+            },
+            {
+              "nombre": "Quiénes somos",
+              "ordenador": {
+                "src": "pauta/p1-ordenador-02-quienes-somos.webp",
+                "ancho": 1920,
+                "alto": 896
+              },
+              "movil": {
+                "src": "pauta/p1-movil-02-quienes-somos.webp",
+                "ancho": 780,
+                "alto": 1454
+              }
+            },
+            {
+              "nombre": "Servicios destacados",
+              "ordenador": {
+                "src": "pauta/p1-ordenador-03-servicios-destacados.webp",
+                "ancho": 1920,
+                "alto": 2285
+              },
+              "movil": {
+                "src": "pauta/p1-movil-03-servicios-destacados.webp",
+                "ancho": 780,
+                "alto": 3546
+              }
+            },
+            {
+              "nombre": "Resultados",
+              "ordenador": {
+                "src": "pauta/p1-ordenador-04-resultados.webp",
+                "ancho": 1920,
+                "alto": 977
+              },
+              "movil": {
+                "src": "pauta/p1-movil-04-resultados.webp",
+                "ancho": 780,
+                "alto": 1336
+              }
+            },
+            {
+              "nombre": "Equipo",
+              "ordenador": {
+                "src": "pauta/p1-ordenador-05-equipo.webp",
+                "ancho": 1920,
+                "alto": 2022
+              },
+              "movil": {
+                "src": "pauta/p1-movil-05-equipo.webp",
+                "ancho": 780,
+                "alto": 1478
+              }
+            },
+            {
+              "nombre": "Preguntas frecuentes",
+              "ordenador": {
+                "src": "pauta/p1-ordenador-06-preguntas-frecuentes.webp",
+                "ancho": 1920,
+                "alto": 912
+              },
+              "movil": {
+                "src": "pauta/p1-movil-06-preguntas-frecuentes.webp",
+                "ancho": 780,
+                "alto": 1194
+              }
+            },
+            {
+              "nombre": "Contacto y ubicación",
+              "ordenador": {
+                "src": "pauta/p1-ordenador-07-contacto-y-ubicacion.webp",
+                "ancho": 1920,
+                "alto": 1103
+              },
+              "movil": {
+                "src": "pauta/p1-movil-07-contacto-y-ubicacion.webp",
+                "ancho": 780,
+                "alto": 1714
+              }
+            },
+            {
+              "nombre": "Reservar cita",
+              "ordenador": {
+                "src": "pauta/p1-ordenador-08-reservar-cita.webp",
+                "ancho": 1920,
+                "alto": 1254
+              },
+              "movil": {
+                "src": "pauta/p1-movil-08-reservar-cita.webp",
+                "ancho": 780,
+                "alto": 1998
+              }
+            }
+          ]
+        }
+      ]
     }
   ]
 }
