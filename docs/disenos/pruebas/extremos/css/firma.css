@@ -1,0 +1,105 @@
+/* firma.css · Bombón: las fichas
+   Los servicios del inicio, en fichas blancas que se montan unas sobre otras, sobre el
+   rosa casi blanco de la página. Es la pieza que se sale (un "con un giro"); el resto de
+   la web es la base, tal cual.
+
+   - Todas del mismo color, blanco (--color-tarjeta), a petición del usuario
+     (07-12-2026; la primera versión las llevaba rosa, espresso y crema). Lo que se monta
+     lo dicen la sombra y un filete muy fino.
+   - En el ordenador, tres por fila: la del centro va un poco más abajo y por detrás, y
+     las de los lados se le montan por encima de los bordes.
+   - En el móvil, una columna: cada ficha se monta sobre el pie de la anterior, una a
+     la izquierda y otra a la derecha.
+   - Lo que queda debajo de otra ficha es solo su margen: el nombre, el precio y la
+     descripción no los tapa nada, con cualquier largo (regla 4).
+   - Al pasar el ratón, la ficha sube y se pone delante de todas.
+   - Solo CSS, con las funciones de la paleta (nada de primitivas): sin JS se ve igual,
+     y no hay salto al cargar. Dentro de la ficha valen las funciones del fondo.
+   - Cuenta con data-servicios="tarjetas": con "indice", la base quita las fotos y las
+     fichas no se montan. */
+
+:root {
+  --ficha-radio: 28px;        /* la foto lleva --forma-foto (20px) y la ficha, 8 más */
+  --ficha-relleno: .875rem;   /* alrededor de la foto */
+  --ficha-solape: 1.5rem;     /* lo que se monta una sobre otra */
+  --ficha-sangria: 1.25rem;   /* el móvil: una a la izquierda, otra a la derecha */
+  --ficha-filete: color-mix(in oklab, var(--color-separador) 70%, transparent);
+  --ficha-sombra: color-mix(in oklab, var(--color-fondo-oscuro) 16%, transparent);
+  --ficha-sombra-cerca: color-mix(in oklab, var(--color-fondo-oscuro) 10%, transparent);
+}
+
+/* ---- la ficha */
+.servicio,
+.servicio:last-child {
+  --fondo: var(--color-tarjeta, var(--color-fondo));
+  border: 0;
+  border-radius: var(--ficha-radio);
+  padding: var(--ficha-relleno);
+  background: var(--fondo);
+  color: var(--texto);
+  box-shadow: inset 0 0 0 1px var(--ficha-filete);
+}
+.servicio__nombre {
+  font-family: var(--letra-titulos);
+  font-weight: var(--peso-titulos);
+  color: var(--titulo, currentColor);
+}
+.servicio__precio { color: var(--texto); }
+
+/* ---- en el móvil: una columna que se monta hacia abajo */
+@media (max-width: 899.98px) {
+  .servicios__lista { padding-top: .25rem; }
+  .servicio {
+    padding-bottom: calc(var(--ficha-relleno) + var(--ficha-solape));
+    margin-inline-end: var(--ficha-sangria);
+  }
+  .servicio:nth-child(even) { margin-inline: var(--ficha-sangria) 0; }
+  .servicio + .servicio {
+    margin-top: calc(-1 * var(--ficha-solape));
+    /* La sombra cae hacia arriba, sobre la ficha de debajo. */
+    filter: drop-shadow(0 -2px 3px var(--ficha-sombra-cerca)) drop-shadow(0 -6px 12px var(--ficha-sombra-cerca));
+  }
+  .servicio:last-child { padding-bottom: var(--ficha-relleno); }
+  /* El precio, debajo del nombre: con la sangría, al lado no cabían los dos. */
+  .servicio__texto {
+    grid-template-columns: minmax(0, 1fr);
+    gap: .2rem;
+    padding-block: .25rem;
+  }
+  .servicio__descripcion { margin-top: .3rem; }
+}
+
+/* ---- en el ordenador: tres por fila; la del centro, abajo y por detrás */
+@media (min-width: 900px) {
+  .servicios__lista {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 2.5rem 0;
+    padding-bottom: 3rem;       /* lo que baja la del centro */
+  }
+  .servicio,
+  .servicio:last-child {
+    position: relative;
+    z-index: 1;
+    padding: var(--ficha-relleno);
+    filter: drop-shadow(0 2px 4px var(--ficha-sombra-cerca)) drop-shadow(0 16px 24px var(--ficha-sombra));
+  }
+  /* La del centro: se mete por debajo de las de los lados (por eso es más ancha y lleva
+     más margen: lo que le tapan es solo margen) y baja un poco. */
+  .servicio:nth-child(3n + 2) {
+    z-index: 0;
+    top: 3rem;
+    margin-inline: calc(-1 * var(--ficha-solape));
+    padding-inline: calc(var(--ficha-relleno) + var(--ficha-solape));
+    filter: drop-shadow(0 2px 4px var(--ficha-sombra-cerca));
+  }
+  .servicio__texto {
+    margin-top: 1.1rem;
+    padding: 0 .375rem .5rem;
+    border-top: 0;
+  }
+  /* Al pasar el ratón, delante de todas. */
+  .servicio:hover,
+  .servicio:focus-within { z-index: 2; }
+  .con-movimiento .servicio { transition: translate .45s var(--curva); }
+  .con-movimiento .servicio:hover { translate: 0 -6px; }
+}
