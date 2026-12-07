@@ -1,0 +1,16 @@
+/* Prueba "del color de lo que pasa": dos tiras que tiñen la franja de la hora y la de
+   la dirección de Safari (ver extremos.js). 12 px de alto, asoman 4 px; opacas y de
+   lado a lado, que es lo que Safari mira. Solo en el móvil. */
+.extremo {
+  position: fixed;
+  left: 0;
+  right: 0;
+  z-index: 70;
+  height: 12px;
+  background: var(--papel);
+}
+.extremo--arriba { top: -8px; background: var(--velo); }
+.extremo--abajo { bottom: -8px; }
+@media (min-width: 900px) {
+  .extremo { display: none; }
+}
