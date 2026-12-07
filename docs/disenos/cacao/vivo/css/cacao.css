@@ -1,5 +1,6 @@
 /* Cacao · diseño de la galería de Hermanos Mason
-   Dos tintas (cacao y mantequilla) que se turnan el fondo por bloques.
+   Dos tonos que se turnan el fondo por bloques: el cacao (lo oscuro) y el fondo de la
+   página. Los colores, desde el 07-12-2026, de la guía de paletas (css/tema.css).
    Anton para la mayúscula, Playfair para la voz (cursiva) y el texto (redonda).
    La firma: la cursiva muerde la mayúscula y la mayúscula muerde la foto,
    separadas por un hueco del color del fondo (.muerde). */
@@ -26,8 +27,6 @@
 }
 
 :root {
-  --cacao: #624034;
-  --mantequilla: #FDFBCE;
   --mayus: "Anton", Impact, "Arial Narrow", sans-serif;
   --serifa: "Playfair", Georgia, "Times New Roman", serif;
   --margen: clamp(16px, 4vw, 56px);
@@ -35,29 +34,35 @@
   --maximo: 1440px;
   --expo: cubic-bezier(.16, 1, .3, 1);
   --alto-cabecera: 76px;
-
-  /* Por defecto, mantequilla; cada bloque elige su tono. */
-  --fondo: var(--mantequilla);
-  --tinta: var(--cacao);
-  --tinta-suave: color-mix(in oklab, var(--cacao) 84%, var(--mantequilla));
-  --raya: color-mix(in oklab, var(--cacao) 28%, var(--mantequilla));
 }
 
-.tono-cacao {
-  --fondo: var(--cacao);
-  --tinta: var(--mantequilla);
-  --tinta-suave: color-mix(in oklab, var(--mantequilla) 84%, var(--cacao));
-  --raya: color-mix(in oklab, var(--mantequilla) 30%, var(--cacao));
-  background: var(--fondo);
-  color: var(--tinta);
-}
+/* Los colores salen de la paleta de tema.css (la guía de paletas, desde el
+   07-12-2026): cada bloque apunta a las funciones de su fondo, y todo lo de dentro usa
+   solo estas variables de contexto. Por defecto, el fondo de la página. */
+:root,
 .tono-mantequilla {
-  --fondo: var(--mantequilla);
-  --tinta: var(--cacao);
-  --tinta-suave: color-mix(in oklab, var(--cacao) 84%, var(--mantequilla));
-  --raya: color-mix(in oklab, var(--cacao) 28%, var(--mantequilla));
+  --fondo: var(--color-fondo);
+  --texto: var(--color-texto);
+  --texto-suave: var(--color-texto-secundario);
+  --raya: var(--color-separador);
+  --titulo: var(--color-titulo);
+  --enlace: var(--color-enlace);
+  --foco: var(--color-foco);
+}
+/* Lo oscuro (paso 8 de la guía): el cacao dado. */
+.tono-cacao {
+  --fondo: var(--color-fondo-oscuro);
+  --texto: var(--color-texto-sobre-oscuro);
+  --texto-suave: var(--color-texto-secundario-sobre-oscuro);
+  --raya: var(--color-separador-sobre-oscuro);
+  --titulo: var(--color-titulo-sobre-oscuro);
+  --enlace: var(--color-enlace-sobre-oscuro);
+  --foco: var(--color-foco-sobre-oscuro);
+}
+.tono-cacao,
+.tono-mantequilla {
   background: var(--fondo);
-  color: var(--tinta);
+  color: var(--texto);
 }
 
 /* ---------- Base ---------- */
@@ -68,14 +73,14 @@ html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
   scroll-padding-top: calc(var(--alto-cabecera) + 16px);
-  scrollbar-color: var(--cacao) var(--mantequilla);
-  background: var(--mantequilla);
+  scrollbar-color: var(--color-fondo-oscuro) var(--color-fondo);
+  background: var(--color-fondo);
 }
 
 body {
   margin: 0;
   background: var(--fondo);
-  color: var(--tinta);
+  color: var(--texto);
   font-family: var(--serifa);
   font-size: 1.0625rem;
   line-height: 1.55;
@@ -84,20 +89,28 @@ body {
   /* Cifras de caja alta: la muestra va a ceros, y con las de estilo antiguo de
      Playfair "000" se leía "ooo". */
   font-variant-numeric: lining-nums;
-  caret-color: var(--cacao);
+  caret-color: var(--color-accion);
   -webkit-font-smoothing: antialiased;
 }
 
-::selection { background: var(--tinta); color: var(--fondo); }
+::selection { background: var(--texto); color: var(--fondo); }
 
 img { display: block; max-width: 100%; height: auto; }
 picture { display: block; }
 figure { margin: 0; }
 
-a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: .22em; }
+/* Los enlaces, del color de enlace de su fondo (la guía: la acción, subrayados). Lo que
+   no se lee como enlace (el logo, el menú, los nombres de servicio y sus fotos), del
+   color de lo que lleva. */
+a { color: var(--enlace); text-decoration-thickness: 1px; text-underline-offset: .22em; }
+.logo, .cabecera__nav a, .servicio__nombre a, .servicio__foto-enlace, .ficha-servicio .rotulo a, .mapa { color: inherit; }
+
+/* Los titulares, del color de titulares de su fondo; el resto, del texto. */
+.rotulo, .servicio__nombre, .persona__nombre, .nosotros__nombre, .dato__titulo,
+.legal h2, .logo__nombre { color: var(--titulo); }
 
 :focus-visible {
-  outline: 3px solid var(--tinta);
+  outline: 3px solid var(--foco);
   outline-offset: 4px;
   border-radius: 2px;
 }
@@ -110,8 +123,8 @@ p { margin: 0; }
   top: -100px;
   z-index: 100;
   padding: .7em 1.2em;
-  background: var(--mantequilla);
-  color: var(--cacao);
+  background: var(--color-accion-invertida);
+  color: var(--color-texto-sobre-accion-invertida);
   font: 400 15px/1 var(--mayus);
   letter-spacing: .06em;
   text-transform: uppercase;
@@ -188,24 +201,21 @@ p { margin: 0; }
   white-space: nowrap;
   transition: background-color .25s var(--expo), color .25s var(--expo), box-shadow .25s var(--expo);
 }
+/* «Reservar cita», el único color de acción (la guía de paletas): con el ratón
+   encima se rellena del escalón de al lado, y pulsado, de otro. El claro es el botón
+   en lo oscuro (el invertido); el oscuro, el de lo claro. */
 .boton--claro {
-  background: var(--mantequilla);
-  color: var(--cacao);
+  background: var(--color-accion-invertida);
+  color: var(--color-texto-sobre-accion-invertida);
 }
-.boton--claro:hover {
-  background: transparent;
-  color: var(--mantequilla);
-  box-shadow: inset 0 0 0 2px var(--mantequilla);
-}
+.boton--claro:hover { background: var(--color-accion-invertida-hover); }
+.boton--claro:active:hover { background: var(--color-accion-invertida-pulsado); }
 .boton--oscuro {
-  background: var(--cacao);
-  color: var(--mantequilla);
+  background: var(--color-accion);
+  color: var(--color-texto-sobre-accion);
 }
-.boton--oscuro:hover {
-  background: transparent;
-  color: var(--cacao);
-  box-shadow: inset 0 0 0 2px var(--cacao);
-}
+.boton--oscuro:hover { background: var(--color-accion-hover); }
+.boton--oscuro:active:hover { background: var(--color-accion-pulsado); }
 
 .enlace {
   display: inline-flex;
@@ -263,7 +273,7 @@ p { margin: 0; }
 .cabecera-al-momento .cabecera * { transition: none; }
 .cabecera-sobre-foto:not(.menu-abierto) .cabecera {
   background: transparent;
-  border-bottom-color: color-mix(in oklab, var(--mantequilla) 30%, transparent);
+  border-bottom-color: color-mix(in oklab, var(--color-texto-sobre-oscuro) 30%, transparent);
 }
 
 .logo {
@@ -288,7 +298,7 @@ p { margin: 0; }
   font: 400 11px/1 var(--mayus);
   letter-spacing: .16em;
   text-transform: uppercase;
-  color: var(--tinta-suave);
+  color: var(--texto-suave);
 }
 
 .cabecera__nav ul {
@@ -316,8 +326,8 @@ p { margin: 0; }
   border: 0;
   border-radius: 999px;
   background: transparent;
-  color: var(--tinta);
-  box-shadow: inset 0 0 0 1.5px var(--tinta);
+  color: var(--texto);
+  box-shadow: inset 0 0 0 1.5px var(--texto);
   font: 400 15px/1 var(--mayus);
   letter-spacing: .08em;
   text-transform: uppercase;
@@ -364,7 +374,7 @@ p { margin: 0; }
    página. El velo es chocolate oscuro y no cacao: con cacao, la cabecera sin fondo
    parecía la misma franja que con fondo. */
 .portada__foto::after {
-  --velo: color-mix(in oklab, var(--cacao) 45%, black);
+  --velo: color-mix(in oklab, var(--color-fondo-oscuro) 45%, black);
   content: "";
   position: absolute;
   inset: 0;
@@ -422,7 +432,7 @@ p { margin: 0; }
   max-width: 34ch;
   font-size: clamp(1.0625rem, .9rem + .5vw, 1.375rem);
   line-height: 1.5;
-  color: var(--tinta-suave);
+  color: var(--texto-suave);
 }
 .acciones {
   display: flex;
@@ -432,7 +442,7 @@ p { margin: 0; }
 }
 /* La dirección, bajo los botones: dónde está, sin bajar a buscarla. Lleva a su ficha
    de Google Maps; 44 px de alto para el dedo. */
-.portada__direccion { margin-top: -10px; font-size: 1rem; color: var(--tinta-suave); }
+.portada__direccion { margin-top: -10px; font-size: 1rem; color: var(--texto-suave); }
 .portada__direccion a {
   display: inline-flex;
   align-items: center;
@@ -484,10 +494,10 @@ p { margin: 0; }
   align-items: center;
   gap: 24px clamp(32px, 4vw, 72px);
   padding: clamp(28px, 3.4vw, 48px) max(var(--margen), (100% - var(--maximo)) / 2);
-  border-bottom: 1.5px solid var(--tinta);
+  border-bottom: 1.5px solid var(--texto);
 }
 /* El sello de Google (regla 12 de la galería): la G en sus colores, sin tocar, es
-   lo único que se sale de las dos tintas. */
+   lo único que se sale de la paleta. */
 .tira__sello { display: grid; justify-items: start; gap: 14px; }
 .tira__marca {
   display: flex;
@@ -505,8 +515,8 @@ p { margin: 0; }
 }
 .tira__media { font: 400 clamp(56px, 5.6vw, 84px) / .8 var(--mayus); }
 .tira__nota .estrellas { width: clamp(72px, 6.4vw, 96px); margin-bottom: .1em; }
-.tira__total { font-style: italic; font-size: .9375rem; color: var(--tinta-suave); }
-.tira__total a { color: var(--tinta); }
+.tira__total { font-style: italic; font-size: .9375rem; color: var(--texto-suave); }
+.tira__total a { color: var(--texto); }
 .tira__g-chica { width: 16px; height: 16px; flex: none; align-self: center; }
 .estrellas { display: block; height: auto; fill: currentColor; }
 .tira__lista {
@@ -536,7 +546,7 @@ p { margin: 0; }
   letter-spacing: .1em;
   text-transform: uppercase;
 }
-.tira__fecha { font: italic 400 .875rem / 1 var(--serifa); letter-spacing: 0; text-transform: none; color: var(--tinta-suave); }
+.tira__fecha { font: italic 400 .875rem / 1 var(--serifa); letter-spacing: 0; text-transform: none; color: var(--texto-suave); }
 
 /* En el móvil, las reseñas se deslizan de lado. */
 @media (max-width: 760px) {
@@ -583,7 +593,7 @@ p { margin: 0; }
 .servicios__entrada p {
   max-width: 36ch;
   font-size: 1.1875rem;
-  color: var(--tinta-suave);
+  color: var(--texto-suave);
 }
 
 .servicios__lista {
@@ -656,7 +666,7 @@ p { margin: 0; }
 .servicio__descripcion {
   margin-top: 14px;
   max-width: 34ch;
-  color: var(--tinta-suave);
+  color: var(--texto-suave);
 }
 
 .precio {
@@ -782,7 +792,7 @@ p { margin: 0; }
   font: 400 14px / 1 var(--mayus);
   letter-spacing: .12em;
   text-transform: uppercase;
-  color: var(--tinta-suave);
+  color: var(--texto-suave);
 }
 
 @container bloque (max-width: 699px) {
@@ -822,7 +832,7 @@ p { margin: 0; }
   font-style: italic;
   font-size: .9375rem;
   line-height: 1.4;
-  color: var(--tinta-suave);
+  color: var(--texto-suave);
 }
 .resultados__pie {
   display: flex;
@@ -832,7 +842,7 @@ p { margin: 0; }
   gap: 16px 32px;
   margin-top: clamp(40px, 5cqi, 72px);
 }
-.resultados__nota { max-width: 46ch; font-size: .9375rem; color: var(--tinta-suave); }
+.resultados__nota { max-width: 46ch; font-size: .9375rem; color: var(--texto-suave); }
 
 @container bloque (max-width: 699px) {
   .resultados__lista { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 28px; margin-top: 28px; }
@@ -881,7 +891,7 @@ p { margin: 0; }
   max-width: 30ch;
   margin: 6px auto 0;
   font-size: .9375rem;
-  color: var(--tinta-suave);
+  color: var(--texto-suave);
 }
 
 @container bloque (max-width: 699px) {
@@ -906,7 +916,7 @@ p { margin: 0; }
 .preguntas__marco { align-items: start; }
 .preguntas .rotulo { grid-column: 1 / 6; }
 .preguntas .rotulo .rotulo__cursiva { --c: .5; }
-.preguntas__lista { grid-column: 7 / -1; border-top: 1.5px solid var(--tinta); }
+.preguntas__lista { grid-column: 7 / -1; border-top: 1.5px solid var(--texto); }
 .pregunta { border-bottom: 1px solid var(--raya); }
 .pregunta summary {
   display: flex;
@@ -933,7 +943,7 @@ p { margin: 0; }
 }
 .pregunta[open] summary::after { transform: rotate(45deg); }
 .pregunta summary:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .25em; }
-.pregunta p { max-width: 58ch; padding: 0 0 24px; color: var(--tinta-suave); }
+.pregunta p { max-width: 58ch; padding: 0 0 24px; color: var(--texto-suave); }
 
 @container bloque (max-width: 699px) {
   .preguntas { --s: calc(100cqi / 5.3); }
@@ -960,7 +970,7 @@ p { margin: 0; }
   border-top: 1px solid var(--raya);
 }
 .cierre__llamada { grid-column: 1 / 6; display: grid; gap: 24px; justify-items: start; }
-.cierre__llamada p { max-width: 34ch; font-size: 1.1875rem; color: var(--tinta-suave); }
+.cierre__llamada p { max-width: 34ch; font-size: 1.1875rem; color: var(--texto-suave); }
 .cierre__direccion { grid-column: 7 / 10; }
 .cierre__horario { grid-column: 10 / -1; }
 .dato__titulo {
@@ -989,10 +999,10 @@ p { margin: 0; }
 .mapa img { width: 100%; height: auto; outline: 1px solid var(--raya); outline-offset: -1px; }
 .boton--borde {
   background: transparent;
-  color: var(--tinta);
-  box-shadow: inset 0 0 0 1.5px var(--tinta);
+  color: var(--texto);
+  box-shadow: inset 0 0 0 1.5px var(--texto);
 }
-.boton--borde:hover { background: var(--tinta); color: var(--fondo); }
+.boton--borde:hover { background: var(--texto); color: var(--fondo); }
 
 @container bloque (max-width: 699px) {
   .cierre { --s: calc(100cqi / 2.2); }
@@ -1024,7 +1034,7 @@ p { margin: 0; }
   justify-items: start;
   padding-bottom: calc(var(--s) * .1);
 }
-.reservar__llamada p { max-width: 34ch; font-size: 1.1875rem; color: var(--tinta-suave); }
+.reservar__llamada p { max-width: 34ch; font-size: 1.1875rem; color: var(--texto-suave); }
 
 @container bloque (max-width: 699px) {
   .reservar .rotulo, .reservar__llamada { grid-column: 1 / -1; }
@@ -1060,7 +1070,7 @@ p { margin: 0; }
   padding-top: 20px;
   border-top: 1px solid var(--raya);
   font-size: .9375rem;
-  color: var(--tinta-suave);
+  color: var(--texto-suave);
 }
 .pie__legal ul { display: flex; flex-wrap: wrap; gap: 6px 22px; margin: 0; padding: 0; list-style: none; }
 .pie__muestra { flex-basis: 100%; font-style: italic; }
@@ -1094,7 +1104,7 @@ p { margin: 0; }
   justify-items: start;
   padding-top: clamp(20px, 2.6cqi, 36px);
 }
-.cabeza-pagina__texto p { max-width: 38ch; font-size: clamp(1.125rem, 1rem + .45vw, 1.375rem); color: var(--tinta-suave); }
+.cabeza-pagina__texto p { max-width: 38ch; font-size: clamp(1.125rem, 1rem + .45vw, 1.375rem); color: var(--texto-suave); }
 .cabeza-pagina__foto {
   grid-column: 7 / -1;
   position: relative;
@@ -1112,7 +1122,7 @@ p { margin: 0; }
 
 /* ---------- La carta de precios ---------- */
 
-.carta { margin: 0; padding: 0; list-style: none; border-top: 1.5px solid var(--tinta); }
+.carta { margin: 0; padding: 0; list-style: none; border-top: 1.5px solid var(--texto); }
 .carta li {
   display: flex;
   align-items: baseline;
@@ -1127,18 +1137,18 @@ p { margin: 0; }
   border-bottom: 2px dotted var(--raya);
   transform: translateY(-.28em);
 }
-.carta__duracion { font-style: italic; color: var(--tinta-suave); white-space: nowrap; }
+.carta__duracion { font-style: italic; color: var(--texto-suave); white-space: nowrap; }
 .carta__precio {
   min-width: 3.4em;
   font: 400 1.75rem / 1 var(--mayus);
   text-align: right;
   white-space: nowrap;
 }
-.carta__antes { margin-left: .4em; font: italic 400 .9375rem / 1 var(--serifa); color: var(--tinta-suave); }
+.carta__antes { margin-left: .4em; font: italic 400 .9375rem / 1 var(--serifa); color: var(--texto-suave); }
 /* Las formas de cobrar (punto 3 de la estructura común): "desde", por unidad, y
    varios precios en una línea (según el largo o según quién lo haga). */
 .carta li { flex-wrap: wrap; }
-.carta__desde, .carta__unidad { font: italic 400 .9375rem / 1 var(--serifa); color: var(--tinta-suave); }
+.carta__desde, .carta__unidad { font: italic 400 .9375rem / 1 var(--serifa); color: var(--texto-suave); }
 .carta__desde { margin-right: .35em; }
 .carta__unidad { margin-left: .4em; }
 .carta__variantes {
@@ -1150,7 +1160,7 @@ p { margin: 0; }
   padding-top: 6px;
 }
 .carta__variante { display: inline-flex; align-items: baseline; gap: 8px; }
-.carta__talla { font-style: italic; color: var(--tinta-suave); }
+.carta__talla { font-style: italic; color: var(--texto-suave); }
 .carta__variante .carta__precio { min-width: 0; font-size: 1.5rem; }
 
 /* ---------- Servicios: la página con todos ---------- */
@@ -1169,7 +1179,7 @@ p { margin: 0; }
 .ficha-servicio:nth-child(even) .rotulo { margin-left: 0; }
 .ficha-servicio .rotulo a { text-decoration: none; }
 .ficha-servicio .rotulo .rotulo__cursiva { --c: .46; }
-.ficha-servicio__texto > p { max-width: 44ch; font-size: 1.1875rem; color: var(--tinta-suave); }
+.ficha-servicio__texto > p { max-width: 44ch; font-size: 1.1875rem; color: var(--texto-suave); }
 .ficha-servicio .carta { width: 100%; }
 
 @container bloque (max-width: 699px) {
@@ -1206,8 +1216,8 @@ p { margin: 0; }
     flex-direction: column;
     justify-content: space-between;
     padding: 28px var(--margen) calc(96px + env(safe-area-inset-bottom));
-    background: var(--cacao);
-    color: var(--mantequilla);
+    background: var(--fondo);   /* está en la cabecera, en lo oscuro */
+    color: var(--texto);
     visibility: hidden;
     opacity: 0;
     transition: opacity .3s var(--expo), visibility 0s linear .3s;
@@ -1228,7 +1238,7 @@ p { margin: 0; }
     flex-direction: column;
     align-items: flex-start;
     font-style: italic;
-    color: color-mix(in oklab, var(--mantequilla) 84%, var(--cacao));
+    color: var(--texto-suave);
   }
   /* La dirección y el teléfono son enlaces, pero no del menú: su letra, no la grande. */
   .cabecera__nav .cabecera__menu-pie a {
@@ -1243,12 +1253,12 @@ p { margin: 0; }
   .menu-abierto body { overflow: hidden; }
 
   /* El botón de reservar del móvil (regla 16 de la galería, 05-12-2026): una barra de
-     lado a lado, pegada abajo, de cristal: un velo mantequilla a la mitad que
+     lado a lado, pegada abajo, de cristal: un velo del fondo de la página a la mitad que
      desenfoca mucho lo que pasa por debajo. Se ve la web detrás, así que no pesa como
      una franja opaca, y no se confunde con ningún bloque, porque ninguno es de
-     cristal. Debajo se adivina el color y el movimiento, nunca letras. Un filete cacao
-     fino marca el borde sobre las secciones mantequilla. Los dos botones son opacos
-     (la píldora cacao y "Llamar" en mantequilla con borde): con un velo tan claro, un
+     cristal. Debajo se adivina el color y el movimiento, nunca letras. Un filete fino
+     marca el borde sobre las secciones claras. Los dos botones son opacos (la píldora
+     de la acción y "Llamar" del fondo con borde): con un velo tan claro, un
      texto puesto sobre el cristal perdería el contraste encima de una sección cacao o
      de una foto oscura. "Llamar" solo sale en horario (lo quita el JS). Sale con
      barra-a-la-vista (la pone el JS): ni en la portada, que ya lleva su "Reservar
@@ -1261,7 +1271,7 @@ p { margin: 0; }
     display: flex;
     gap: 10px;
     padding: 10px var(--margen) calc(10px + env(safe-area-inset-bottom));
-    border-top: 1px solid color-mix(in oklab, var(--cacao) 24%, transparent);
+    border-top: 1px solid var(--color-separador);
     visibility: hidden;
     transform: translateY(100%);
   }
@@ -1274,12 +1284,12 @@ p { margin: 0; }
     position: absolute;
     inset: 0;
     z-index: -1;
-    background: var(--mantequilla);
+    background: var(--color-fondo);
   }
   @supports ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
     .reservar-fijo::before {
       /* Más transparente desde el 07-12-2026 (el usuario): del 50 % y el 92 % al 20 % y el 65 %. */
-      background: linear-gradient(color-mix(in oklab, var(--mantequilla) 20%, transparent) 45%, color-mix(in oklab, var(--mantequilla) 65%, transparent));
+      background: linear-gradient(color-mix(in oklab, var(--color-fondo) 20%, transparent) 45%, color-mix(in oklab, var(--color-fondo) 65%, transparent));
       -webkit-backdrop-filter: blur(36px) saturate(1.4);
       backdrop-filter: blur(36px) saturate(1.4);
     }
@@ -1288,9 +1298,8 @@ p { margin: 0; }
   .con-movimiento .reservar-fijo { transition: transform .45s var(--expo), visibility 0s linear .45s; }
   .con-movimiento.barra-a-la-vista:not(.menu-abierto) .reservar-fijo { transition: transform .45s var(--expo), visibility 0s; }
   .reservar-fijo__cita { flex: 1; padding-inline: 1em; }
-  .reservar-fijo__cita:hover { background: var(--cacao); color: var(--mantequilla); box-shadow: none; }
   .reservar-fijo__llamar,
-  .reservar-fijo__llamar:hover { gap: .5em; padding-inline: 1.1em; background: var(--mantequilla); color: var(--cacao); box-shadow: inset 0 0 0 1.5px var(--cacao); }
+  .reservar-fijo__llamar:hover { gap: .5em; padding-inline: 1.1em; background: var(--color-fondo); color: var(--color-texto); box-shadow: inset 0 0 0 1.5px var(--color-texto); }
   .reservar-fijo__llamar svg { flex: none; margin-top: -.12em; }
   .reservar-fijo__llamar[hidden] { display: none; }
   .reservar-fijo a { transition: transform .15s var(--expo); }

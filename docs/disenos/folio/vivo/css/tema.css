@@ -1,5 +1,6 @@
 /* tema.css · Folio (04-12-2026; sobre la base desde el 06-12-2026)
-   Tranquilo, familia Elegante. Dos tintas del usuario, asfalto y papel, y EB Garamond
+   Tranquilo, familia Elegante. Dos colores del usuario, asfalto y papel (la paleta, con la
+   guía de paletas desde el 07-12-2026), y EB Garamond
    para todo lo que se lee, con el nombre en cursiva; Inter (gemela libre de TT
    Interphases, de pago) solo para lo práctico: menú, botones, enlaces, reseñas,
    duraciones y la letra pequeña del pie. La firma (la web como un libro) está en
@@ -28,12 +29,85 @@
 }
 
 :root {
-  /* Las dos tintas del usuario, tal cual: dan 11,4:1. Todo lo demás sale de ellas. */
-  --papel: #efede3;          /* Paper */
-  --tinta: #302f2c;          /* Asphalt */
-  --mezcla-suave: 74%;       /* el texto suave: 6,8:1 sobre papel */
-  --mezcla-raya: 24%;
-  /* El velo de arriba de la portada, el asfalto tal cual. */
+  /* ---------------------------------------------------------------- la paleta
+     Con la guía de paletas (estructura\paleta.md), de los dos colores dados, #302f2c y
+     #efede3, tal cual: cada uno queda en su escalón. Oscuro + claro: el oscuro, acción;
+     el claro, superficie. Acción #302f2c (su 900) y superficie #efede3 (su 100); fondo:
+     blanco. La saca herramientas\paleta.py: no se retoca a mano, se vuelve a sacar.
+     Nada fuera de este bloque usa las primitivas: la base y la firma, solo las
+     funciones. */
+
+  /* Primitivas (pasos 3 a 5) */
+  --accion-50: #fff7e1; --accion-100: #faecc4; --accion-200: #edd99e; --accion-300: #dbbc6f;
+  --accion-400: #c59a3e; --accion-500: #b18324; --accion-600: #996901;
+  --accion-700: #7a5002; --accion-800: #623e02; --accion-900: #302f2c;
+  --accion-950: #341c00;
+  --superficie-50: #fff7d5; --superficie-100: #efede3; --superficie-200: #edda89;
+  --superficie-300: #dcbd4a; --superficie-400: #c49b05; --superficie-500: #ae8504;
+  --superficie-600: #936c00; --superficie-700: #755301; --superficie-800: #5f3f01;
+  --superficie-900: #452c01; --superficie-950: #321d00;
+  --neutro-50: #f8f7f4; --neutro-100: #efede8; --neutro-200: #dcdad3; --neutro-300: #c1bfb6;
+  --neutro-400: #a4a097; --neutro-500: #8f8b82; --neutro-600: #75736a;
+  --neutro-700: #5c5951; --neutro-800: #48463f; --neutro-900: #33312b;
+  --neutro-950: #23221d;
+  --exito-50: #e1fee6; --exito-200: #a8eab5; --exito-600: #00843b; --exito-700: #04682e;
+  --error-50: #fff5f4; --error-200: #fecfc9; --error-600: #d63330; --error-700: #b21218;
+  --aviso-50: #fef5ef; --aviso-200: #fed2ac; --aviso-600: #a96004; --aviso-700: #854b02;
+  --info-50: #eef9ff; --info-200: #a9e2ff; --info-600: #057ba3; --info-700: #056080;
+
+  /* Sobre el fondo de la página */
+  --color-fondo: #ffffff;
+  --color-tarjeta: #ffffff;
+  --color-texto: var(--neutro-900);
+  --color-texto-secundario: var(--neutro-600);
+  --color-titulo: var(--accion-900);
+  --color-separador: var(--neutro-200);
+  --color-accion: var(--accion-900);
+  --color-texto-sobre-accion: #ffffff;
+  --color-accion-hover: var(--accion-800);
+  --color-accion-pulsado: var(--accion-950);
+  --color-enlace: var(--accion-900);
+  --color-foco: var(--accion-500);
+
+  /* Sobre la superficie (data-secciones="superficie": Resultados y Reservar) */
+  --color-superficie: var(--superficie-100);
+  --color-texto-secundario-sobre-superficie: var(--neutro-700);
+  --color-foco-sobre-superficie: var(--accion-600);
+
+  /* En lo oscuro: las bandas, el cierre, el pie y la portada (paso 8) */
+  --color-fondo-oscuro: var(--accion-900);
+  --color-texto-sobre-oscuro: var(--neutro-50);
+  --color-texto-secundario-sobre-oscuro: var(--neutro-200);
+  --color-titulo-sobre-oscuro: var(--neutro-50);
+  --color-separador-sobre-oscuro: var(--accion-700);
+  --color-accion-invertida: var(--superficie-100);
+  --color-texto-sobre-accion-invertida: var(--accion-900);
+  --color-accion-invertida-hover: var(--superficie-200);
+  --color-accion-invertida-pulsado: var(--superficie-300);
+  --color-enlace-sobre-oscuro: var(--superficie-100);
+  --color-foco-sobre-oscuro: var(--superficie-100);
+
+  /* Los estados (paso 5), para cuando un diseño lleve formulario: fondo 50, borde 200,
+     icono 600 y texto 700. Siempre con icono y texto. */
+  --color-exito: var(--exito-600); --color-exito-fondo: var(--exito-50);
+  --color-exito-borde: var(--exito-200); --color-exito-texto: var(--exito-700);
+  --color-error: var(--error-600); --color-error-fondo: var(--error-50);
+  --color-error-borde: var(--error-200); --color-error-texto: var(--error-700);
+  --color-aviso: var(--aviso-600); --color-aviso-fondo: var(--aviso-50);
+  --color-aviso-borde: var(--aviso-200); --color-aviso-texto: var(--aviso-700);
+  --color-info: var(--info-600); --color-info-fondo: var(--info-50);
+  --color-info-borde: var(--info-200); --color-info-texto: var(--info-700);
+
+  /* Lo que la base saca de las dos tintas, desde las funciones (body, el menú del
+     móvil, la selección, la barra de reservar y la portada). */
+  --papel: var(--color-fondo);
+  --tinta: var(--color-fondo-oscuro);
+  --sobre-foto: var(--color-texto-sobre-oscuro);
+  --bajo-foto: var(--color-fondo-oscuro);
+  --velo: color-mix(in oklab, var(--tinta) 60%, #000);
+
+  /* El velo de arriba de la portada, el asfalto tal cual (no el asfalto con negro
+     de la base). */
   --velo: var(--tinta);
 
   /* ---------------------------------------------------------------- letras */

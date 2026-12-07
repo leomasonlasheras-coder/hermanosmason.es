@@ -8,12 +8,20 @@
       "orden": 1,
       "colores": [
         {
-          "nombre": "Cacao",
+          "nombre": "Accion",
           "hex": "#624034"
         },
         {
-          "nombre": "Mantequilla",
+          "nombre": "Superficie",
           "hex": "#FDFBCE"
+        },
+        {
+          "nombre": "Fondo",
+          "hex": "#FFFFFF"
+        },
+        {
+          "nombre": "Texto",
+          "hex": "#36302D"
         }
       ],
       "letras": [
@@ -154,12 +162,20 @@
       "orden": 2,
       "colores": [
         {
-          "nombre": "Asfalto",
+          "nombre": "Accion",
           "hex": "#302F2C"
         },
         {
-          "nombre": "Papel",
+          "nombre": "Superficie",
           "hex": "#EFEDE3"
+        },
+        {
+          "nombre": "Fondo",
+          "hex": "#FFFFFF"
+        },
+        {
+          "nombre": "Texto",
+          "hex": "#33312B"
         }
       ],
       "letras": [
@@ -300,12 +316,20 @@
       "orden": 3,
       "colores": [
         {
-          "nombre": "Mantequilla",
+          "nombre": "Accion",
+          "hex": "#0F3C65"
+        },
+        {
+          "nombre": "Superficie",
           "hex": "#FFF2BA"
         },
         {
-          "nombre": "Azul",
-          "hex": "#0F3C65"
+          "nombre": "Fondo",
+          "hex": "#FFFFFF"
+        },
+        {
+          "nombre": "Texto",
+          "hex": "#2D3136"
         }
       ],
       "letras": [

@@ -1,0 +1,83 @@
+/* tema.css · Cacao: solo la paleta (07-12-2026)
+   Cacao no va sobre la base (los atrevidos van de cero): su mecánica y sus letras
+   siguen en cacao.css. Aquí, solo los colores, con la guía de paletas
+   (estructura\paleta.md), para que cacao.css use sus funciones (--color-…) y
+   comprobar-diseno.py los lea como en los demás. Se carga antes de cacao.css. */
+
+:root {
+  /* ---------------------------------------------------------------- la paleta
+     Con la guía de paletas (estructura\paleta.md), de los dos colores dados, #624034 y
+     #fdfbce, tal cual: cada uno queda en su escalón. Oscuro + claro: el oscuro, acción;
+     el claro, superficie. Acción #624034 (su 800) y superficie #fdfbce (su 50); fondo:
+     blanco. La saca herramientas\paleta.py: no se retoca a mano, se vuelve a sacar.
+     Nada fuera de este bloque usa las primitivas: la base y la firma, solo las
+     funciones. */
+
+  /* Primitivas (pasos 3 a 5) */
+  --accion-50: #fef6f2; --accion-100: #fee9de; --accion-200: #fed0ba; --accion-300: #f8ae88;
+  --accion-400: #e48969; --accion-500: #cc7354; --accion-600: #b05b3c;
+  --accion-700: #904225; --accion-800: #624034; --accion-900: #581f09;
+  --accion-950: #3f1404;
+  --superficie-50: #fdfbce; --superficie-100: #f3f0b8; --superficie-200: #e3dd8b;
+  --superficie-300: #d1c04c; --superficie-400: #b99f09; --superficie-500: #a48904;
+  --superficie-600: #8b7005; --superficie-700: #6f5503; --superficie-800: #5a4201;
+  --superficie-900: #412e01; --superficie-950: #2f1f00;
+  --neutro-50: #faf7f5; --neutro-100: #f1ecea; --neutro-200: #e0d9d6; --neutro-300: #c6bdb9;
+  --neutro-400: #a99f9b; --neutro-500: #948985; --neutro-600: #7a706d;
+  --neutro-700: #615754; --neutro-800: #4c4441; --neutro-900: #36302d;
+  --neutro-950: #26201f;
+  --exito-50: #e1fee6; --exito-200: #a8eab5; --exito-600: #00843b; --exito-700: #04682e;
+  --error-50: #fff5f4; --error-200: #fecfc9; --error-600: #d63330; --error-700: #b21218;
+  --aviso-50: #fef5ef; --aviso-200: #fed2ac; --aviso-600: #a96004; --aviso-700: #854b02;
+  --info-50: #eef9ff; --info-200: #a9e2ff; --info-600: #057ba3; --info-700: #056080;
+
+  /* Sobre el fondo de la página */
+  --color-fondo: #ffffff;
+  --color-tarjeta: #ffffff;
+  --color-texto: var(--neutro-900);
+  --color-texto-secundario: var(--neutro-600);
+  --color-titulo: var(--accion-800);
+  --color-separador: var(--neutro-200);
+  --color-accion: var(--accion-800);
+  --color-texto-sobre-accion: #ffffff;
+  --color-accion-hover: var(--accion-700);
+  --color-accion-pulsado: var(--accion-950);
+  --color-enlace: var(--accion-800);
+  --color-foco: var(--accion-500);
+
+  /* Sobre la superficie (data-secciones="superficie": Resultados y Reservar) */
+  --color-superficie: var(--superficie-50);
+  --color-texto-secundario-sobre-superficie: var(--neutro-700);
+
+  /* En lo oscuro: las bandas, el cierre, el pie y la portada (paso 8) */
+  --color-fondo-oscuro: var(--accion-800);
+  --color-texto-sobre-oscuro: var(--neutro-50);
+  --color-texto-secundario-sobre-oscuro: var(--neutro-200);
+  --color-titulo-sobre-oscuro: var(--neutro-50);
+  --color-separador-sobre-oscuro: var(--accion-600);
+  --color-accion-invertida: var(--superficie-50);
+  --color-texto-sobre-accion-invertida: var(--accion-800);
+  --color-accion-invertida-hover: var(--superficie-100);
+  --color-accion-invertida-pulsado: var(--superficie-200);
+  --color-enlace-sobre-oscuro: var(--superficie-50);
+  --color-foco-sobre-oscuro: var(--superficie-50);
+
+  /* Los estados (paso 5), para cuando un diseño lleve formulario: fondo 50, borde 200,
+     icono 600 y texto 700. Siempre con icono y texto. */
+  --color-exito: var(--exito-600); --color-exito-fondo: var(--exito-50);
+  --color-exito-borde: var(--exito-200); --color-exito-texto: var(--exito-700);
+  --color-error: var(--error-600); --color-error-fondo: var(--error-50);
+  --color-error-borde: var(--error-200); --color-error-texto: var(--error-700);
+  --color-aviso: var(--aviso-600); --color-aviso-fondo: var(--aviso-50);
+  --color-aviso-borde: var(--aviso-200); --color-aviso-texto: var(--aviso-700);
+  --color-info: var(--info-600); --color-info-fondo: var(--info-50);
+  --color-info-borde: var(--info-200); --color-info-texto: var(--info-700);
+
+  /* Lo que la base saca de las dos tintas, desde las funciones (body, el menú del
+     móvil, la selección, la barra de reservar y la portada). */
+  --papel: var(--color-fondo);
+  --tinta: var(--color-fondo-oscuro);
+  --sobre-foto: var(--color-texto-sobre-oscuro);
+  --bajo-foto: var(--color-fondo-oscuro);
+  --velo: color-mix(in oklab, var(--tinta) 60%, #000);
+}
