@@ -1,5 +1,5 @@
 {
-  "generado": "2026-12-06",
+  "generado": "2026-12-07",
   "disenos": [
     {
       "slug": "cacao",
@@ -433,6 +433,160 @@
                 "src": "rubrica/p1-movil-08-reservar-cita.webp",
                 "ancho": 780,
                 "alto": 1788
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "bombon",
+      "nombre": "Bombón",
+      "frase": "Espresso y rosa, y los servicios en fichas blancas que se montan unas sobre otras.",
+      "orden": 4,
+      "colores": [
+        {
+          "nombre": "Accion",
+          "hex": "#3C2218"
+        },
+        {
+          "nombre": "Superficie",
+          "hex": "#FFC7C7"
+        },
+        {
+          "nombre": "Fondo",
+          "hex": "#FFF6F4"
+        },
+        {
+          "nombre": "Texto",
+          "hex": "#36302D"
+        }
+      ],
+      "letras": [
+        {
+          "nombre": "Young Serif",
+          "uso": "Titulares",
+          "archivo": "bombon/vivo/fonts/young-serif.woff2"
+        },
+        {
+          "nombre": "Nunito",
+          "uso": "Texto",
+          "archivo": "bombon/vivo/fonts/nunito.woff2"
+        }
+      ],
+      "tarjeta": {
+        "src": "bombon/tarjeta.webp",
+        "ancho": 800,
+        "alto": 500
+      },
+      "vivo": "bombon/vivo/",
+      "paginas": [
+        {
+          "nombre": "Inicio",
+          "ruta": "",
+          "secciones": [
+            {
+              "nombre": "Portada",
+              "ordenador": {
+                "src": "bombon/p1-ordenador-01-portada.webp",
+                "ancho": 1920,
+                "alto": 1328
+              },
+              "movil": {
+                "src": "bombon/p1-movil-01-portada.webp",
+                "ancho": 780,
+                "alto": 2084
+              }
+            },
+            {
+              "nombre": "Quiénes somos",
+              "ordenador": {
+                "src": "bombon/p1-ordenador-02-quienes-somos.webp",
+                "ancho": 1920,
+                "alto": 1053
+              },
+              "movil": {
+                "src": "bombon/p1-movil-02-quienes-somos.webp",
+                "ancho": 780,
+                "alto": 1208
+              }
+            },
+            {
+              "nombre": "Servicios destacados",
+              "ordenador": {
+                "src": "bombon/p1-ordenador-03-servicios-destacados.webp",
+                "ancho": 1920,
+                "alto": 2406
+              },
+              "movil": {
+                "src": "bombon/p1-movil-03-servicios-destacados.webp",
+                "ancho": 780,
+                "alto": 2654
+              }
+            },
+            {
+              "nombre": "Resultados",
+              "ordenador": {
+                "src": "bombon/p1-ordenador-04-resultados.webp",
+                "ancho": 1920,
+                "alto": 1035
+              },
+              "movil": {
+                "src": "bombon/p1-movil-04-resultados.webp",
+                "ancho": 780,
+                "alto": 1574
+              }
+            },
+            {
+              "nombre": "Equipo",
+              "ordenador": {
+                "src": "bombon/p1-ordenador-05-equipo.webp",
+                "ancho": 1920,
+                "alto": 1319
+              },
+              "movil": {
+                "src": "bombon/p1-movil-05-equipo.webp",
+                "ancho": 780,
+                "alto": 1434
+              }
+            },
+            {
+              "nombre": "Preguntas frecuentes",
+              "ordenador": {
+                "src": "bombon/p1-ordenador-06-preguntas-frecuentes.webp",
+                "ancho": 1920,
+                "alto": 950
+              },
+              "movil": {
+                "src": "bombon/p1-movil-06-preguntas-frecuentes.webp",
+                "ancho": 780,
+                "alto": 1284
+              }
+            },
+            {
+              "nombre": "Contacto y ubicación",
+              "ordenador": {
+                "src": "bombon/p1-ordenador-07-contacto-y-ubicacion.webp",
+                "ancho": 1920,
+                "alto": 1557
+              },
+              "movil": {
+                "src": "bombon/p1-movil-07-contacto-y-ubicacion.webp",
+                "ancho": 780,
+                "alto": 2360
+              }
+            },
+            {
+              "nombre": "Reservar cita",
+              "ordenador": {
+                "src": "bombon/p1-ordenador-08-reservar-cita.webp",
+                "ancho": 1920,
+                "alto": 1155
+              },
+              "movil": {
+                "src": "bombon/p1-movil-08-reservar-cita.webp",
+                "ancho": 780,
+                "alto": 1876
               }
             }
           ]
