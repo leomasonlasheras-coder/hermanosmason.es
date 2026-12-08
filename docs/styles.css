@@ -2267,6 +2267,26 @@ html:not(.no-js) body:has(.cortina) .site-header {
   transform: rotate(-45deg);
 }
 
+.precios--una { max-width: 52rem; }
+
+@media (min-width: 769px) {
+  .precios--una .precio {
+    display: grid;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    grid-template-rows: auto 1fr;
+    column-gap: var(--sp-xl);
+    row-gap: var(--sp-md);
+    align-items: start;
+  }
+  .precios--una .precio__lista {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    padding: 0 0 0 var(--sp-xl);
+    border-block-start: 0;
+    border-inline-start: var(--rule-hair) solid var(--line);
+  }
+}
+
 .precios__nota {
   margin: var(--sp-lg) auto 0;
   max-width: 52ch;
