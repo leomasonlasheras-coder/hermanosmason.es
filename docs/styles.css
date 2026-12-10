@@ -34,56 +34,67 @@
   color-scheme: only light;
 
   --blanco:   #ffffff;
-  --gris-50:  #f8f7f9;
-  --gris-100: #f2f1f3;
-  --gris-200: #e5e4e7;
-  --gris-300: #d8d7da;
-  --gris-400: #98979b;
-  --gris-500: #838186;
-  --gris-600: #6d6b70;
-  --gris-700: #454349;
-  --gris-800: #2c2a30;
-  --gris-900: #19171c;
-  --negro:    #000000;
 
-  --amarillo:      #ffd43b;
+  --gris-50:  #f6f7fa;
+  --gris-100: #ecedf1;
+  --gris-200: #d8dae1;
+  --gris-300: #bcbec7;
+  --gris-400: #9ea0ab;
+  --gris-500: #898a95;
+  --gris-600: #70727b;
+  --gris-700: #575961;
+  --gris-800: #44464d;
+  --gris-900: #303137;
+  --gris-950: #212226;
 
-  --verde-whatsapp:       #075e54;
+  --indigo-50:  #f5f7fe;
+  --indigo-100: #e9edff;
+  --indigo-200: #d2d8fe;
+  --indigo-300: #b1bafe;
+  --indigo-400: #8e97ff;
+  --indigo-500: #787ef9;
+  --indigo-600: #5758cf;
+  --indigo-700: #4b4bba;
+  --indigo-800: #3a3899;
+  --indigo-900: #282576;
+  --indigo-950: #1b1956;
 
-  --c-white:   var(--blanco);
-  --c-white-2: var(--gris-100);
-  --c-black:   var(--gris-900);
-  --c-black-2: var(--gris-800);
-  --c-grey:    var(--gris-600);
-  --c-grey-2:  var(--gris-400);
+  --paper:   var(--blanco);
+  --paper-2: var(--gris-50);
+  --paper-hover: var(--gris-100);
 
-  --c-accent:  var(--gris-900);
-
-  --paper:   var(--c-white);
-  --paper-2: var(--c-white-2);
-  --ink:     var(--c-black);
-  --ink-2:   var(--c-grey);
+  --ink:     var(--gris-900);
+  --ink-2:   var(--gris-600);
 
   --ink-head: var(--gris-800);
 
-  --paper-hover: var(--gris-50);
-
   --line:    var(--gris-200);
   --line-2:  var(--gris-300);
-
   --line-control: var(--gris-500);
 
-  --accent:       var(--c-accent);
-  --accent-hover: var(--gris-800);
+  --accent:       var(--indigo-600);
+  --accent-hover: var(--indigo-700);
   --accent-ink:   var(--blanco);
 
-  --link: var(--ink);
+  --link: var(--indigo-600);
 
-  --rotulador: var(--amarillo);
+  --foco: var(--indigo-500);
 
-  --whatsapp:       var(--verde-whatsapp);
-  --whatsapp-ink:   var(--blanco);
-  --whatsapp-linea: var(--verde-whatsapp);
+  --rotulador: var(--indigo-600);
+
+  --subrayado: var(--indigo-200);
+
+  --marcado:     var(--indigo-100);
+  --marcado-ink: var(--indigo-700);
+
+  --whatsapp:       var(--accent);
+  --whatsapp-hover: var(--accent-hover);
+  --whatsapp-ink:   var(--accent-ink);
+  --whatsapp-linea: var(--accent);
+
+  --acento:       var(--accent);
+  --acento-hover: var(--accent-hover);
+  --acento-texto: var(--accent-ink);
 
   --font-rotulo:  "Inter Tight", var(--fuente);
   --font-display: "Inter Tight", var(--fuente);
@@ -140,9 +151,9 @@
   --radius-lg:   clamp(1.5rem, 2.6vw, 2.5rem);
   --radius-pill: var(--radio-pastilla);
 
-  --shadow-sm: 0 1px 2px rgb(25 23 28 / 0.05);
-  --shadow:    0 2px 8px rgb(25 23 28 / 0.05), 0 1px 2px rgb(25 23 28 / 0.04);
-  --shadow-lg: 0 18px 40px rgb(25 23 28 / 0.10), 0 2px 6px rgb(25 23 28 / 0.05);
+  --shadow-sm: 0 1px 2px rgb(48 49 55 / 0.05);
+  --shadow:    0 2px 8px rgb(48 49 55 / 0.05), 0 1px 2px rgb(48 49 55 / 0.04);
+  --shadow-lg: 0 18px 40px rgb(48 49 55 / 0.10), 0 2px 6px rgb(48 49 55 / 0.05);
 
   --ease-spring: var(--muelle);
 
@@ -171,26 +182,39 @@
 }
 
 .invert {
-  --paper:   var(--negro);
-  --paper-2: var(--gris-800);
-  --paper-hover: color-mix(in srgb, var(--gris-800) 50%, var(--negro));
-  --ink:     var(--c-white);
-  --ink-2:   var(--c-grey-2);
+  --paper:   var(--indigo-900);
+  --paper-2: var(--indigo-800);
+  --paper-hover: var(--indigo-800);
+  --ink:     var(--blanco);
+  --ink-2:   var(--indigo-100);
   --ink-head: var(--ink);
-  --line:    var(--gris-800);
-  --line-2:  var(--gris-600);
-  --line-control: var(--gris-600);
+  --line:    var(--indigo-800);
+  --line-2:  var(--indigo-700);
+  --line-control: var(--indigo-300);
 
-  --accent:       var(--amarillo);
-  --accent-hover: color-mix(in srgb, var(--amarillo) 86%, var(--negro));
-  --accent-ink:   var(--gris-900);
+  --accent:       var(--blanco);
+  --accent-hover: var(--indigo-100);
+  --accent-ink:   var(--indigo-900);
 
   --link: var(--ink);
+  --foco: var(--ink);
+  --rotulador: var(--indigo-300);
 
   --whatsapp-linea: var(--ink);
 
   background: var(--paper);
   color: var(--ink);
+}
+
+.section--band,
+.form__hecho,
+.todo,
+.todo-note,
+.saludo__texto,
+.saludo__escribiendo,
+.preparar-seccion--buscador .preparar:not(.is-modo) {
+  --ink-2: var(--gris-700);
+  --link: var(--indigo-700);
 }
 
 :where(body, h1, h2, h3, h4, h5, h6, p, figure, blockquote, dl, dd, ul, ol, fieldset) {
@@ -249,7 +273,8 @@
 
 :where(button, input, select, textarea) { font: inherit; letter-spacing: inherit; color: inherit; }
 :where(summary) { cursor: pointer; }
-:where(::selection) { background: var(--amarillo); color: var(--gris-900); }
+
+:where(::selection) { background: var(--marcado); color: var(--marcado-ink); }
 
 :where(h1, h2, h3, h4, h5, h6) {
   color: inherit;
@@ -277,15 +302,6 @@
 }
 
 .clave {
-  margin-inline: -0.06em;
-  padding-inline: 0.06em;
-  background: linear-gradient(var(--rotulador), var(--rotulador)) 0 0.56em / 100% 0.5em no-repeat;
-  -webkit-box-decoration-break: clone;
-  box-decoration-break: clone;
-}
-
-.invert .clave {
-  background: none;
   color: var(--rotulador);
 }
 
@@ -650,13 +666,13 @@ html:not(.no-js) body:has(.cortina) .site-header {
 .site-nav__cta:active { transform: scale(0.97); }
 
 .site-nav__cta:focus-visible {
-  outline: 2px solid var(--ink);
+  outline: 2px solid var(--foco);
   outline-offset: 2px;
 }
 
 .site-nav__cta--movil { display: none; }
 .site-nav__cta--whatsapp { background: var(--whatsapp); color: var(--whatsapp-ink); }
-.site-nav__cta--whatsapp:hover { background: color-mix(in srgb, var(--whatsapp) 86%, var(--negro)); }
+.site-nav__cta--whatsapp:hover { background: var(--whatsapp-hover); }
 @media (max-width: 768px) {
   .site-nav__cta--escritorio { display: none; }
   .site-nav__cta--movil { display: inline-flex; }
@@ -855,7 +871,7 @@ html:not(.no-js) body:has(.cortina) .site-header {
 @media (hover: hover) {
   .btn--whatsapp:hover {
     border-color: transparent;
-    background: color-mix(in srgb, var(--whatsapp) 86%, var(--negro));
+    background: var(--whatsapp-hover);
     color: var(--whatsapp-ink);
     box-shadow: var(--shadow-lg);
   }
@@ -975,7 +991,8 @@ html:not(.no-js) body:has(.cortina) .site-header {
   transition: background-color var(--dur) var(--ease-out);
 }
 :where(input[type="radio"]) { border-radius: var(--radius-pill); }
-:where(input[type="checkbox"]:checked, input[type="radio"]:checked) { background: var(--ink); }
+
+:where(input[type="checkbox"]:checked, input[type="radio"]:checked) { background: var(--accent); }
 :where(input[type="radio"]:checked) { box-shadow: inset 0 0 0 3px var(--paper); }
 
 :where(input[type="checkbox"]:checked)::after {
@@ -1193,7 +1210,7 @@ html:not(.no-js) body:has(.cortina) .site-header {
 }
 
 :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
-  outline: 2px solid var(--ink);
+  outline: 2px solid var(--foco);
   outline-offset: 3px;
 }
 
@@ -2922,7 +2939,7 @@ html:not(.no-js) .enlace .preparar-seccion {
 .tramo__ayuda strong {
   font-weight: inherit;
   color: var(--ink);
-  text-decoration: underline var(--rotulador);
+  text-decoration: underline var(--subrayado);
   text-decoration-thickness: 0.32em;
   text-underline-offset: -0.06em;
   text-decoration-skip-ink: none;
@@ -3136,21 +3153,21 @@ html:not(.no-js) .enlace .preparar-seccion {
 
 .casilla:has(input:checked),
 .casilla:has(input:checked):hover {
-  background: var(--rotulador);
-  border-color: var(--ink);
-  box-shadow: inset 0 0 0 1px var(--ink);
-  color: var(--ink);
+  background: var(--marcado);
+  border-color: var(--accent);
+  box-shadow: inset 0 0 0 1px var(--accent);
+  color: var(--marcado-ink);
 }
 .casilla.is-marcada,
 .casilla.is-marcada:hover {
-  background: var(--rotulador);
-  border-color: var(--ink);
-  box-shadow: inset 0 0 0 1px var(--ink);
-  color: var(--ink);
+  background: var(--marcado);
+  border-color: var(--accent);
+  box-shadow: inset 0 0 0 1px var(--accent);
+  color: var(--marcado-ink);
 }
 
 .casilla:has(input:focus-visible) {
-  outline: 2px solid var(--ink);
+  outline: 2px solid var(--foco);
   outline-offset: 2px;
 }
 
@@ -3356,21 +3373,21 @@ html:not(.no-js) .enlace .preparar-seccion {
 
 .estilo:has(input:checked),
 .estilo:has(input:checked):hover {
-  background: var(--rotulador);
-  border-color: var(--ink);
-  box-shadow: inset 0 0 0 1px var(--ink);
-  color: var(--ink);
+  background: var(--marcado);
+  border-color: var(--accent);
+  box-shadow: inset 0 0 0 1px var(--accent);
+  color: var(--marcado-ink);
 }
 .estilo.is-marcada,
 .estilo.is-marcada:hover {
-  background: var(--rotulador);
-  border-color: var(--ink);
-  box-shadow: inset 0 0 0 1px var(--ink);
-  color: var(--ink);
+  background: var(--marcado);
+  border-color: var(--accent);
+  box-shadow: inset 0 0 0 1px var(--accent);
+  color: var(--marcado-ink);
 }
 
 .estilo:has(input:focus-visible) {
-  outline: 2px solid var(--ink);
+  outline: 2px solid var(--foco);
   outline-offset: 2px;
 }
 
@@ -3562,20 +3579,20 @@ html:not(.no-js) .enlace .preparar-seccion {
 }
 
 .turno:has(input:checked) {
-  background: var(--rotulador);
-  border-color: var(--ink);
-  box-shadow: inset 0 0 0 1px var(--ink);
-  color: var(--ink);
+  background: var(--marcado);
+  border-color: var(--accent);
+  box-shadow: inset 0 0 0 1px var(--accent);
+  color: var(--marcado-ink);
 }
 .turno.is-marcada {
-  background: var(--rotulador);
-  border-color: var(--ink);
-  box-shadow: inset 0 0 0 1px var(--ink);
-  color: var(--ink);
+  background: var(--marcado);
+  border-color: var(--accent);
+  box-shadow: inset 0 0 0 1px var(--accent);
+  color: var(--marcado-ink);
 }
 
 .turno:has(input:focus-visible) {
-  outline: 2px solid var(--ink);
+  outline: 2px solid var(--foco);
   outline-offset: 2px;
 }
 
@@ -3758,7 +3775,7 @@ html:not(.no-js) .enlace .preparar-seccion {
   .quiz-barra__cerrar svg { width: 1.375rem; height: 1.375rem; }
 
   .quiz-barra__cerrar:focus-visible {
-    outline: 2px solid var(--ink);
+    outline: 2px solid var(--foco);
     outline-offset: -2px;
   }
 
@@ -3970,7 +3987,7 @@ html:not(.no-js) .enlace .preparar-seccion {
 
 .especialidad__enlace:focus-visible { outline: none; }
 .especialidad__enlace:focus-visible::after {
-  outline: 2px solid var(--ink);
+  outline: 2px solid var(--foco);
   outline-offset: 3px;
 }
 
@@ -4154,7 +4171,7 @@ html:not(.no-js) .enlace .preparar-seccion {
 .pedir-dialogo__cerrar:hover { background: var(--paper-2); }
 
 .pedir-dialogo__cerrar:focus-visible {
-  outline: 2px solid var(--ink);
+  outline: 2px solid var(--foco);
   outline-offset: 2px;
 }
 
@@ -4278,8 +4295,7 @@ html:not(.no-js) .enlace .preparar-seccion {
   .btn,
   .tratos__salida { display: none; }
 
-  .clave,
-  .invert .clave { background: none; color: inherit; }
+  .clave { color: inherit; }
 
   .faq__mas { display: none; }
   .faq__item::details-content {
