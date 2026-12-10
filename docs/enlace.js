@@ -701,7 +701,7 @@
       Negocio: negocio || "(sin negocio: página de " + (form.dataset.pagina || "sector") + ")",
       Desde: (form.dataset.pagina || "") + (dePortada ? ", entrando por la portada de la web: no ha habido llamada" : ""),
       Respuestas: renglones().join("\n").replace(/\*/g, ""),
-      Consentimiento: "Sí: al tocar \"Empezar mi mes gratis\" acepta que le escribamos por WhatsApp para confirmar la visita",
+      Consentimiento: "Sí: al tocar \"Pedir mi diseño gratis\" acepta que le escribamos por WhatsApp para confirmar la visita",
       Enviado: new Date().toISOString(),
       Tiempo: primerToque ? Math.round((Date.now() - primerToque) / 1000) + " s desde el primer toque hasta el botón" : "(sin tocar nada)"
     };
@@ -786,7 +786,7 @@
       if (!bien) throw new Error("Web3Forms no lo ha aceptado");
       recibido();
     }).catch(function () {
-      if (rotulo) rotulo.textContent = "Empezar mi mes gratis";
+      if (rotulo) rotulo.textContent = "Pedir mi diseño gratis";
       respaldar();
     }).then(function () {
       clearTimeout(reloj);

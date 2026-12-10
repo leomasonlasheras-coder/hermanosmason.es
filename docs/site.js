@@ -148,7 +148,7 @@
 
     const SALUDO =
       (demoForm.elements.text && demoForm.elements.text.value) ||
-      "Hola, quiero pedir mi mes gratis.";
+      "Hola, quiero pedir mi diseño gratis.";
     const rotuloDe = (el) => el.dataset.mensaje || el.name;
     const valorDe = (el) =>
       el.tagName === "SELECT"
