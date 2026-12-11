@@ -19,6 +19,8 @@
   var ficha = document.getElementById("ficha");
   var tarjetas = document.getElementById("tarjetas");
   var estado = document.getElementById("estado");
+  var estadoTexto = document.getElementById("estado-texto");
+  var esqueleto = tarjetas.innerHTML;   // las cartas grises del HTML, para volver a ponerlas al reintentar
   var plantilla = document.getElementById("plantilla-tarjeta");
   var volver = document.getElementById("volver");
   var nombre = document.getElementById("ficha-nombre");
@@ -64,10 +66,21 @@
     setTimeout(seguir, 150);
   }
 
-  function decirEstado(texto, mal) {
-    estado.textContent = texto || "";
+  function decirEstado(texto, mal, cargando) {
+    estadoTexto.textContent = texto || "";
     estado.hidden = !texto;
     estado.classList.toggle("estado--mal", !!mal);
+    estado.classList.toggle("is-cargando", !!cargando);
+    var otra = estado.querySelector("button");
+    if (otra) otra.remove();
+    if (mal) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "boton boton--b";
+      b.textContent = "Reintentar";
+      b.addEventListener("click", cargar);
+      estado.appendChild(b);
+    }
   }
 
   function pintarLista() {
@@ -235,6 +248,9 @@
     if (e.key === "Escape" && abierto && !hoja.open) volver.click();   // con la hoja abierta, Escape solo la cierra
   });
 
+  function cargar() {
+  decirEstado("Abriendo la colección…", false, true);
+  tarjetas.innerHTML = esqueleto;
   fetch(CATALOGO.href, { cache: "no-cache" })
     .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
     .then(function (catalogo) {
@@ -245,6 +261,7 @@
       });
       disenos.forEach(function (d) { porSlug[d.slug] = d; });
       if (!disenos.length) {
+        tarjetas.replaceChildren();
         decirEstado("Estamos terminando los primeros diseños de la colección. Muy pronto, aquí.");
         return;
       }
@@ -253,6 +270,9 @@
       mostrar();
     })
     .catch(function () {
-      decirEstado("No se ha podido abrir la colección. Vuelve a intentarlo en un rato.", true);
+      tarjetas.replaceChildren();
+      decirEstado("No se ha podido abrir la colección.", true);
     });
+  }
+  cargar();
 })();
