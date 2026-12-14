@@ -316,7 +316,8 @@ p { margin: 0; }
   padding-bottom: 2px;
   transition: background-size .35s var(--expo);
 }
-.cabecera__nav a:hover { background-size: 100% 1.5px; }
+.cabecera__nav a:hover,
+.cabecera__nav a[aria-current] { background-size: 100% 1.5px; }
 .cabecera__menu-pie { display: none; }
 
 .cabecera__menu {
@@ -1116,6 +1117,8 @@ p { margin: 0; }
 }
 .miga a { text-underline-offset: .25em; }
 .cabeza-pagina .rotulo { grid-column: 1 / -1; }
+/* Con una sola palabra no hay cursiva encima: la tilde ("UÑAS") pide su sitio bajo la cabecera. */
+.cabeza-pagina .rotulo:not(:has(.rotulo__cursiva--arriba)) { padding-top: var(--tilde, 0px); }
 .cabeza-pagina .rotulo .rotulo__cursiva--arriba { --c: .5; }
 .cabeza-pagina .rotulo .rotulo__cursiva--abajo { --c: .3; }
 .cabeza-pagina__texto {

@@ -236,6 +236,11 @@
       if (r.classList.contains("rotulo--portada")) return;
       var cursiva = r.querySelector(".rotulo__cursiva--arriba, .servicio__cursiva");
       var linea = cursiva && ultimaLinea(cursiva);
+      /* Sin cursiva encima (el nombre de una categoría de una sola palabra, "UÑAS"), el
+         rótulo baja lo que mide la tilde, para que no se meta debajo de la cabecera. */
+      if (!cursiva && r.classList.contains("rotulo") && enLaPrimera.length) {
+        r.style.setProperty("--tilde", (tamano * ALTO_TILDE).toFixed(1) + "px");
+      }
       if (!linea) return;
       var margen = tamano * .1; /* una tilde justo al lado de la cursiva también se lía con ella */
       var debajo = enLaPrimera.some(function (t) {

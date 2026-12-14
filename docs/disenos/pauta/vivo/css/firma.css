@@ -266,7 +266,7 @@
 }
 .servicios .servicio__nombre {
   font-family: var(--letra-titulos);
-  font-size: var(--nombre-servicio, clamp(1.25rem, 1.75vw, 1.625rem));   /* en la carta de tres por fila, «Tratamiento cuatro» en una línea */
+  font-size: var(--nombre-servicio, clamp(1.25rem, 1.75vw, 1.625rem));   /* en la carta de tres por fila, que un nombre de dos palabras quepa en una línea */
   font-weight: var(--peso-titulos);
   line-height: 1.12;
   text-transform: var(--caja-titulos);
