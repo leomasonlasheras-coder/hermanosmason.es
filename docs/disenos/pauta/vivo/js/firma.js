@@ -1,27 +1,42 @@
 /* firma.js · Pauta
-   La foto de la fachada, de fondo de «Reserva tu cita» y del pie a la vez (firma.css):
-   mide el bloque de reservar y el pie, y pone en <html> el alto del bloque
-   (--cierre-reservar), el de los dos juntos (--cierre-alto) y la clase .cierre-con-foto.
-   Vuelve a medir si cambian de alto (la ventana, las letras al cargar). Sin el bloque
-   (las legales) o sin ResizeObserver, no hace nada: el pie se queda en negro liso.
-   No mueve nada: con movimiento reducido es igual (regla 3). */
+   1. Le dice al navegador el ancho real de las fotos de las cartas, para que elija bien el
+   archivo. El sizes del HTML es el de la base, igual en todos los diseños, y cuenta con
+   fotos pequeñas (104 px en el móvil): aquí van a todo el ancho de la carta y se verían
+   borrosas. Son fotos en lazy: se hace antes de que se carguen. Sin JS, se quedan con el
+   sizes de la base. No mueve nada (regla 3). */
 (function () {
-  var cierre = document.querySelector(".reservar");
-  var pie = document.querySelector(".pie");
-  if (!cierre || !pie || !window.ResizeObserver) return;
+  document.querySelectorAll(".servicio__foto, .lamina img").forEach(function (foto) {
+    if (foto.offsetWidth) foto.sizes = Math.ceil(foto.offsetWidth) + "px";
+  });
+})();
+
+/* 2. En la página de cada servicio, la foto va de lado a lado y por detrás de la cabecera:
+   en lo alto, la cabecera va sin fondo, como sobre la portada (regla 15). base.js solo lo
+   hace con la foto de la portada y aquí quita la clase en cada aviso del scroll; este
+   corre después, en el mismo fotograma, y la pone. Con el mismo umbral que usa base.js
+   en estas páginas para esconderla (el alto de la cabecera): hasta el nombre hay foto de
+   sobra, y el fondo cambia cuando ya se va. Sin JS, la cabecera va con fondo. */
+(function () {
+  var cabecera = document.querySelector(".cabecera");
+  if (!cabecera || !document.querySelector(".categoria__foto")) return;
   var raiz = document.documentElement;
-
-  function medir() {
-    var a = cierre.getBoundingClientRect();
-    var b = pie.getBoundingClientRect();
-    raiz.style.setProperty("--cierre-reservar", Math.round(a.height) + "px");
-    // A la baja: un píxel de más alargaría la página.
-    raiz.style.setProperty("--cierre-alto", Math.floor(b.bottom - a.top) + "px");
+  var estabaOculta = false;
+  var pedido = false;
+  function mirar() {
+    pedido = false;
+    var arriba = window.scrollY <= cabecera.offsetHeight;
+    if (arriba && estabaOculta) {
+      // Vuelve de escondida a lo alto: el fondo se le quita antes de entrar.
+      raiz.classList.add("cabecera-al-momento");
+      setTimeout(function () { raiz.classList.remove("cabecera-al-momento"); }, 700);
+    }
+    raiz.classList.toggle("cabecera-sobre-foto", arriba);
+    estabaOculta = raiz.classList.contains("cabecera-oculta");
   }
-
-  medir();
-  raiz.classList.add("cierre-con-foto");
-  var observador = new ResizeObserver(medir);
-  observador.observe(cierre);
-  observador.observe(pie);
+  function pedir() {
+    if (!pedido) { pedido = true; requestAnimationFrame(mirar); }
+  }
+  window.addEventListener("scroll", pedir, { passive: true });
+  window.addEventListener("resize", pedir);
+  mirar();
 })();

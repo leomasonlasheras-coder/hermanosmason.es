@@ -47,7 +47,7 @@
   --tinta: #141414;
   --mezcla-suave: 76%;
   --mezcla-raya: 20%;
-  /* El velo de las fotos a sangre (la portada y la firma): negro, sin color. */
+  /* El velo de las fotos (la portada y las cartas): negro, sin color. */
   --velo: #0b0b0b;
 
   /* ---------------------------------------------------------------- letras */
@@ -78,7 +78,13 @@
   --t-portada-movil: clamp(2.125rem, 10vw, 3rem);
   --t-portada-baja: clamp(2.75rem, 5.4vw, 5.25rem);
   --t-portada-etiqueta: clamp(2.75rem, 5vw, 4.75rem);
+  --t-servicio: max(min(9.6vw, 3.25rem), min(6vw, 5.75rem));   /* el nombre sobre la foto, en la página de cada servicio (firma.css) */
   --t-cursiva: 1.375rem;     /* los rótulos en cursiva (firma.css) */
+
+  /* ---------------------------------------------------------------- medidas
+     La columna de la web de referencia de las cartas (14-12-2026): 1346 px de contenido,
+     más los dos márgenes de 80. La base lleva 1160. */
+  --maximo: 1506px;
 
   /* ---------------------------------------------------------------- formas */
   --radio: 0;              /* botones, mapa y fachada: 0, 2px, 8px, 999px (píldora) */
