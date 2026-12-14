@@ -876,7 +876,7 @@ p { margin: 0; }
 .equipo .rotulo { grid-column: 1 / 9; }
 .equipo .rotulo .rotulo__cursiva { --c: .46; }
 .equipo__cabeza .enlace { grid-column: 9 / -1; justify-self: end; margin-bottom: .6em; }
-/* EQUIPO pasa por encima de la foto de grupo, con su contorno, como RESULTADOS sobre
+/* EQUIPO pasa por encima de la foto de grupo, con su contorno, como GALERÍA sobre
    sus fotos: cortarle el pie dejaba la palabra a medias. El solape sale del tamaño de
    su .ajusta (parte 0,55 y 2,624 em). */
 .equipo .rotulo { position: relative; z-index: 2; }

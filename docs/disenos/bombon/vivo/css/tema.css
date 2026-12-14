@@ -68,7 +68,7 @@
   --color-enlace: var(--accion-950);
   --color-foco: var(--accion-500);
 
-  /* Sobre la superficie (data-secciones="superficie": Resultados y Reservar) */
+  /* Sobre la superficie (data-secciones="superficie": Galería y Reservar) */
   --color-superficie: var(--superficie-200);
   --color-texto-secundario-sobre-superficie: var(--neutro-700);
   --color-foco-sobre-superficie: var(--accion-600);
