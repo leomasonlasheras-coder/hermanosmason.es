@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<title>Reservar cita</title>
+
+</head>
+<body>
+
+<dialog class="cuestionario">
+  <div class="cuestionario__barra">
+    <button class="cuestionario__volver" type="button" aria-label="Volver" data-pieza="cuestionario-volver"></button>
+  </div>
+
+  <div class="cuestionario__pista">
+    <section class="cuestionario__paso" data-paso="1" aria-labelledby="cuestionario-paso-1">
+      <div class="cuestionario__marco">
+        <p class="cuestionario__rotulo" data-pieza="cuestionario-rotulo">Reservar cita</p>
+        <h2 class="titulo cuestionario__titulo" id="cuestionario-paso-1" tabindex="-1" data-pieza="cuestionario-paso-1">¿Qué te quieres hacer?</h2>
+        <ul class="cuestionario__opciones" data-opciones="tratamientos"></ul>
+      </div>
+    </section>
+
+    <section class="cuestionario__paso" data-paso="2" aria-labelledby="cuestionario-paso-2">
+      <div class="cuestionario__marco">
+        <p class="cuestionario__rotulo" data-eleccion></p>
+        <h2 class="titulo cuestionario__titulo" id="cuestionario-paso-2" tabindex="-1" data-pieza="cuestionario-paso-2">¿Cuál te apetece?</h2>
+        <ul class="cuestionario__opciones" data-opciones="servicios"></ul>
+      </div>
+    </section>
+
+    <section class="cuestionario__paso cuestionario__paso--final" data-paso="3" aria-labelledby="cuestionario-paso-3">
+      <div class="cuestionario__marco">
+        <p class="cuestionario__rotulo" data-eleccion></p>
+        <h2 class="titulo cuestionario__titulo" id="cuestionario-paso-3" tabindex="-1" data-pieza="cuestionario-paso-3">Ya casi está</h2>
+      </div>
+
+      
+      <div class="chat">
+        <div class="chat__cabecera">
+          <img class="chat__foto" alt="" width="40" height="40">
+          <p class="chat__quien"><span class="chat__nombre">Tu nombre</span> <span class="chat__telefono">600 000 000</span></p>
+        </div>
+        <div class="chat__conversacion">
+          <p class="chat__aviso" data-pieza="cuestionario-nota">Envía este mensaje por WhatsApp y te contestamos con el día y la hora.</p>
+        </div>
+        <div class="chat__escribir">
+          <label class="cuestionario__etiqueta" for="cuestionario-texto" data-pieza="cuestionario-mensaje-etiqueta">Tu mensaje</label>
+          <p class="cuestionario__muestra" hidden data-pieza="cuestionario-mensaje">Hola, quiero pedir cita para <span data-hueco="servicio">Semipermanente (Uñas)</span>.</p>
+          <textarea class="chat__texto cuestionario__texto" id="cuestionario-texto" rows="1"></textarea>
+          
+          <a class="chat__enviar cuestionario__enviar" href="https://wa.me/34600000000"><span class="cuestionario__etiqueta" data-pieza="cuestionario-enviar">Enviar por WhatsApp</span><svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="M3.4 20.4 21.2 12 3.4 3.6l-.01 6.53L16 12 3.39 13.87z"/></svg></a>
+        </div>
+      </div>
+    </section>
+  </div>
+</dialog>
+
+</body>
+</html>

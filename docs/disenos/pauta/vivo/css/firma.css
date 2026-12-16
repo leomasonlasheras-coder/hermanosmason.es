@@ -73,10 +73,36 @@
 .portada__oficio { font-size: clamp(1.375rem, 2vw, 1.875rem); line-height: 1.1; }
 .nosotros__nombre { font-size: 1.875rem; line-height: 1; }
 .persona__especialidad { font-size: var(--t-cursiva); line-height: 1.15; }
-.dato__titulo { margin-bottom: .2rem; font-size: var(--t-cursiva); color: var(--texto); }
-.desde { font-size: 1.15em; color: inherit; }
+.dato__titulo { margin-bottom: .2rem; font-size: var(--t-cursiva); }
+.desde { font-size: 1.15em; }
 .cabeza-pagina__oficio { font-size: clamp(1.375rem, 2vw, 1.75rem); }
 .pie__oficio { font-size: 1.1875rem; }
+
+/* ============================================================== el acento
+   El marrón tabaco de tema.css (16-12-2026), en dos sitios y solo sobre el papel:
+   «Reservar cita» (la base lo pone en el botón) y estas cursivas. Los titulares, los
+   enlaces, los fondos y el pie siguen en negro y crema: si el marrón ocupa superficie,
+   Pauta se acerca a Cacao y a Bombón.
+   Sobre la foto (la portada, las cartas, la cabecera sin fondo), en el cierre y en el
+   pie no va: contra el velo ningún marrón llega a 3:1 con una foto clara (de 1 a 2,7:1).
+   Ahí --acento queda sin valor y todo cae en lo de antes: el botón y las cursivas, en
+   el crema. */
+.nosotros__nombre,
+.persona__especialidad,
+.dato__titulo,
+.desde,
+.cabeza-pagina__oficio { color: var(--acento, var(--texto)); }
+
+.invertido,
+.reservar,
+.pie,
+.portada,
+.cabecera-sobre-foto:not(.menu-abierto) .cabecera,
+.servicio,
+.lamina {
+  --acento: initial;
+  --sobre-acento: initial;
+}
 
 /* ============================================================== el texto, centrado */
 
@@ -462,7 +488,7 @@
 @media (forced-colors: active) {
   .categoria__titulo .titulo { background: none; -webkit-text-fill-color: currentColor; }
 }
-.categoria__titulo .cabeza-pagina__oficio { grid-row: 2; padding-top: clamp(1.5rem, 2.6vw, 2.5rem); color: var(--texto); }
+.categoria__titulo .cabeza-pagina__oficio { grid-row: 2; padding-top: clamp(1.5rem, 2.6vw, 2.5rem); }
 
 /* Lo que es y «Reservar cita»: en el ordenador, en una fila, para que los precios queden
    cerca de la foto. */
@@ -591,4 +617,329 @@
 @media (hover: hover) {
   .con-movimiento .servicio:hover .servicio__foto { transform: scale(1.04); }
   .con-movimiento .servicio:hover .servicio__precio::before { transform: translateX(.5rem); }
+}
+
+/* ============================================================== reservar: el cuestionario
+   (16-12-2026, el usuario; lo mueve js/firma.js y sus textos están en reservar.html).
+   A toda la pantalla, por encima de la cabecera, en el marrón aclarado (el acento al
+   18 % sobre el papel: la tinta, 12,2:1; el marrón, 4,9:1). Los pasos, uno al lado de
+   otro: se avanza siempre de lado, y al volver, al revés. Con movimiento reducido, sin
+   deslizar (regla 3). */
+:root { --acento-claro: color-mix(in oklab, var(--acento) 18%, var(--papel)); }
+
+html.cuestionario-abierto { overflow: hidden; }
+
+.cuestionario {
+  --fondo: var(--acento-claro);
+  --texto: var(--tinta);
+  --texto-suave: color-mix(in oklab, var(--tinta) 80%, var(--acento-claro));
+  --raya: color-mix(in oklab, var(--tinta) 24%, var(--acento-claro));
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  background: var(--fondo);
+  color: var(--texto);
+}
+.cuestionario[open] { display: grid; grid-template: auto minmax(0, 1fr) / minmax(0, 1fr); }   /* una columna del ancho de la pantalla: sin ella, crece con los cuatro pasos */
+.cuestionario::backdrop { background: transparent; }
+
+@keyframes cuestionario-entra { from { transform: translateX(100%); } }
+@keyframes cuestionario-sale { to { transform: translateX(100%); } }
+.con-movimiento .cuestionario[open] { animation: cuestionario-entra .6s var(--curva); }
+.con-movimiento .cuestionario.cuestionario--sale { animation: cuestionario-sale .4s cubic-bezier(.7, 0, .84, 0) forwards; }
+
+/* ---- arriba, solo la flecha de volver: la de las cartas, del revés */
+.cuestionario__barra {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  max-width: var(--maximo);
+  height: var(--cabecera);
+  margin-inline: auto;
+  padding-inline: var(--margen);
+}
+.cuestionario__volver {
+  display: grid;
+  place-items: center start;
+  width: 4rem;
+  height: 44px;
+  margin-left: -.25rem;
+  padding: 0 .25rem;
+  border: 0;
+  background: none;
+  color: var(--texto);
+  cursor: pointer;
+}
+.cuestionario__volver::before {
+  content: "";
+  width: 3rem;
+  height: .875rem;
+  background: currentColor;
+  -webkit-mask: var(--flecha) 100% 50% / auto 100% no-repeat;
+  mask: var(--flecha) 100% 50% / auto 100% no-repeat;
+  transform: scaleX(-1);
+}
+.con-movimiento .cuestionario__volver::before { transition: translate .5s var(--curva); }
+@media (hover: hover) {
+  .con-movimiento .cuestionario__volver:hover::before { translate: -.4rem 0; }
+}
+
+/* ---- los pasos */
+.cuestionario__pista {
+  display: flex;
+  min-height: 0;
+  transform: translateX(calc(var(--paso, 0) * -100%));
+}
+.con-movimiento .cuestionario__pista { transition: transform .6s var(--curva); }
+.cuestionario__pista.al-momento { transition: none; }
+.cuestionario__paso {
+  display: flex;
+  flex-direction: column;
+  flex: 0 0 100%;
+  min-width: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: clamp(.5rem, 3vh, 2rem) var(--margen) clamp(1.5rem, 5vh, 3.5rem);
+}
+.cuestionario__marco {
+  width: 100%;
+  max-width: 40rem;
+  margin: auto;
+  text-align: center;
+}
+.cuestionario__rotulo {
+  min-height: 1.15em;
+  margin-bottom: .6rem;
+  font-family: var(--letra-rotulo);
+  font-size: var(--t-cursiva);
+  font-style: italic;
+  font-weight: 500;
+  line-height: 1.15;
+  color: var(--acento, var(--texto));
+}
+.cuestionario__titulo { font-size: var(--t-titulo); line-height: 1.1; }
+.cuestionario__titulo:focus { outline: none; }
+
+/* Las respuestas: una lista a la izquierda, con filetes, y la flecha de las cartas. */
+.cuestionario__opciones {
+  margin-top: clamp(1.75rem, 4.5vh, 3rem);
+  border-top: 1px solid var(--raya);
+  text-align: left;
+}
+.cuestionario__opciones[aria-busy="true"] { min-height: 64px; }
+.cuestionario__opciones li { border-bottom: 1px solid var(--raya); }
+.cuestionario__opcion {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  min-height: 64px;
+  padding: .9rem .25rem;
+  font-family: var(--letra-titulos);
+  font-size: var(--t-nombre);
+  font-weight: var(--peso-titulos);
+  line-height: 1.2;
+  text-transform: var(--caja-titulos);
+  text-decoration: none;
+  color: var(--texto);
+  overflow-wrap: anywhere;
+  hyphens: auto;
+}
+.cuestionario__opcion::after {
+  content: "";
+  flex: none;
+  width: clamp(2.5rem, 4vw, 3.5rem);
+  height: .875rem;
+  background: currentColor;
+  -webkit-mask: var(--flecha) 100% 50% / auto 100% no-repeat;
+  mask: var(--flecha) 100% 50% / auto 100% no-repeat;
+}
+.con-movimiento .cuestionario__opcion { transition: color .3s var(--curva); }
+.con-movimiento .cuestionario__opcion::after { transition: translate .5s var(--curva); }
+@media (hover: hover) {
+  .cuestionario__opcion:hover { color: var(--acento, var(--texto)); }
+  .con-movimiento .cuestionario__opcion:hover::after { translate: .4rem 0; }
+}
+
+/* ---- el último: la pantalla de WhatsApp (el usuario, 16-12-2026): la cabecera del chat
+   con el icono de la web, el nombre y el teléfono; la conversación, con el aviso como los
+   avisos amarillos de WhatsApp; y abajo, el mensaje escrito, que se puede retocar, con el
+   botón redondo de enviar. Con los colores y la letra de WhatsApp (la del sistema), salvo
+   el verde del botón, el oscuro de su cabecera de Android (#008069): el claro de ahora
+   (#00a884) no llega a 3:1 con la flecha blanca encima.
+   En el ordenador, una ventana de chat al centro; en el móvil, todo lo que queda debajo
+   del titular. */
+.cuestionario__paso--final .cuestionario__marco { margin: auto auto 0; padding-bottom: clamp(1rem, 3vh, 1.75rem); }
+.chat {
+  --wa-fondo: #efeae2;
+  --wa-barra: #f0f2f5;
+  --wa-texto: #111b21;
+  --wa-gris: #54656f;
+  --wa-aviso: #ffeecd;
+  --wa-verde: #008069;
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  width: 100%;
+  max-width: 30rem;
+  min-height: 20rem;
+  max-height: 38rem;
+  margin: 0 auto auto;
+  overflow: hidden;
+  border-radius: 1rem;
+  background: var(--wa-fondo);
+  box-shadow: 0 2px 6px color-mix(in oklab, var(--tinta) 10%, transparent), 0 14px 40px color-mix(in oklab, var(--tinta) 18%, transparent);
+  color: var(--wa-texto);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Helvetica, Arial, sans-serif;
+  text-align: left;
+}
+.chat__cabecera {
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+  min-height: 60px;
+  padding: .625rem 1rem;
+  background: var(--wa-barra);
+  border-bottom: 1px solid rgb(0 0 0 / .06);
+}
+.chat__foto { flex: none; width: 40px; height: 40px; border-radius: 50%; object-fit: cover; }
+.chat__quien { display: grid; min-width: 0; line-height: 1.25; }
+.chat__nombre { overflow: hidden; font-size: 1rem; font-weight: 600; white-space: nowrap; text-overflow: ellipsis; }
+.chat__telefono { font-size: .8125rem; color: var(--wa-gris); }
+/* La conversación: un fondo con un punteado suave (el de WhatsApp es un dibujo suyo). */
+.chat__conversacion {
+  flex: 1 1 auto;
+  min-height: 6rem;
+  padding: 1rem;
+  background:
+    radial-gradient(circle at 1px 1px, rgb(0 0 0 / .045) 1px, transparent 1.5px) 0 0 / 14px 14px,
+    var(--wa-fondo);
+}
+.chat__aviso {
+  max-width: 22rem;
+  margin: 0 auto;
+  padding: .45rem .75rem;
+  border-radius: .5rem;
+  background: var(--wa-aviso);
+  box-shadow: 0 1px .5px rgb(11 20 26 / .13);
+  color: var(--wa-gris);
+  font-size: .8125rem;
+  line-height: 1.4;
+  text-align: center;
+}
+.chat__escribir {
+  display: flex;
+  align-items: flex-end;
+  gap: .5rem;
+  padding: .5rem .625rem;
+  background: var(--wa-barra);
+}
+.cuestionario__etiqueta {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.chat__texto {
+  flex: 1;
+  min-width: 0;
+  min-height: 44px;
+  max-height: 9rem;
+  padding: .6rem 1rem;
+  border: 0;
+  border-radius: 1.375rem;
+  background: #fff;
+  color: var(--wa-texto);
+  font: inherit;
+  font-size: 1.0625rem;   /* 17 px: el iPhone no acerca la pantalla al escribir */
+  line-height: 1.4;
+  resize: none;
+  overflow-y: auto;
+}
+.chat__texto:focus-visible { outline: 2px solid var(--wa-verde); outline-offset: 1px; }
+.chat__enviar {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--wa-verde);
+  color: #fff;
+}
+.chat__enviar svg { width: 22px; height: 22px; margin-left: 2px; }
+.chat__enviar:focus-visible { outline: 2px solid var(--wa-verde); outline-offset: 3px; }
+.con-movimiento .chat__enviar { transition: scale .25s var(--curva); }
+@media (hover: hover) {
+  .con-movimiento .chat__enviar:hover { scale: 1.06; }
+}
+@media (max-width: 599px) {
+  .chat { max-width: none; max-height: none; margin-bottom: 0; }
+}
+
+/* ---- en la página de cada tratamiento, cada precio lleva su «Reservar cita» dentro de
+   la carta, a la derecha (el usuario, 16-12-2026; antes, debajo de los precios), y toda
+   la carta se pulsa (ya se hunde al pasar el ratón). Lo pone firma.js, que mete lo de la
+   carta en .linea__datos para que el botón tenga su columna: sin JS, las cartas, como
+   estaban. El botón, con borde marrón y sin relleno, para que el único bloque marrón de
+   la vista siga siendo el de arriba; al pasar por la carta, se rellena. En el móvil no
+   cabe al lado de los precios: va debajo, a la derecha. */
+.precios .linea { position: relative; }
+.precios .linea:has(> .linea__datos) {
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem clamp(1.5rem, 3vw, 2.5rem);
+}
+.linea__datos {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  gap: .3rem;
+  min-width: 0;
+}
+.linea__reservar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  min-height: 44px;
+  padding: 0 1.25em;
+  border: 1.5px solid var(--acento, var(--texto));
+  border-radius: var(--radio);
+  font-family: var(--letra-ui);
+  font-size: var(--t-mini);
+  font-weight: var(--peso-ui);
+  line-height: 1;
+  letter-spacing: calc(.1em * var(--espaciar-botones));
+  text-transform: var(--caja-botones);
+  text-decoration: none;
+  white-space: nowrap;
+  color: var(--acento, var(--texto));
+}
+.linea__reservar::after {             /* toda la carta */
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: clamp(1rem, 1.5vw, 1.25rem);   /* el de la carta */
+}
+.linea__reservar:focus-visible { outline: none; }
+.precios .linea:has(.linea__reservar:focus-visible) { outline: 2px solid var(--texto); outline-offset: 4px; }
+.con-movimiento .linea__reservar { transition: background-color .35s var(--curva), color .35s var(--curva); }
+.precios .linea:active .linea__reservar { background: var(--acento, var(--texto)); color: var(--sobre-acento, var(--fondo)); }
+@media (hover: hover) {
+  .precios .linea:hover .linea__reservar { background: var(--acento, var(--texto)); color: var(--sobre-acento, var(--fondo)); }
+}
+@media (max-width: 599px) {
+  .precios .linea:has(> .linea__datos) { flex-direction: column; align-items: stretch; }
+  .linea__reservar { align-self: flex-end; }
 }

@@ -1,5 +1,5 @@
 {
-  "generado": "2026-12-14",
+  "generado": "2026-12-16",
   "disenos": [
     {
       "slug": "cacao",
@@ -182,6 +182,10 @@
         {
           "nombre": "Tinta",
           "hex": "#141414"
+        },
+        {
+          "nombre": "Acento",
+          "hex": "#7A4A2B"
         },
         {
           "nombre": "Velo",
