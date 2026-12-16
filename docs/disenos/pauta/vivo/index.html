@@ -328,21 +328,26 @@
         <div class="contacto__datos">
           <div class="dato dato--donde">
             <h3 class="dato__titulo">Dónde</h3>
-            <p data-pieza="direccion">Tu calle, 0<br>00000 Tu ciudad</p>
+            <p class="dato__direccion" data-pieza="direccion">Tu calle, 0<br>00000 Tu ciudad</p>
             <p class="dato__pista" data-pieza="direccion-pista">Una pista para encontrarte</p>
             <a class="mapa" href="https://www.google.com/maps" tabindex="-1" aria-hidden="true" data-pieza="mapa-imagen"><img src="img/mapa.webp" width="1200" height="800" loading="lazy" alt=""></a>
-            <p><a class="enlace" href="https://www.google.com/maps" data-pieza="mapa-enlace">Cómo llegar</a></p>
+            <p class="dato__llegar"><a class="boton boton--secundario" href="https://www.google.com/maps" data-pieza="mapa-enlace">Cómo llegar</a></p>
           </div>
-          <div class="dato">
+          <div class="dato dato--horario">
             <h3 class="dato__titulo">Horario</h3>
-            <p data-pieza="horario">Lunes a viernes, de 00:00 a 00:00</p>
-            <p>Sábados, de 00:00 a 00:00</p>
+            <dl class="horario" data-pieza="horario">
+              <div data-dia="Monday"><dt>Lunes</dt><dd>00:00 – 00:00</dd></div>
+              <div data-dia="Tuesday"><dt>Martes</dt><dd>00:00 – 00:00</dd></div>
+              <div data-dia="Wednesday"><dt>Miércoles</dt><dd>00:00 – 00:00</dd></div>
+              <div data-dia="Thursday"><dt>Jueves</dt><dd>00:00 – 00:00</dd></div>
+              <div data-dia="Friday"><dt>Viernes</dt><dd>00:00 – 00:00</dd></div>
+              <div data-dia="Saturday"><dt>Sábado</dt><dd>00:00 – 00:00</dd></div>
+              <div class="horario__cerrado" data-dia="Sunday"><dt>Domingo</dt><dd>Cerrado</dd></div>
+            </dl>
           </div>
-          <div class="dato">
+          <div class="dato dato--contacto">
             <h3 class="dato__titulo">Contacto</h3>
-            <p><a class="dato__enlace" href="tel:+34600000000">600 000 000</a></p>
-            <p><a class="dato__enlace" href="https://wa.me/34600000000" data-pieza="whatsapp">WhatsApp</a></p>
-            <p><a class="dato__enlace" href="mailto:hola@dominio.es">hola@dominio.es</a></p>
+            <p class="dato__enlaces"><a class="dato__enlace" href="tel:+34600000000">600 000 000</a> <a class="dato__enlace" href="https://wa.me/34600000000" data-pieza="whatsapp">WhatsApp</a> <a class="dato__enlace" href="mailto:hola@dominio.es">hola@dominio.es</a></p>
           </div>
         </div>
       </div>

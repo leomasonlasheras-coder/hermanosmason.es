@@ -351,3 +351,32 @@
   tira.setAttribute("aria-hidden", "true");
   barra.after(tira);
 })();
+
+
+/* 5. Dónde estamos: en el horario, la fila de hoy, resaltada (el usuario, 16-12-2026; el
+   aspecto, en firma.css). El día, a la hora de España, como "Llamar" en la base; cada
+   fila lleva el suyo en inglés, como el JSON-LD (data-dia). La marca es aria-current,
+   que los lectores de pantalla leen como "fecha actual". Vuelve a mirar cada diez
+   minutos, por si la página se queda abierta a medianoche. Sin JS, ninguna resaltada.
+   No mueve nada (regla 3). */
+(function () {
+  var filas = document.querySelectorAll(".horario [data-dia]");
+  if (!filas.length) return;
+
+  function hoy() {
+    try {
+      return new Intl.DateTimeFormat("en-US", { timeZone: "Europe/Madrid", weekday: "long" }).format(new Date());
+    } catch (e) { return ""; }
+  }
+
+  function marcar() {
+    var dia = hoy();
+    [].forEach.call(filas, function (fila) {
+      if (fila.getAttribute("data-dia") === dia) fila.setAttribute("aria-current", "date");
+      else fila.removeAttribute("aria-current");
+    });
+  }
+
+  marcar();
+  setInterval(marcar, 600000);
+})();

@@ -177,13 +177,120 @@
 /* ---- Preguntas: una columna al centro, con las preguntas a la izquierda */
 .preguntas__lista { max-width: 46rem; margin-inline: auto; }
 
-/* ---- Dónde estamos: sin la foto de la fachada (el usuario, 07-12-2026; la fachada va
-   detrás de «Reserva tu cita»). Los datos, a la izquierda: en el ordenador, Dónde con
-   el mapa en una columna, y Horario y Contacto en la otra. */
+/* ---- Dónde estamos: una sola carta partida en dos (el usuario, 16-12-2026: que no
+   quede "esparcida" ni "desordenada"; y después, "el horario a un lado, con forma de
+   tabla enseñando cada día, y el contacto discreto; en el otro lado, el mapa y el botón
+   de cómo llegar", que no sea el enlace subrayado).
+   - Sin la foto de la fachada (el usuario, 07-12-2026; va detrás de «Reserva tu cita»).
+   - La carta, del ancho de la columna, como las de los servicios, y con la piel de las de
+     precio: el color del papel, la sombra por fuera y las esquinas redondas. No se hunde
+     al pasar el ratón: no es un enlace.
+   - A un lado, Dónde: el mapa sin recortar (regla 17) y, debajo, la dirección con la
+     pista y, a su lado, «Cómo llegar» como botón de borde, con la flecha larga de las
+     cartas (el secundario de la base: el relleno marrón es solo de «Reservar cita»). En
+     el HTML el mapa sigue entre la pista y el botón, como en la estructura común; la
+     rejilla lo sube.
+   - Al otro, el horario en tabla, un día por fila y un filete entre filas, y abajo, a ras
+     de la dirección, el contacto en una línea, pequeño y en el gris (cada enlace, 44 px
+     de alto, regla 18).
+   - En la tableta y en el móvil, uno debajo de otro; en el móvil, el botón a todo el
+     ancho, bajo la dirección. */
 .contacto__foto { display: none; }
-/* (El width: sin él, con los márgenes en auto, el bloque medía lo que su contenido, y al
-   cargar el mapa, que va en lazy, se ensanchaba y empujaba hacia abajo lo siguiente.) */
-.contacto__datos { width: 100%; max-width: 64rem; margin-inline: auto; }
+/* (El width: sin él, el bloque medía lo que su contenido, y al cargar el mapa, que va en
+   lazy, se ensanchaba y empujaba hacia abajo lo siguiente.) */
+.contacto__datos {
+  --sombra: color-mix(in oklab, var(--tinta) 30%, transparent);
+  --luz: rgb(255 255 255 / .75);
+  --filete: clamp(1rem, 1.7vw, 1.5rem);
+  gap: calc(var(--filete) * 1.75);
+  width: 100%;
+  padding: clamp(.75rem, 1.4vw, 1.5rem);
+  border: 1px solid transparent;   /* con los colores forzados del sistema no hay sombras: queda el borde */
+  border-radius: clamp(1rem, 1.5vw, 1.25rem);
+  background: var(--papel);
+  box-shadow: 3px 4px 9px var(--sombra), -3px -3px 8px var(--luz);
+}
+.contacto .dato__titulo { margin-bottom: .15rem; }
+
+/* Dónde: el mapa arriba y, debajo, la dirección y el botón. */
+.dato--donde {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: "mapa" "titulo" "direccion" "pista" "boton";
+  align-items: center;
+}
+.dato--donde .mapa { grid-area: mapa; margin: 0 0 var(--filete); }
+.dato--donde .dato__titulo { grid-area: titulo; }
+.dato__direccion { grid-area: direccion; }
+.dato--donde .dato__pista { grid-area: pista; }
+.dato__llegar { grid-area: boton; margin-top: 1rem; }
+.dato__llegar .boton { width: 100%; gap: clamp(.875rem, 1.2vw, 1.125rem); }
+/* La flecha larga de las cartas, detrás; al pasar el ratón, avanza. */
+.dato__llegar .boton::after {
+  content: "";
+  flex: none;
+  width: 2.75rem;
+  height: .875rem;
+  background: currentColor;
+  -webkit-mask: var(--flecha) 100% 50% / auto 100% no-repeat;
+  mask: var(--flecha) 100% 50% / auto 100% no-repeat;
+}
+.con-movimiento .dato__llegar .boton::after { transition: transform .6s var(--curva); }
+@media (hover: hover) {
+  .con-movimiento .dato__llegar .boton:hover::after { transform: translateX(.35rem); }
+}
+
+/* El horario: el día a la izquierda y las horas a la derecha, con un filete por fila. Las
+   cifras, todas del mismo ancho, para que las horas caigan unas bajo otras. */
+.horario { margin: .5rem 0 0; border-top: 1px solid var(--raya); }
+.horario > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  padding-block: clamp(.3rem, .55vw, .6rem);
+  border-bottom: 1px solid var(--raya);
+}
+.horario dt,
+.horario dd { margin: 0; }
+.horario dd { font-variant-numeric: lining-nums tabular-nums; text-align: right; }
+.horario__cerrado { color: var(--texto-suave); }
+/* La fila de hoy (js/firma.js; el usuario, 16-12-2026): en negrita, sobre una banda algo
+   más oscura que el papel que sale un poco por los lados, para que el día y las horas
+   sigan a ras de las otras filas. Sin los filetes que la tocan. Sin JS, ninguna. */
+.horario > [aria-current] {
+  margin-inline: -.75rem;
+  padding-inline: .75rem;
+  border-bottom-color: transparent;
+  border-radius: .5rem;
+  background: color-mix(in oklab, var(--tinta) 7%, var(--papel));
+  font-weight: 600;
+}
+.horario > :has(+ [aria-current]) { border-bottom-color: transparent; }
+.horario:has(> [aria-current]:first-child) { border-top-color: transparent; }
+
+/* El contacto, discreto: el rótulo y los enlaces seguidos, en pequeño y en el gris. */
+.dato--contacto {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: clamp(1rem, 1.6vw, 1.5rem);
+}
+.dato--contacto .dato__titulo { margin: 0; font-size: 1.125rem; }
+.dato--contacto .dato__enlaces { display: contents; }
+.dato--contacto .dato__enlace { font-size: var(--t-pequeno); color: var(--texto-suave); }
+.dato--contacto .dato__enlace:hover { color: var(--texto); }
+
+/* Desde la tableta, el botón al lado de la dirección. */
+@media (min-width: 600px) {
+  .dato--donde {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas: "mapa mapa" "titulo boton" "direccion boton" "pista boton";
+    column-gap: 1.5rem;
+  }
+  .dato__llegar { margin-top: 0; }
+  .dato__llegar .boton { width: auto; }
+}
 
 /* ---- sin filetes entre secciones: entre dos de papel, el aire de una sola, la mitad en
    cada una. Así, en la galería, que captura sección a sección, ninguna sale pegada al
@@ -212,9 +319,42 @@
   .preguntas .cabeza { margin-bottom: clamp(2.25rem, 4vw, 3.5rem); }
   .equipo__lista { grid-template-columns: minmax(0, 1fr); }
   .contacto__rejilla { grid-template-columns: minmax(0, 1fr); }
-  .contacto__datos { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); grid-template-rows: auto 1fr; column-gap: clamp(2.5rem, 6vw, 5rem); align-items: start; }
-  .dato--donde { grid-column: 1; grid-row: span 2; }
+  /* Dónde estamos: Dónde a la izquierda; a la derecha, el horario tan alto como el mapa
+     (su último filete, a ras del borde de abajo del mapa) y el contacto abajo, a ras de
+     la dirección. Las filas de Dónde son las de la carta (subgrid): la 1, la del mapa,
+     es también la del horario. */
+  .contacto__datos {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    grid-template-rows: repeat(4, auto);
+    gap: 0 clamp(2rem, 4.5vw, 4.5rem);
+  }
+  .dato--donde { grid-column: 1; grid-row: 1 / span 4; grid-template-rows: subgrid; }
+  .dato--donde .mapa { margin: 0; }
+  .dato--donde .dato__titulo,
+  .dato__llegar { margin-top: var(--filete); }
+  .dato--horario {
+    display: flex;
+    flex-direction: column;
+    grid-column: 2;
+    grid-row: 1;
+    padding-right: clamp(.5rem, 1.5vw, 1.5rem);
+  }
+  .horario { display: grid; flex: 1; grid-auto-rows: 1fr; }
+  .horario > div { align-items: center; }
+  .dato--contacto {
+    grid-column: 2;
+    grid-row: 2 / span 3;
+    align-self: end;
+    margin-bottom: calc((1lh - 44px) / 2);
+    padding-right: clamp(.5rem, 1.5vw, 1.5rem);
+  }
   .persona__nombre { font-size: var(--t-nombre-grande); }
+}
+
+/* Dónde estamos, en los portátiles pequeños: el mapa, más ancho, para que el horario no
+   le saque altura (con 1,15 a 1, a 1024 px la tabla pasaba 11 px por arriba y por abajo). */
+@media (min-width: 900px) and (max-width: 1199px) {
+  .contacto__datos { grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); }
 }
 
 /* ============================================================== las cartas */
@@ -551,8 +691,8 @@
 }
 
 /* ---- los precios: una carta por servicio, del color del papel, con la sombra por fuera;
-   al pasar el ratón, por dentro, como si se hundiera. Es lo único de Pauta con las
-   esquinas redondas (el boceto). El rótulo "Precios" no se ve, como en el boceto, pero
+   al pasar el ratón, por dentro, como si se hundiera. Con la carta de Dónde estamos, lo
+   único de Pauta con las esquinas redondas (el boceto). El rótulo "Precios" no se ve, como en el boceto, pero
    sigue para los lectores de pantalla y para Google. */
 .precios .cabeza {
   position: absolute;
