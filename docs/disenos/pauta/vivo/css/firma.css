@@ -13,12 +13,15 @@
      cartas de la fila: el nombre, la descripción y, donde la referencia lleva su flecha y
      "+INFO", la flecha y el precio (la regla 11 no deja añadir texto). La flecha dice que
      la carta lleva a su página; los resultados no la llevan.
-   - Los resultados, cartas de la altura de las de tres: cuatro por fila en el inicio y
-     tres en la página de cada categoría. En el móvil, dos y dos, y deslizándose.
-   - «Reserva tu cita», una carta más, de todo el ancho de la columna, con la fachada (es
-     la foto de Dónde estamos, sin pieza nueva). El pie, en negro liso.
-   - A sangre solo quedan la portada, que es la regla 14 de todos los diseños, y la foto de
-     arriba en la página de cada servicio (el boceto del usuario, 14-12-2026, más abajo).
+   - Los resultados (la Galería): desde el 16-12-2026, un collage de ocho fotos con un
+     hueco fino, sin velo y sin texto encima, en el inicio y en cada tratamiento (más
+     abajo). Con otro número de fotos, cartas de la altura de las de tres.
+   - «Reserva tu cita» y el pie, a sangre sobre una misma foto, la fachada (es la de
+     Dónde estamos, sin pieza nueva). Del 14 al 16-12-2026 fue una carta en la columna,
+     con el pie en negro liso; el usuario pidió volver a lo de antes.
+   - A sangre quedan la portada, que es la regla 14 de todos los diseños, la foto de
+     arriba en la página de cada servicio (el boceto del usuario, 14-12-2026, más abajo) y
+     el cierre con el pie.
    - Texto con foto: Quiénes somos (la foto a la izquierda y el texto a su lado) y Equipo
      (uno debajo de otro, la foto a un lado y al otro por turnos), con el texto a la
      izquierda; las cabezas de Servicios, Galería, Equipo, Preguntas y Dónde estamos,
@@ -98,8 +101,7 @@
 .pie,
 .portada,
 .cabecera-sobre-foto:not(.menu-abierto) .cabecera,
-.servicio,
-.lamina {
+.servicio {
   --acento: initial;
   --sobre-acento: initial;
 }
@@ -220,14 +222,13 @@
 /* Para comprobar-diseno.py: el texto de las cartas se mide en la foto, como el de la
    portada (se hereda). */
 .servicio,
-.lamina,
-.reservar__marco { --comprobar: foto; }
+.reservar,
+.cierre-con-foto .pie { --comprobar: foto; }
 
 /* Lo de dentro, como sobre la portada: letra clara sobre el velo.
    overflow: clip y no hidden: así la proporción es un mínimo, y la carta crece si el
    texto no cabe (con hidden, lo cortaría). */
-.servicio,
-.lamina {
+.servicio {
   --texto: var(--sobre-foto);
   --texto-suave: color-mix(in oklab, var(--sobre-foto) 86%, transparent);
   --raya: color-mix(in oklab, var(--sobre-foto) 40%, transparent);
@@ -240,8 +241,7 @@
   color: var(--texto);
   text-align: center;
 }
-.servicio::before,
-.lamina::before {
+.servicio::before {
   content: "";
   position: absolute;
   inset: 0;
@@ -351,42 +351,88 @@
   }
 }
 
-/* ---- los resultados: cuatro por fila en el ordenador y dos y dos en el móvil */
+/* ---- la galería: cuatro por fila en el ordenador y dos y dos en el móvil.
+   Solo las fotos, sin velo y sin texto encima (el usuario, 16-12-2026). El pie se queda
+   para los lectores de pantalla y para Google, en una caja de alto cero: no se ve, y el
+   enlace del inicio, que se posiciona contra la lámina y no contra el pie, sigue
+   cubriendo la foto entera y lleva a su categoría (con clip-path en el pie, se recortaría
+   con él). */
 .laminas { gap: var(--entre-cartas); }
 .lamina,
 .lamina img { height: 100%; }
+.lamina { overflow: clip; background: color-mix(in oklab, var(--tinta) 6%, var(--papel)); }   /* hasta que carga la foto */
 .lamina img { aspect-ratio: 307 / 360; border-radius: 0; }
-.lamina::before { z-index: 1; }
 .lamina figcaption {
-  position: absolute;
-  inset: 0;
-  z-index: 2;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: .55rem;
+  height: 0;
   margin: 0;
-  padding: 1rem;
-  font-family: var(--letra-titulos);
-  font-size: clamp(.875rem, 1.2vw, 1.125rem);
-  font-weight: var(--peso-titulos);
-  line-height: 1.2;
-  text-transform: var(--caja-titulos);
-  overflow-wrap: anywhere;
-  hyphens: auto;
+  overflow: hidden;
 }
-.lamina__numero {
-  font-family: var(--letra-rotulo);
-  font-size: var(--t-cursiva);
-  font-style: italic;
-  font-weight: 500;
-  letter-spacing: 0;
-  color: var(--texto);
-  font-variant-numeric: lining-nums;
-}
+.lamina:hover figcaption a { text-decoration: none; }
+.lamina figcaption a:focus-visible { outline: none; }
+.lamina:has(:focus-visible) { outline: 2px solid var(--foco, var(--texto)); outline-offset: 4px; }
 @media (min-width: 900px) {
   .laminas { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--entre-filas) var(--entre-cartas); }
+}
+
+/* ---- el collage (el usuario, 16-12-2026: las fotos "encajan como un puzle", de tamaños
+   distintos, con un hueco fino entre ellas). Con ocho fotos, en el inicio y en la página
+   de cada tratamiento, del mismo tamaño en las dos. Con otro número, las cartas de arriba.
+   - En el ordenador y en la tableta, doce columnas y cuatro filas, sin agujeros:
+         A A B C      A y G, grandes (seis columnas por dos filas);
+         A A D C      C y E, altas (tres por dos);
+         E F G G      B, D, F y H, pequeñas (tres por una).
+         E H G G
+     La rejilla entera, a 3:2: las grandes y las pequeñas salen a 3:2 y las altas, a 3:4.
+   - En el móvil, dos columnas y ocho filas, por filas en pantalla:
+         A A / A A / B D / C D / F E / F H / G G / G G
+     La rejilla, a 1:3: las grandes y las pequeñas, a 4:3; las altas, a 2:3.
+   - Cada foto se recorta para llenar su hueco. Ninguno pasa de 2:1 ni de 1:2: las fotos
+     de las clientas son verticales (Instagram, 4:5) y más se comería media foto. Con una
+     clienta, a la que se le corte mal, object-position en su style.
+   - El orden de la muestra está buscado para que dos iguales no se toquen, ni en el
+     ordenador ni en el móvil: en el inicio, dos del mismo tratamiento (dos de cada uno);
+     en las páginas, la misma foto (sus tres fotos, repetidas hasta ocho).
+   Cada lámina lleva sus dos sitios en variables y la lista solo los usa si es un collage:
+   así, con otro número de fotos, no se descoloca nada. */
+:root { --hueco-collage: clamp(4px, .45vw, 8px); }
+.laminas > li:nth-child(1) { --sitio-movil: 1 / 1 / 3 / 3; --sitio: 1 / 1 / 3 / 7; }
+.laminas > li:nth-child(2) { --sitio-movil: 3 / 1 / 4 / 2; --sitio: 1 / 7 / 2 / 10; }
+.laminas > li:nth-child(3) { --sitio-movil: 4 / 1 / 5 / 2; --sitio: 1 / 10 / 3 / 13; }
+.laminas > li:nth-child(4) { --sitio-movil: 3 / 2 / 5 / 3; --sitio: 2 / 7 / 3 / 10; }
+.laminas > li:nth-child(5) { --sitio-movil: 5 / 2 / 6 / 3; --sitio: 3 / 1 / 5 / 4; }
+.laminas > li:nth-child(6) { --sitio-movil: 5 / 1 / 7 / 2; --sitio: 3 / 4 / 4 / 7; }
+.laminas > li:nth-child(7) { --sitio-movil: 7 / 1 / 9 / 3; --sitio: 3 / 7 / 5 / 13; }
+.laminas > li:nth-child(8) { --sitio-movil: 6 / 2 / 7 / 3; --sitio: 4 / 4 / 5 / 7; }
+
+/* (Con :has() y el li dentro, gana a la base, que en el móvil desliza los de cada
+   tratamiento de lado, y a las cartas de tres de más abajo.) */
+.laminas:has(> li:nth-child(8):last-child) {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: repeat(8, minmax(0, 1fr));
+  grid-auto-flow: row;
+  gap: var(--hueco-collage);
+  aspect-ratio: 1 / 3;
+  margin-inline: 0;
+  padding-inline: 0;
+  overflow: visible;
+  scroll-snap-type: none;
+}
+.laminas:has(> li:nth-child(8):last-child) > li { grid-area: var(--sitio-movil); min-width: 0; min-height: 0; }
+.laminas:has(> li:nth-child(8):last-child) .lamina img { width: 100%; height: 100%; aspect-ratio: auto; }
+@media (min-width: 600px) {
+  .laminas:has(> li:nth-child(8):last-child) {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    grid-template-rows: repeat(4, minmax(0, 1fr));
+    aspect-ratio: 3 / 2;
+  }
+  .laminas:has(> li:nth-child(8):last-child) > li { grid-area: var(--sitio); }
+}
+
+/* En el inicio, cada foto lleva a su tratamiento: sin el pie a la vista, al pasar el
+   ratón la foto crece un poco, como en las cartas de los servicios. */
+.con-movimiento .lamina:has(a) img { transition: transform 1.4s var(--curva); }
+@media (hover: hover) {
+  .con-movimiento .lamina:has(a):hover img { transform: scale(1.04); }
 }
 
 /* ============================================================== la página de cada servicio
@@ -581,34 +627,73 @@
   .resultados--grupo .lamina img { aspect-ratio: var(--carta-tercio); }
 }
 
-/* ---- Reserva tu cita: una carta del ancho de la columna, con la fachada y el velo de
-   las demás. La foto, de img/fachada (la de Dónde estamos): con cada clienta cambia sola
-   con su archivo. El bloque va en papel y el pie, debajo, en negro liso. */
-.seccion.reservar { background: var(--papel); }
-.seccion.reservar > .reservar__marco {
-  align-content: center;
-  width: calc(100% - 2 * var(--margen));
-  max-width: calc(var(--maximo) - 2 * var(--margen));
-  min-height: clamp(22rem, 27vw, 32rem);
-  padding: 3.5rem 1.5rem;
+/* ---- Reserva tu cita y el pie, a sangre sobre la misma foto: la fachada de lado a lado
+   (el usuario, 07-12-2026: "que la imagen del footer fuese el fondo del footer
+   completo"). Del 14 al 16-12-2026 «Reserva tu cita» fue una carta en la columna y el pie
+   iba en negro liso; el 16-12-2026 el usuario pidió volver a esto. La foto, de img/fachada
+   (la de Dónde estamos): con cada clienta cambia sola con su archivo.
+   «Reserva tu cita» va en el contenido y el pie fuera, y el HTML es el de la base: la
+   foto va en un ::before del bloque de reservar tan alto como los dos juntos, y el pie,
+   transparente, por encima. Las medidas las pone js/firma.js (--cierre-reservar,
+   --cierre-alto) con la clase .cierre-con-foto; sin JS, o en las páginas sin el bloque
+   (las legales), el bloque lleva su foto y el pie va en negro liso.
+   El velo, uno para todo: el degradado de las cartas detrás de «Reserva tu cita», y en el
+   pie, del 80 % de sus bordes al 88 %, por la letra pequeña (el aviso legal). */
+:root { --velo-pie: color-mix(in oklab, var(--velo) 88%, transparent); }
+.seccion.seccion--banda.reservar {   /* (así gana al aire a medias de arriba) */
+  padding-block: calc(var(--bloque) * 1.25);
   background:
     var(--velo-foto),
     url("../img/fachada-960.webp") 50% 50% / cover no-repeat,
     var(--velo);
 }
 @media (min-width: 900px) {
-  .seccion.reservar > .reservar__marco {
+  .seccion.seccion--banda.reservar {
     background:
       var(--velo-foto),
       url("../img/fachada.webp") 50% 50% / cover no-repeat,
       var(--velo);
   }
 }
+/* Lo de antes de la foto acaba con su aire entero, no con la mitad. */
+.seccion:has(+ .reservar) { padding-bottom: var(--bloque); }
 /* Sobre la foto, el texto en el crema entero, no en el suave (con el suave se quedaba en
    3,2:1 en el móvil con la muestra). */
 .reservar__texto { color: var(--texto); }
-/* El pie ya no va pegado a otra banda oscura: le sobra el filete de arriba. */
-.pie .pie__arriba { border-top-color: transparent; }
+.cierre-con-foto .seccion.seccion--banda.reservar {
+  position: relative;
+  z-index: 0;
+  background: var(--velo);
+}
+.cierre-con-foto .reservar::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: -1;
+  height: var(--cierre-alto);
+  background:
+    var(--velo-foto) 0 0 / 100% var(--cierre-reservar) no-repeat,
+    linear-gradient(var(--velo-borde), var(--velo-pie) 12rem) 0 100% / 100% calc(100% - var(--cierre-reservar)) no-repeat,
+    url("../img/fachada-960.webp") 50% 50% / cover no-repeat,
+    var(--velo);
+  pointer-events: none;
+}
+.cierre-con-foto .pie {
+  position: relative;
+  z-index: 1;
+  background: transparent;
+}
+@media (min-width: 900px) {
+  .cierre-con-foto .reservar::before {
+    background:
+      var(--velo-foto) 0 0 / 100% var(--cierre-reservar) no-repeat,
+      linear-gradient(var(--velo-borde), var(--velo-pie) 12rem) 0 100% / 100% calc(100% - var(--cierre-reservar)) no-repeat,
+      url("../img/fachada.webp") 50% 50% / cover no-repeat,
+      var(--velo);
+  }
+}
 
 /* ---- movimiento: al pasar el ratón, la foto crece un poco y la flecha avanza (solo si
    se puede mover) */
