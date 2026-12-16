@@ -311,3 +311,15 @@
   (window.requestIdleCallback || function (f) { setTimeout(f, 1500); })(function () { cargar().catch(function () {}); });
   if (leerHash()) pintar();
 })();
+
+/* 4. La tira que lee Safari bajo la barra del móvil (firma.css, "la barra del móvil, sin
+   corte"): fija, sólida y fuera de la barra, como hermana. Sin JS, la barra va igual,
+   con el degradado, y Safari lee el papel de la página. */
+(function () {
+  var barra = document.querySelector(".reservar-fijo");
+  if (!barra) return;
+  var tira = document.createElement("div");
+  tira.className = "reservar-fijo__tira";
+  tira.setAttribute("aria-hidden", "true");
+  barra.after(tira);
+})();

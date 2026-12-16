@@ -943,3 +943,33 @@ html.cuestionario-abierto { overflow: hidden; }
   .precios .linea:has(> .linea__datos) { flex-direction: column; align-items: stretch; }
   .linea__reservar { align-self: flex-end; }
 }
+
+/* ============================================================== la barra del móvil, sin corte
+   con la franja de Safari (16-12-2026, a petición del usuario; la receta del panel, que
+   él comprobó en su iPhone el 11-12-2026: biblioteca\snippets\barra-fija-abajo-safari.html).
+   En iOS 26, Safari pinta lisa la franja de sus botones, bajo la barra, del color que lee
+   3 px dentro del borde; con la barra a la vista, el papel. El cristal de la base llegaba
+   abajo al 65 % y, con algo oscuro detrás, se veía el corte entre la barra y la franja.
+   - La barra, en degradado: el cristal de siempre arriba (el papel al 20 %, hasta el 25 %)
+     y el papel entero desde el 90 %, que es el color de la franja.
+   - Y la tira que lee Safari: fija, de 12 px y 8 px por debajo del borde (se ven 4), del
+     papel, sin backdrop-filter; por eso va fuera de la barra, como hermana (la pone
+     firma.js). Solo cuando la barra está a la vista: si no, Safari deja ver la página.
+   La franja no se puede transparentar: lo de abajo del todo es papel liso. Solo se
+   comprueba en un iPhone (ni Chrome ni Playwright imitan la franja). */
+.reservar-fijo__tira { display: none; }
+@media (max-width: 899px) {
+  @supports ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
+    .reservar-fijo::before {
+      background: linear-gradient(color-mix(in oklab, var(--papel) 20%, transparent) 25%, var(--papel) 90%);
+    }
+  }
+  .barra-a-la-vista:not(.menu-abierto) .reservar-fijo__tira {
+    display: block;
+    position: fixed;
+    inset: auto 0 -8px;
+    z-index: 41;
+    height: 12px;
+    background: var(--papel);
+  }
+}
