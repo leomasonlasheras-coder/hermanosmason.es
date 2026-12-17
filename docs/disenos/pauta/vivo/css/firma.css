@@ -24,9 +24,9 @@
    - A sangre quedan la portada, que es la regla 14 de todos los diseños, la foto de
      arriba en la página de cada servicio (el boceto del usuario, 14-12-2026, más abajo) y
      el cierre con el pie.
-   - Texto con foto: Quiénes somos (la foto a la izquierda y el texto a su lado) y Equipo
-     (uno debajo de otro, la foto a un lado y al otro por turnos), con el texto a la
-     izquierda; las cabezas de Servicios, Galería, Equipo, Preguntas y Dónde estamos,
+   - Texto con foto: Quiénes somos (la foto a la izquierda y el texto a su lado), con el
+     texto a la izquierda; Equipo, desde el 17-12-2026, una fila de retratos con el texto
+     centrado debajo (más abajo); las cabezas de Servicios, Galería, Equipo, Preguntas y Dónde estamos,
      centradas, como la lámina de letras: el titular en la Special Gothic, el subtítulo
      en Inter Medium y el texto en Inter Regular. Dónde estamos, sin foto.
    - Los rótulos pequeños (el oficio de la portada, la firma de la carta, la
@@ -153,28 +153,58 @@
 .nosotros__carta { max-width: 46ch; }
 .nosotros__firma { justify-items: start; margin-top: 2rem; }
 
-/* ---- Equipo: uno debajo de otro, la foto a la izquierda y a la derecha por turnos,
-   y el texto a la izquierda (el usuario, 07-12-2026). */
-.equipo__lista {
-  grid-template-columns: minmax(0, 1fr);
-  gap: clamp(2.5rem, 5vw, 4.5rem);
-  max-width: 46rem;
-  margin-inline: auto;
-}
+/* ---- Equipo: una fila de retratos (el usuario, 17-12-2026, tras una crítica de Claude:
+   "adelante"). Hasta entonces, uno debajo de otro con la foto a un lado y al otro por
+   turnos (el usuario, 07-12-2026): tres personas ocupaban 1273 px, con la mayor parte de
+   cada fila en blanco, el texto en dos bordes y todo en una columna de 736 px.
+   - Desde la tableta, los retratos uno al lado de otro, en la columna de las cartas, con
+     el aire de entre cartas de la referencia (--entre-cartas, 39 px; con el texto
+     debajo, el hueco fino de la Galería mezclaría a una persona con la de al lado). Tres
+     por fila; con cuatro, los cuatro (dos y dos en la tableta); con cinco o seis, de tres
+     en tres. Con flex y no con rejilla: los que sobran en la última fila, y una o dos
+     personas, quedan centradas y del mismo ancho.
+   - El texto, debajo de su foto y centrado, como las cabezas de sección.
+   - En el móvil, filas: la foto siempre a la izquierda y el texto a su lado, como las
+     filas de los servicios. */
+.equipo__lista { gap: clamp(1.75rem, 5vw, 2.5rem); }
 .persona {
+  --persona-foto: 7.5rem;
   grid-template-columns: var(--persona-foto) minmax(0, 1fr);
   justify-items: start;
   align-items: center;
-  column-gap: clamp(1.25rem, 5vw, 4.5rem);
+  column-gap: 1.25rem;
   row-gap: 0;
   text-align: left;
-  --persona-foto: clamp(7.5rem, 22vw, 15rem);
 }
-.persona:nth-child(even) { grid-template-columns: minmax(0, 1fr) var(--persona-foto); }
-.persona:nth-child(even) .persona__foto { order: 2; }
 .persona__foto { width: 100%; }
 .persona__nombre { margin-bottom: .55rem; font-size: var(--t-nombre); }
-.persona__formacion { max-width: 34ch; margin: .45rem 0 0; }
+.persona__formacion { max-width: 34ch; margin: .45rem 0 0; text-wrap: balance; }
+
+@media (min-width: 600px) {
+  .equipo__lista {
+    --en-fila: 3;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--entre-filas) var(--entre-cartas);
+  }
+  .equipo__lista:has(> :nth-child(4):last-child) { --en-fila: 2; }
+  .persona {
+    flex: 0 0 calc((100% - (var(--en-fila) - 1) * var(--entre-cartas)) / var(--en-fila));
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    align-items: start;
+    row-gap: clamp(1rem, 1.6vw, 1.5rem);
+    text-align: center;
+  }
+  .persona__formacion { margin-inline: auto; }
+  /* En una pantalla baja, el retrato no pasa del 70 % del alto, para que se vean a la
+     vez la cara y el nombre; se recorta por abajo, que arriba va la cabeza. */
+  .persona__foto { max-height: 70svh; object-position: 50% 15%; }
+}
+@media (min-width: 900px) {
+  .equipo__lista:has(> :nth-child(4):last-child) { --en-fila: 4; }
+}
 
 /* ---- Preguntas: una columna al centro, con las preguntas a la izquierda */
 .preguntas__lista { max-width: 46rem; margin-inline: auto; }
@@ -319,7 +349,6 @@
   .nosotros__nombre { font-size: 2.125rem; }
   .preguntas__marco { display: block; }
   .preguntas .cabeza { margin-bottom: clamp(2.25rem, 4vw, 3.5rem); }
-  .equipo__lista { grid-template-columns: minmax(0, 1fr); }
   .contacto__rejilla { grid-template-columns: minmax(0, 1fr); }
   /* Dónde estamos: Dónde a la izquierda; a la derecha, el horario tan alto como el mapa
      (su último filete, a ras del borde de abajo del mapa) y el contacto abajo, a ras de

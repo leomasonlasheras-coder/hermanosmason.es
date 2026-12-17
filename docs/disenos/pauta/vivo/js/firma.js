@@ -1,11 +1,12 @@
 /* firma.js · Pauta (3. el cuestionario de reservar, al final)
-   1. Le dice al navegador el ancho real de las fotos de las cartas, para que elija bien el
+   1. Le dice al navegador el ancho real de las fotos de las cartas (y, desde el 17-12-2026,
+   de los retratos del equipo), para que elija bien el
    archivo. El sizes del HTML es el de la base, igual en todos los diseños, y cuenta con
    fotos pequeñas (104 px en el móvil): aquí van a todo el ancho de la carta y se verían
    borrosas. Son fotos en lazy: se hace antes de que se carguen. Sin JS, se quedan con el
    sizes de la base. No mueve nada (regla 3). */
 (function () {
-  document.querySelectorAll(".servicio__foto, .lamina img").forEach(function (foto) {
+  document.querySelectorAll(".servicio__foto, .lamina img, .persona__foto").forEach(function (foto) {
     if (foto.offsetWidth) foto.sizes = Math.ceil(foto.offsetWidth) + "px";
   });
 })();
