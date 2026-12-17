@@ -6,13 +6,15 @@
 
    - El reparto, medido en la referencia (a 1903 px de ancho): una columna de 1346 px, 39
      entre cartas y 55 entre filas. Dos clases de carta: la ancha, dos por fila (653 x 325),
-     y la de tres por fila (422 x 360). Esquinas rectas, sin borde ni sombra.
+     y la de tres por fila (422 x 360). Esquinas rectas, sin borde ni sombra. Desde el
+     16-12-2026, los servicios, juntos con el hueco fino de la Galería (más abajo).
    - Con él salen de 2 a 6 servicios (regla 4) sin que ninguno se quede solo: 2 y 4, de
      dos en dos; 3 y 6, de tres en tres; 5, dos arriba y tres abajo, como la referencia.
    - El texto de los servicios, centrado y apoyado abajo, a la misma altura en todas las
-     cartas de la fila: el nombre, la descripción y, donde la referencia lleva su flecha y
-     "+INFO", la flecha y el precio (la regla 11 no deja añadir texto). La flecha dice que
-     la carta lleva a su página; los resultados no la llevan.
+     cartas de la fila: el nombre, el precio, la descripción y, donde la referencia lleva
+     su flecha y "+INFO", la flecha sola (la regla 11 no deja añadir texto). La flecha
+     dice que la carta lleva a su página; los resultados no la llevan. En el móvil, filas
+     (más abajo, "las cartas").
    - Los resultados (la Galería): desde el 16-12-2026, un collage de ocho fotos con un
      hueco fino, sin velo y sin texto encima, en el inicio y en cada tratamiento (más
      abajo). Con otro número de fotos, cartas de la altura de las de tres.
@@ -37,9 +39,10 @@
   /* El velo de las fotos: el mismo en todas, por toda la foto.
      - En la portada, liso, sin degradado (el usuario, 07-12-2026): al 62 %, cumple
        también la regla 15 arriba, donde va la cabecera sin fondo.
-     - En los servicios, los resultados y «Reserva tu cita», con un ligero degradado,
-       más claro en el centro y más oscuro hacia los bordes (el usuario, 07-12-2026,
-       primero lo pidió al revés y luego invertido): del 60 % al 80 %.
+     - En «Reserva tu cita», con un ligero degradado, más claro en el centro y más oscuro
+       hacia los bordes (el usuario, 07-12-2026, primero lo pidió al revés y luego
+       invertido): del 60 % al 80 %. Los servicios lo llevaron hasta el 16-12-2026; desde el
+       17-12-2026, el liso de la portada ("las cartas").
      Medido con la muestra y con una foto blanca (el texto pequeño a 4,5:1). Con cada
      clienta se mide con sus fotos. */
   --velo-liso: color-mix(in oklab, var(--velo) 62%, transparent);
@@ -100,8 +103,7 @@
 .reservar,
 .pie,
 .portada,
-.cabecera-sobre-foto:not(.menu-abierto) .cabecera,
-.servicio {
+.cabecera-sobre-foto:not(.menu-abierto) .cabecera {
   --acento: initial;
   --sobre-acento: initial;
 }
@@ -357,78 +359,48 @@
   .contacto__datos { grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); }
 }
 
-/* ============================================================== las cartas */
+/* ============================================================== las cartas
+   Rehechas el 16-12-2026 (el usuario, tras una crítica de Claude: "móntalo", y
+   "acercarlas igual que en la galería"), y retocadas el 17-12-2026 ("mejor prueba un
+   velo sin degradado y quita el subtítulo de cada carta"):
+   - El velo, liso, el de la portada (--velo-liso, 62 %): el mínimo para que el precio,
+     a 20 px en un portátil, llegue a 4,5:1 sobre una foto blanca. Hasta el 16-12-2026,
+     el degradado radial del 60 al 80 %; ese día, un rato, ligero arriba y oscuro solo
+     detrás del texto.
+   - Sin la descripción de cada servicio (`servicio-N-descripcion`, que no se usa): el
+     nombre, el precio justo debajo y más grande, y la flecha sola, centrada, en el mismo
+     sitio en todas (hasta el 16-12-2026 iba delante del precio y se movía con él).
+   - Entre carta y carta, el hueco fino del collage de la Galería (--hueco-collage).
+   - Cada foto, con su encuadre (--encuadre, abajo).
+   - En el móvil, filas en el papel, la de la base: la foto pequeña y cuadrada al lado, el
+     nombre, el precio debajo y la flecha a la derecha. Antes, cuatro cartas oscuras de
+     282 px seguidas (1450 px de sección). */
 
-/* Para comprobar-diseno.py: el texto de las cartas se mide en la foto, como el de la
-   portada (se hereda). */
-.servicio,
+/* Para comprobar-diseno.py: el texto de «Reserva tu cita» y del pie se mide en la foto,
+   como el de la portada (se hereda). El de las cartas, más abajo, desde la tableta. */
 .reservar,
 .cierre-con-foto .pie { --comprobar: foto; }
 
-/* Lo de dentro, como sobre la portada: letra clara sobre el velo.
-   overflow: clip y no hidden: así la proporción es un mínimo, y la carta crece si el
-   texto no cabe (con hidden, lo cortaría). */
-.servicio {
-  --texto: var(--sobre-foto);
-  --texto-suave: color-mix(in oklab, var(--sobre-foto) 86%, transparent);
-  --raya: color-mix(in oklab, var(--sobre-foto) 40%, transparent);
-  --enlace: currentColor;
-  --foco: var(--sobre-foto);
-  position: relative;
-  isolation: isolate;
-  overflow: clip;
-  background: var(--velo);   /* si la foto no carga */
-  color: var(--texto);
-  text-align: center;
-}
-.servicio::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background: var(--velo-foto);
-  pointer-events: none;
-}
+/* Cada foto, con su encuadre: el punto que se queda a la vista cuando la carta la
+   recorta (las fotos son verticales y la carta ancha es apaisada: se ve un tercio del
+   alto). Va por el nombre del archivo, que es el de su hueco (regla 8). Con cada clienta
+   se miran sus fotos y se cambia aquí: que lo importante quede a la vista, y mejor
+   arriba que detrás del texto, que va en el centro. Vale también para «Otros servicios» y para la foto
+   pequeña del móvil. */
+.servicio__foto { object-position: var(--encuadre, 50% 50%); }
+.servicio__foto:is([src*="servicio-1-"], [src*="servicio-1."]) { --encuadre: 50% 80%; }   /* la cara de la clienta y las manos */
+.servicio__foto:is([src*="servicio-2-"], [src*="servicio-2."]) { --encuadre: 50% 76%; }   /* las manos en las piernas */
+.servicio__foto:is([src*="servicio-3-"], [src*="servicio-3."]) { --encuadre: 50% 65%; }   /* las manos y la lima */
+.servicio__foto:is([src*="servicio-4-"], [src*="servicio-4."]) { --encuadre: 50% 60%; }   /* la espátula con la cera */
 
-/* ---- el reparto de los servicios, en doce columnas: media fila o un tercio
-   (con .servicios > .marco delante para ganar a la base, que con cuatro los pone
-   en una fila: del 07 al 14-12-2026 le ganó ella y el damero salía de cuatro en cuatro). */
+/* La descripción de cada servicio no se usa (el usuario, 17-12-2026): ni en las cartas,
+   ni en las filas del móvil, ni en «Otros servicios». */
+.servicios .servicio__descripcion { display: none; }
+
 .servicios > .marco > .servicios__lista {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: var(--entre-filas) var(--entre-cartas);
-}
-.servicios .servicio {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  align-content: end;
-  align-items: end;
-  justify-items: center;
-  align-self: stretch;
-  justify-self: stretch;
   gap: 0;
-  aspect-ratio: var(--carta-tercio);
-  padding: 2rem 1.5rem clamp(2rem, 2.7vw, 3.25rem);
-  border: 0;
-}
-.servicio__foto {
-  position: absolute;
-  inset: 0;
-  z-index: -2;
-  width: 100%;
-  height: 100%;
-  aspect-ratio: auto;
-  object-fit: cover;
-  border-radius: 0;
-}
-.servicios .servicio__texto {
-  grid-template-columns: minmax(0, 1fr);
-  justify-items: center;
-  gap: 0;
-  width: 100%;
-  margin: 0;
-  padding: 0;
-  border: 0;
 }
 .servicios .servicio__nombre {
   font-family: var(--letra-titulos);
@@ -439,40 +411,112 @@
   overflow-wrap: anywhere;
   hyphens: auto;
 }
-/* El sitio de dos líneas, que es lo que pide la muestra, aunque ocupe una: así los
-   nombres y las flechas de una fila van a la misma altura. */
-.servicio__descripcion {
-  min-height: 2lh;
-  max-width: 38ch;
-  margin-top: .7rem;
-  font-size: var(--t-texto);
-  color: var(--texto);
-  text-wrap: balance;
-}
-.servicio__precio {
-  order: 1;
-  margin-top: clamp(.75rem, 1vw, 1.25rem);
-  font-size: var(--t-subtitulo);
-  line-height: 1.3;
-}
-/* La cursiva del "desde" no mueve el renglón: la flecha, a la misma altura en todas. */
 .servicio__precio .desde { line-height: 1; }
-/* La flecha de la referencia, larga y fina, del color del texto. */
-.servicio__precio::before {
+/* La flecha de la referencia, larga y fina, del color del texto: sola, al final (en el
+   móvil, a la derecha de la fila, en su columna). */
+.servicios .servicio__texto::after,
+.servicios .servicio::after {
   content: "";
-  display: inline-block;
+  display: block;
   width: clamp(3rem, 3.95vw, 4.6875rem);
   height: .875rem;
-  margin-right: clamp(.875rem, 1.3vw, 1.5rem);
-  vertical-align: -.06em;
   background: currentColor;
   -webkit-mask: var(--flecha) 100% 50% / auto 100% no-repeat;
   mask: var(--flecha) 100% 50% / auto 100% no-repeat;
 }
 :root { --flecha: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 14' width='80' height='14' fill='none' stroke='%23000' stroke-width='1.75'%3E%3Cpath d='M0 7h78M72 1l6 6-6 6'/%3E%3C/svg%3E"); }
 .servicio:hover .servicio__nombre a { text-decoration-thickness: 2px; text-underline-offset: .18em; }
-.servicio:has(:focus-visible) { outline: 2px solid var(--sobre-foto); outline-offset: -10px; }
 .servicio__nombre a:focus-visible { outline: none; }
+
+/* ---- en el móvil, filas (la base): la foto pequeña y cuadrada; al lado, el nombre y el
+   precio debajo (el orden de las cartas; en un renglón, el nombre se partía); y la
+   flecha, corta, a la derecha de la fila, en su columna. */
+@media (max-width: 599px) {
+  .servicio { grid-template-columns: 5.5rem minmax(0, 1fr) 1.75rem; gap: 1rem; padding-block: 1.1rem; align-items: center; }
+  .servicio__foto { aspect-ratio: 1; }
+  .servicio__texto { grid-template-columns: minmax(0, 1fr); gap: .2rem; }
+  .servicios .servicio__nombre { font-size: 1.125rem; line-height: 1.15; }
+  .servicio__precio { font-weight: 500; }
+  .servicios .servicio__texto::after { display: none; }
+  .servicios .servicio::after { width: 100%; }
+  .servicio:has(:focus-visible) { outline: 2px solid var(--texto); outline-offset: 4px; }
+}
+@media (min-width: 600px) {
+  .servicios .servicio::after { display: none; }
+}
+
+/* ---- desde la tableta, cartas: la foto de fondo y el texto dentro, centrado a lo ancho
+   y a lo alto (el usuario, 17-12-2026; antes, apoyado abajo). Para comprobar-diseno.py, el texto se mide en la foto, como el de la portada
+   (--comprobar, se hereda).
+   overflow: clip y no hidden: así la proporción es un mínimo, y la carta crece si el
+   texto no cabe (con hidden, lo cortaría). */
+@media (min-width: 600px) {
+  .servicios > .marco > .servicios__lista { gap: var(--hueco-collage); }
+  .servicio {
+    --comprobar: foto;
+    --texto: var(--sobre-foto);
+    --texto-suave: color-mix(in oklab, var(--sobre-foto) 86%, transparent);
+    --raya: color-mix(in oklab, var(--sobre-foto) 40%, transparent);
+    --enlace: currentColor;
+    --foco: var(--sobre-foto);
+    --acento: initial;            /* sobre la foto, sin el marrón (arriba, "el acento") */
+    --sobre-acento: initial;
+    position: relative;
+    isolation: isolate;
+    overflow: clip;
+    background: var(--velo);   /* si la foto no carga */
+    color: var(--texto);
+    text-align: center;
+  }
+  .servicio::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--velo-liso);
+    pointer-events: none;
+  }
+  .servicios .servicio {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-content: center;
+    align-items: center;
+    justify-items: center;
+    align-self: stretch;
+    justify-self: stretch;
+    gap: 0;
+    aspect-ratio: var(--carta-tercio);
+    padding: 2rem 1.5rem;
+    border: 0;
+  }
+  .servicio__foto {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    width: 100%;
+    height: 100%;
+    aspect-ratio: auto;
+    object-fit: cover;
+    border-radius: 0;
+  }
+  .servicios .servicio__texto {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    gap: 0;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+  .servicio__precio {
+    margin-top: .45rem;
+    font-size: clamp(1.25rem, 1.55vw, 1.5rem);
+    font-weight: 500;
+    line-height: 1.25;
+  }
+  .servicios .servicio__texto::after { margin-top: clamp(.9rem, 1.3vw, 1.4rem); }
+  .servicio:has(:focus-visible) { outline: 2px solid var(--sobre-foto); outline-offset: -10px; }
+}
 
 /* En las tabletas, de dos en dos; si son impares, la última a todo el ancho. */
 @media (min-width: 600px) and (max-width: 899px) {
@@ -838,10 +882,14 @@
 /* ---- movimiento: al pasar el ratón, la foto crece un poco y la flecha avanza (solo si
    se puede mover) */
 .con-movimiento .servicio__foto { transition: transform 1.4s var(--curva); }
-.con-movimiento .servicio__precio::before { transition: transform .6s var(--curva); }
+.con-movimiento :is(.servicio__texto, .servicio)::after { transition: transform .6s var(--curva); }
 @media (hover: hover) {
+  .con-movimiento .servicio:hover .servicio__texto::after,
+  .con-movimiento .servicio:hover::after { transform: translateX(.5rem); }
+}
+/* La foto crece solo en las cartas: en la fila del móvil no hay nada que la recorte. */
+@media (hover: hover) and (min-width: 600px) {
   .con-movimiento .servicio:hover .servicio__foto { transform: scale(1.04); }
-  .con-movimiento .servicio:hover .servicio__precio::before { transform: translateX(.5rem); }
 }
 
 /* ============================================================== reservar: el cuestionario
