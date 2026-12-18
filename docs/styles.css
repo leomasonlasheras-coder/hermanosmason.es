@@ -2304,6 +2304,13 @@ html:not(.no-js) body:has(.cortina) .site-header {
   }
 }
 
+.precio__para {
+  margin: calc(var(--sp-md) * -1 + var(--sp-2xs)) 0 0;
+  max-width: 30ch;
+  font-size: var(--size-md);
+  color: var(--ink-2);
+}
+
 .precios__nota {
   margin: var(--sp-lg) auto 0;
   max-width: 52ch;
