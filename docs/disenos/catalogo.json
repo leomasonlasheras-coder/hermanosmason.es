@@ -220,6 +220,7 @@
       "nombre": "Base",
       "frase": "La base de las webs de talleres de coches: la estructura de la guía, sin diseño propio todavía.",
       "orden": 99,
+      "base": true,
       "colores": [
         {
           "nombre": "Marca",
