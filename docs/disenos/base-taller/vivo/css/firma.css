@@ -1,0 +1,5 @@
+/* firma.css · La base de los talleres
+   Lo propio de cada diseño de taller: la UNA cosa que lo hace ser él. En la base,
+   vacío. Las reglas, las de la firma de la galería (_base\css\firma.css): se engancha
+   a las clases de la base y de taller.css, con las variables del tema, y lo que pida un
+   cambio en la mecánica no va aquí: se amplía la base del taller para todos. */

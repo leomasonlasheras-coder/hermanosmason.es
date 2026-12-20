@@ -1,0 +1,708 @@
+/* taller.css · La mecánica de los talleres (estructura\taller.md)
+   Va entre base.css y tema.css. Como base.css, no se toca en cada diseño: se copia de
+   _base-taller con nuevo-diseno.py --base. Lo de cada taller va en tema.css (sus
+   variables) y en firma.css (lo propio).
+
+   Lo que añade a la base de la galería, con la guía de talleres del usuario
+   (14-12-2026):
+   - el borde del botón (--borde-accion) y el color de los iconos (--icono), con sus
+     funciones en cada fondo, como las de la base;
+   - las bandas oscuras de la marca (.seccion--oscura) y los titulares estrechos;
+   - la cabecera con el teléfono (en el móvil: el nombre, el teléfono y el menú);
+   - la portada del taller (el tipo de taller y la ciudad bajo el nombre, y la nota de
+     Google junto a los botones);
+   - los bloques de la guía: franja de confianza, servicios con icono, cómo trabajamos,
+     instalaciones, opiniones, horario, marcas y seguros en texto, antes y después;
+   - la página de cada servicio (los once bloques), la de servicios, la del taller y la
+     de contacto;
+   - el cuestionario de «Pedir cita», que acaba en WhatsApp (js/taller.js). */
+
+/* ================================================================ las variables de contexto
+   Como las de la base: cada fondo apunta a sus funciones (las escribe paleta.py --marca
+   --accion). Sin ellas (un tema sin la paleta del taller), el borde es el de la acción y
+   los iconos, del color de los titulares. */
+
+:root,
+:is([data-portada="etiqueta"], [data-portada="cubierta"]) .portada__etiqueta {
+  --borde-accion: var(--color-borde-accion, var(--accion));
+  --icono: var(--color-icono, var(--titulo, currentColor));
+}
+.superficie,
+:where([data-secciones="superficie"]) .seccion--banda {
+  --borde-accion: var(--color-borde-accion-sobre-superficie, var(--color-borde-accion, var(--accion)));
+  --icono: var(--color-icono-sobre-superficie, var(--color-icono, var(--titulo, currentColor)));
+}
+.invertido,
+:where(html:not([data-secciones]), [data-secciones="bandas"]) .seccion--banda,
+:where([data-secciones="cierre"]) .reservar,
+:where(html:not([data-secciones]), [data-secciones="bandas"], [data-secciones="cierre"], [data-secciones="superficie"]) .pie,
+.portada,
+.cabecera-sobre-foto:not(.menu-abierto) .cabecera,
+.seccion--banda.seccion--oscura {
+  --borde-accion: var(--color-borde-accion-invertida, var(--accion));
+  --icono: var(--color-icono-sobre-oscuro, var(--titulo, currentColor));
+}
+
+/* Las bandas oscuras de la marca (la guía: la marca va en «franjas y pie»): con
+   cualquier data-secciones, una .seccion--banda con .seccion--oscura va en lo oscuro.
+   Como mucho dos bloques oscuros por página, contando el pie (comprobar-diseno.py). */
+.seccion--banda.seccion--oscura {
+  --fondo: var(--color-fondo-oscuro, var(--tinta));
+  --texto: var(--color-texto-sobre-oscuro, var(--papel));
+  --texto-suave: var(--color-texto-secundario-sobre-oscuro, var(--papel-suave));
+  --raya: var(--color-separador-sobre-oscuro, var(--raya-tinta));
+  --titulo: var(--color-titulo-sobre-oscuro);
+  --accion: var(--color-accion-invertida);
+  --sobre-accion: var(--color-texto-sobre-accion-invertida);
+  --accion-hover: var(--color-accion-invertida-hover);
+  --accion-pulsado: var(--color-accion-invertida-pulsado);
+  --enlace: var(--color-enlace-sobre-oscuro);
+  --foco: var(--color-foco-sobre-oscuro);
+  background: var(--fondo);
+  color: var(--texto);
+}
+
+/* ================================================================ letras
+   Los titulares, el nombre y las cifras, estrechos (--ancho-titulos, en tema.css; con
+   una letra sin eje de anchura no hace nada). */
+.titulo,
+.portada__nombre,
+.logo,
+.pie__nombre,
+.persona__nombre,
+.nosotros__nombre,
+.cifra__numero,
+.paso__numero,
+.condicion__cifra,
+.opiniones__media,
+.grua__telefono {
+  font-stretch: var(--ancho-titulos, 100%);
+}
+
+/* ================================================================ botones e iconos
+   El primario lleva el borde de su fondo: transparente si su color ya se distingue
+   (deja ver el relleno, también al pasar el ratón), oscuro si no (los amarillos sobre
+   blanco, la guía) o claro en lo oscuro. */
+.boton:not(.boton--secundario),
+.boton:not(.boton--secundario):hover,
+.boton:not(.boton--secundario):active:hover { border-color: var(--borde-accion, var(--accion)); }
+.boton { gap: .6em; }
+
+/* Los iconos: un solo juego, de línea y del mismo grueso (Tabler Icons, MIT, más el
+   disco de freno propio; estructura\taller\iconos). taller.py los rellena desde el
+   catálogo: en el HTML, <svg class="icono" data-icono="frenos" ...></svg>. Siempre con
+   su texto al lado. */
+.icono {
+  display: inline-block;
+  flex: none;
+  width: 1.5rem;
+  height: 1.5rem;
+  color: var(--icono, currentColor);
+  stroke-width: var(--trazo-iconos, 1.75);
+  vertical-align: middle;
+}
+.boton .icono,
+.enlace .icono,
+.dato__enlace .icono { width: 1.25em; height: 1.25em; color: inherit; }
+.enlace .icono,
+.dato__enlace .icono { margin-right: .45em; }
+
+/* El enlace a WhatsApp o a llamar con su icono, en una línea. */
+.contactos { display: flex; flex-wrap: wrap; gap: 0 1.75rem; }
+
+/* La nota de Google (la guía: «4,8 ★ · 212 reseñas en Google», junto a los botones). */
+.nota {
+  display: inline-flex;
+  align-items: center;
+  gap: .45em;
+  min-height: 44px;
+  font-family: var(--letra-ui);
+  font-size: var(--t-pequeno);
+  font-weight: var(--peso-ui);
+  text-decoration: underline;
+  text-decoration-color: color-mix(in oklab, currentColor 40%, transparent);
+  text-underline-offset: .3em;
+}
+.nota:hover { text-decoration-color: currentColor; }
+.nota__estrella { width: 1.05em; height: 1.05em; fill: currentColor; flex: none; }
+.nota__total { font-weight: 400; }
+
+/* Una línea que quita dudas, bajo los botones (la guía: «Sin compromiso»). */
+.tranquilo {
+  font-size: var(--t-pequeno);
+  color: var(--texto-suave);
+  text-wrap: pretty;
+}
+
+/* ================================================================ cabecera
+   La guía: «logo, 4-6 enlaces, teléfono pulsable y botón Pedir cita»; en el móvil,
+   «logo, teléfono y menú. Nada más». */
+.cabecera__telefono {
+  display: inline-flex;
+  align-items: center;
+  gap: .45em;
+  min-height: 44px;
+  font-family: var(--letra-ui);
+  font-size: var(--t-rotulo);
+  font-weight: var(--peso-ui);
+  line-height: 1;
+  text-decoration: none;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.cabecera__telefono .icono { width: 1.15em; height: 1.15em; color: inherit; }
+.cabecera__telefono:hover .cabecera__numero { text-decoration: underline; text-underline-offset: .3em; }
+
+@media (min-width: 900px) {
+  .cabecera__marco { grid-template-columns: auto minmax(0, 1fr) auto auto; gap: 1.75rem; }
+  /* el 100 % de base.css es de su columna, que ya descuenta los márgenes negativos:
+     sin esto, el nombre se corta aunque quepa */
+  .logo { max-width: calc(100% + .6em); }
+  .cabecera__nav { justify-self: center; }
+  .cabecera__nav ul { gap: clamp(1.1rem, 2.2vw, 2.25rem); }
+}
+@media (max-width: 899px) {
+  .logo { margin-right: auto; }
+  .cabecera__telefono { order: 1; }
+  .cabecera__menu { order: 2; }
+  .cabecera__nav a { font-stretch: var(--ancho-titulos, 100%); }
+}
+@media (max-width: 379px) {
+  .cabecera__numero { display: none; }
+}
+
+/* ================================================================ portada
+   El nombre manda (regla 13) y, debajo, el tipo de taller y la ciudad, que también
+   van en el h1 (la guía: «Taller de chapa y pintura en Monteagudo»). La foto puede ser
+   la fachada (la guía: «fachada, taller o equipo»). */
+.portada__oficio {
+  order: 0;
+  max-width: 30ch;
+  font-size: var(--t-destacado);
+  font-weight: var(--peso-titulos);
+  letter-spacing: calc(.03em * var(--espaciar-rotulos));
+  line-height: 1.2;
+  text-wrap: balance;
+}
+.portada__subtitulo { max-width: 42ch; }
+.portada .acciones { gap: .75rem 1rem; }
+.portada .nota { margin-top: .75rem; }
+.portada__direccion { margin-top: 0; }
+@media (max-width: 899px) {
+  .portada__titulo { gap: .6rem; }
+  .portada .acciones .boton { flex: 1 1 auto; padding-inline: 1.25em; }
+  .portada .nota { margin-top: .4rem; }
+}
+
+/* ================================================================ secciones del taller */
+
+/* ---- la franja de confianza: 3 o 4 cifras o sellos, bajo la portada */
+.seccion.franja { padding-block: clamp(1.75rem, 3vw, 2.5rem); }
+.cifras {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem 1.25rem;
+}
+.cifra { display: grid; gap: .15rem .75rem; align-content: start; }
+.cifra .icono { width: 2rem; height: 2rem; margin-bottom: .35rem; }
+.cifra__numero {
+  font-family: var(--letra-titulos);
+  font-size: var(--t-destacado);
+  font-weight: var(--peso-titulos);
+  line-height: 1.05;
+  text-transform: var(--caja-titulos);
+  color: var(--titulo, currentColor);
+}
+.cifra__texto { font-size: var(--t-pequeno); line-height: 1.3; color: var(--texto-suave); }
+.grua {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .25rem 1rem;
+  margin-top: 1.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--raya);
+}
+.grua .icono { width: 2rem; height: 2rem; }
+.grua__texto { font-weight: var(--peso-partida); }
+.grua__telefono {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-family: var(--letra-titulos);
+  font-size: var(--t-titulo);
+  font-weight: var(--peso-titulos);
+  line-height: 1;
+  color: var(--titulo, currentColor);
+  text-underline-offset: .2em;
+  text-decoration-thickness: 2px;
+  font-variant-numeric: tabular-nums;
+}
+@media (min-width: 900px) {
+  .cifras { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2rem; }
+  .cifra { grid-template-columns: auto minmax(0, 1fr); align-items: center; }
+  .cifra .icono { grid-row: span 2; margin-bottom: 0; }
+  .cifra__numero { font-size: var(--t-nombre); }
+  .cifra + .cifra { padding-left: 2rem; border-left: 1px solid var(--raya); }
+}
+
+/* ---- los servicios: tarjetas con icono, nombre y una frase; cada una, a su página */
+.tarjetas { display: grid; gap: .75rem; }
+.tarjeta {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  grid-template-areas: "icono nombre ir" "icono frase ir" "icono precio ir";
+  gap: .2rem 1rem;
+  align-items: start;
+  padding: 1.1rem 1.1rem 1.15rem;
+  border: 1px solid var(--raya);
+  border-radius: min(var(--radio), 16px);
+  background: var(--color-tarjeta, var(--fondo));
+  transition: border-color .3s var(--curva);
+}
+.tarjeta:hover { border-color: var(--texto); }
+.tarjeta .icono { grid-area: icono; width: 2.25rem; height: 2.25rem; }
+.tarjeta__nombre {
+  grid-area: nombre;
+  font-size: var(--t-destacado);
+  font-weight: var(--peso-partida);
+  line-height: 1.25;
+  text-wrap: balance;
+}
+.tarjeta__nombre a { text-decoration: none; }
+.tarjeta__nombre a::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
+.tarjeta:hover .tarjeta__nombre a { text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: .22em; }
+.tarjeta__frase { grid-area: frase; font-size: var(--t-pequeno); line-height: 1.45; color: var(--texto-suave); text-wrap: pretty; }
+.tarjeta__precio { grid-area: precio; margin-top: .35rem; font-weight: var(--peso-partida); font-variant-numeric: lining-nums tabular-nums; }
+.tarjeta .tarjeta__ir { grid-area: ir; align-self: center; width: 1.25rem; height: 1.25rem; margin: 0; color: var(--texto); transition: transform .3s var(--curva); }
+.tarjeta:hover .tarjeta__ir { transform: translateX(3px); }
+.servicios-taller__pie { display: grid; gap: 1.25rem; justify-items: start; margin-top: 2rem; }
+@media (min-width: 900px) {
+  .tarjetas { grid-template-columns: repeat(auto-fill, minmax(15.5rem, 1fr)); gap: 1.25rem; }
+  .tarjeta {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas: "icono ." "nombre nombre" "frase frase" "precio ir";
+    gap: .5rem;
+    padding: 1.5rem 1.5rem 1.35rem;
+  }
+  .tarjeta .icono { margin-bottom: .75rem; }
+  .tarjeta .tarjeta__ir { align-self: end; margin: 0; }
+}
+
+/* ---- marcas en texto (la guía, apartado legal: nunca logotipos sueltos ni «servicio
+   oficial») y compañías de seguros */
+.marcas { max-width: 62ch; font-size: var(--t-pequeno); color: var(--texto-suave); text-wrap: pretty; }
+.marcas strong { color: var(--texto); font-weight: var(--peso-partida); }
+
+/* ---- cómo trabajamos: 3 o 4 pasos (diagnóstico, presupuesto por escrito, tu
+   aprobación, entrega con garantía) */
+.pasos { display: grid; gap: 1.75rem; counter-reset: paso; }
+.paso { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: .35rem 1rem; align-items: baseline; align-content: start; }
+.paso__numero {
+  grid-row: span 2;
+  font-family: var(--letra-titulos);
+  font-size: 2.25rem;
+  font-weight: var(--peso-titulos);
+  line-height: 1;
+  color: var(--icono, var(--titulo, currentColor));
+  font-variant-numeric: tabular-nums;
+}
+.paso__titulo { font-size: var(--t-destacado); font-weight: var(--peso-partida); line-height: 1.25; }
+.paso__texto { color: var(--texto-suave); text-wrap: pretty; }
+.pasos__nota { margin-top: 2.25rem; font-size: var(--t-mini); color: var(--texto-suave); }
+@media (min-width: 900px) {
+  .pasos { grid-template-columns: repeat(auto-fit, minmax(0, 1fr)); gap: clamp(1.5rem, 3vw, 3rem); }
+  .paso { grid-template-columns: 1fr; padding-top: 1.25rem; border-top: 1px solid var(--raya); }
+  .paso__numero { grid-row: auto; margin-bottom: .75rem; font-size: 3rem; }
+}
+
+/* ---- equipo e instalaciones */
+.instalaciones {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem 1rem;
+  margin-top: clamp(2.5rem, 5vw, 4rem);
+}
+.instalaciones li:first-child { grid-column: 1 / -1; }
+.instalaciones img,
+.trabajos img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: var(--forma-foto);
+}
+.instalaciones figcaption,
+.trabajos figcaption {
+  margin-top: .6rem;
+  font-size: var(--t-pequeno);
+  font-weight: var(--peso-rotulo);
+  line-height: 1.35;
+}
+@media (min-width: 900px) {
+  .instalaciones { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1.5rem, 2.5vw, 2.5rem); }
+  .instalaciones li:first-child { grid-column: auto; }
+}
+
+/* ---- opiniones: la nota de Google y 3 a 6 reseñas reales, con su fecha */
+.opiniones__sello {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .5rem 1rem;
+}
+.opiniones__g { width: 32px; height: 32px; }
+.opiniones__media {
+  font-family: var(--letra-titulos);
+  font-size: 3rem;
+  font-weight: var(--peso-titulos);
+  line-height: 1;
+  color: var(--titulo, currentColor);
+}
+.opiniones__total { display: grid; gap: .1rem; font-size: var(--t-pequeno); line-height: 1.3; }
+.opiniones__total .estrellas { width: 100px; height: 18px; fill: var(--texto); }
+.opiniones__lista { display: grid; gap: 1.25rem; }
+.opiniones .resena {
+  padding: 1.35rem;
+  border: 1px solid var(--raya);
+  border-radius: min(var(--radio), 16px);
+  background: var(--color-tarjeta, var(--fondo));
+}
+@media (min-width: 900px) {
+  .opiniones__lista { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1.25rem, 2vw, 2rem); }
+}
+
+/* ---- el horario: la tabla de la semana, con hoy resaltado (taller.js) */
+.horario { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.horario th,
+.horario td { padding: .45rem 0; border-bottom: 1px solid var(--raya); text-align: left; vertical-align: top; font-size: var(--t-pequeno); }
+.horario th { padding-right: 1rem; font-weight: var(--peso-rotulo); }
+.horario td { text-align: right; }
+.horario__cerrado { color: var(--texto-suave); }
+.horario__hoy th,
+.horario__hoy td { font-weight: var(--peso-partida); }
+.horario__hoy th::after { content: " · hoy"; font-weight: 400; color: var(--texto-suave); }
+.horario__nota { margin-top: .75rem; font-size: var(--t-mini); color: var(--texto-suave); text-wrap: pretty; }
+
+.contacto__telefono {
+  display: inline-flex;
+  align-items: center;
+  gap: .4em;
+  min-height: 44px;
+  font-family: var(--letra-titulos);
+  font-size: var(--t-titulo);
+  font-weight: var(--peso-titulos);
+  font-stretch: var(--ancho-titulos, 100%);
+  line-height: 1;
+  color: var(--titulo, currentColor);
+  text-underline-offset: .2em;
+  font-variant-numeric: tabular-nums;
+}
+.contacto__telefono .icono { width: .8em; height: .8em; color: inherit; }
+.contacto .acciones { margin-top: 1rem; }
+
+/* ---- antes y después (chapa y pintura): fotos reales, con las matrículas tapadas */
+.antes-despues { display: grid; gap: 2rem; }
+.antes-despues + .marcas { margin-top: 2.5rem; }
+.par { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem; }
+.par figure { position: relative; }
+.par img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--forma-foto); }
+.par__etiqueta {
+  position: absolute;
+  top: .6rem;
+  left: .6rem;
+  padding: .3em .6em;
+  border-radius: min(var(--radio), 6px);
+  background: var(--color-fondo-oscuro, var(--tinta));
+  color: var(--color-texto-sobre-oscuro, var(--papel));
+  font-family: var(--letra-ui);
+  font-size: var(--t-mini);
+  font-weight: var(--peso-ui);
+  letter-spacing: calc(.08em * var(--espaciar-rotulos));
+  text-transform: var(--caja-rotulos);
+}
+.par__pie { grid-column: 1 / -1; font-size: var(--t-pequeno); font-weight: var(--peso-rotulo); }
+@media (min-width: 900px) {
+  .antes-despues { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1.5rem, 3vw, 3rem); }
+}
+
+/* ================================================================ la página de cada servicio
+   Los once bloques de la guía (apartado 4), sobre la portada de categoría de la base:
+   1 el h1 (servicio y ciudad), 2 qué es, 3 cuándo venir, 4 cómo lo hacemos, 5 precio,
+   6 garantía, 7 fotos, 8 opiniones, 9 preguntas, 10 la llamada y 11 relacionados. */
+.migas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 .5rem;
+  font-family: var(--letra-ui);
+  font-size: var(--t-mini);
+  font-weight: var(--peso-rotulo);
+  margin-bottom: .75rem;
+  color: var(--texto-suave);
+}
+.migas a { display: inline-flex; align-items: center; min-height: 44px; color: var(--texto); text-underline-offset: .3em; }
+.migas span { display: inline-flex; align-items: center; }
+.cabeza-pagina .acciones { margin-top: 1.75rem; }
+.categoria .acciones { margin-top: .75rem; }
+.categoria .cabeza-pagina__oficio { font-size: var(--t-destacado); font-weight: var(--peso-titulos); letter-spacing: calc(.03em * var(--espaciar-rotulos)); color: var(--texto); }
+.categoria .nota { margin-top: -.25rem; }
+.aviso-fotos {
+  display: flex;
+  gap: .75rem;
+  align-items: flex-start;
+  padding: .9rem 1rem;
+  border-left: 3px solid var(--icono, var(--texto));
+  background: var(--color-superficie, transparent);
+  font-size: var(--t-pequeno);
+  line-height: 1.45;
+}
+.aviso-fotos .icono { margin-top: .1rem; }
+.aviso-fotos[hidden] { display: none; }
+
+/* 3 y 4: cuándo venir y cómo lo hacemos, a dos columnas en el ordenador */
+.dos-columnas { display: grid; gap: clamp(3rem, 6vw, 4rem); }
+.dos-columnas > div > .titulo { margin-bottom: 1.5rem; }
+.dos-columnas > div > .titulo ~ p + p { margin-top: 1rem; }
+.sintomas { display: grid; gap: .1rem; border-top: 1px solid var(--raya); }
+.sintomas li {
+  display: flex;
+  gap: .75rem;
+  align-items: flex-start;
+  padding-block: .8rem;
+  border-bottom: 1px solid var(--raya);
+  line-height: 1.45;
+}
+.sintomas .icono { width: 1.35rem; height: 1.35rem; margin-top: .05rem; }
+.pasos--lista { grid-template-columns: 1fr; gap: 1.1rem; }
+.pasos--lista .paso { grid-template-columns: 2.5rem minmax(0, 1fr); padding-top: 0; border-top: 0; }
+.pasos--lista .paso__numero { grid-row: auto; margin: 0; font-size: var(--t-nombre); }
+.tiempo {
+  display: flex;
+  gap: .6rem;
+  align-items: center;
+  margin-top: 1.5rem;
+  font-weight: var(--peso-partida);
+}
+@media (min-width: 900px) {
+  .dos-columnas { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* 5 y 6: el precio y la garantía, dos tarjetas */
+.condiciones { display: grid; gap: 1rem; }
+.condicion {
+  display: grid;
+  gap: .5rem;
+  align-content: start;
+  padding: clamp(1.35rem, 2.5vw, 2rem);
+  border: 1px solid var(--raya);
+  border-radius: min(var(--radio), 16px);
+  background: var(--color-tarjeta, var(--fondo));
+}
+.condicion .icono { width: 2rem; height: 2rem; }
+.condicion__titulo {
+  font-size: var(--t-mini);
+  font-weight: var(--peso-ui);
+  letter-spacing: calc(.14em * var(--espaciar-rotulos));
+  text-transform: var(--caja-rotulos);
+  color: var(--texto-suave);
+}
+.condicion__cifra {
+  font-family: var(--letra-titulos);
+  font-size: var(--t-titulo);
+  font-weight: var(--peso-titulos);
+  line-height: 1.05;
+  text-transform: var(--caja-titulos);
+  color: var(--titulo, currentColor);
+}
+.condicion p:not([class]) { color: var(--texto-suave); text-wrap: pretty; }
+.condicion__ley { margin-top: .35rem; padding-top: .75rem; border-top: 1px solid var(--raya); font-size: var(--t-pequeno); }
+@media (min-width: 900px) {
+  .condiciones { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1.25rem, 2.5vw, 2.5rem); }
+}
+
+/* 7: las fotos del trabajo */
+.trabajos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem 1rem; }
+@media (min-width: 900px) {
+  .trabajos { gap: clamp(1.5rem, 2.5vw, 2.5rem); }
+}
+
+/* 8: la opinión que habla del servicio */
+.opinion { max-width: 46rem; }
+.opinion blockquote p {
+  font-size: var(--t-nombre);
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+.opinion .resena__autora { margin-top: 1rem; }
+
+/* 11: relacionados, las tarjetas pequeñas */
+.relacionados .tarjetas { margin-top: 0; }
+@media (min-width: 900px) {
+  .relacionados .tarjetas { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+/* ================================================================ el cierre
+   «Pedir cita» y «Llamar», y WhatsApp como enlace, con la línea que quita dudas. */
+.reservar .contactos { justify-content: center; }
+.reservar .tranquilo { margin-top: .25rem; }
+
+/* ================================================================ el taller (página)
+   La historia (la carta de quiénes somos de la base), el equipo, las instalaciones y
+   el equipamiento, las marcas, los seguros y lo que ofrece además. */
+.listado { display: grid; gap: 0; border-top: 1px solid var(--raya); }
+.listado li {
+  display: flex;
+  gap: .75rem;
+  align-items: flex-start;
+  padding-block: .8rem;
+  border-bottom: 1px solid var(--raya);
+}
+.listado .icono { width: 1.35rem; height: 1.35rem; margin-top: .1rem; }
+.listado strong { font-weight: var(--peso-partida); }
+@media (min-width: 900px) {
+  .listado--dos { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(2rem, 5vw, 4rem); }
+}
+
+/* ================================================================ pie
+   Con el horario (la guía: nombre, dirección y teléfono idénticos a Google, horario,
+   legales y redes). */
+.pie__horario {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: var(--t-pequeno);
+  color: var(--texto-suave);
+}
+
+/* ================================================================ pedir cita
+   El cuestionario: un formulario corto (servicio, coche, día y mensaje) que acaba en
+   WhatsApp con el mensaje escrito. Sin nombre ni teléfono: WhatsApp ya los trae. La web
+   no guarda nada. En la página de contacto va a la vista; en las demás, en un diálogo
+   que abre «Pedir cita» (js/taller.js). Sin JS, «Pedir cita» abre WhatsApp. */
+.cita { display: grid; gap: 1.1rem; }
+.cita__rotulo {
+  font-family: var(--letra-ui);
+  font-size: var(--t-mini);
+  font-weight: var(--peso-ui);
+  letter-spacing: calc(.14em * var(--espaciar-rotulos));
+  text-transform: var(--caja-rotulos);
+  color: var(--texto-suave);
+}
+.cita__titulo { margin-top: -.6rem; }
+.cita__entrada { color: var(--texto-suave); text-wrap: pretty; }
+.campo { display: grid; gap: .4rem; }
+.campo label {
+  font-family: var(--letra-ui);
+  font-size: var(--t-pequeno);
+  font-weight: var(--peso-ui);
+  line-height: 1.3;
+}
+.campo__opcional { font-weight: 400; color: var(--texto-suave); }
+.campo input,
+.campo select,
+.campo textarea {
+  width: 100%;
+  min-height: 48px;
+  padding: .7rem .85rem;
+  border: 1.5px solid var(--texto-suave);
+  border-radius: min(var(--radio), 12px);
+  background: var(--color-tarjeta, var(--fondo));
+  color: var(--texto);
+  font: 400 max(16px, var(--t-texto))/1.4 var(--letra-texto);
+}
+.campo textarea { min-height: 6rem; resize: vertical; }
+.campo select {
+  appearance: none;
+  padding-right: 2.75rem;
+  background-image: linear-gradient(45deg, transparent 50%, currentColor 50%), linear-gradient(135deg, currentColor 50%, transparent 50%);
+  background-position: calc(100% - 1.25rem) 52%, calc(100% - .9rem) 52%;
+  background-size: .36rem .36rem, .36rem .36rem;
+  background-repeat: no-repeat;
+}
+.campo :focus-visible { outline-offset: 1px; border-color: var(--texto); }
+.cita__enviar { width: 100%; margin-top: .25rem; }
+.cita__aviso { font-size: var(--t-mini); line-height: 1.5; color: var(--texto-suave); text-wrap: pretty; }
+.cita__aviso a { color: var(--texto); text-underline-offset: .25em; }
+.cita__hecho {
+  padding: 1rem 1.1rem;
+  border-radius: min(var(--radio), 12px);
+  border: 1px solid var(--color-exito-borde, var(--raya));
+  background: var(--color-exito-fondo, transparent);
+  color: var(--color-exito-texto, var(--texto));
+  font-size: var(--t-pequeno);
+  line-height: 1.5;
+}
+.cita__hecho a { color: inherit; font-weight: var(--peso-partida); }
+
+/* El diálogo: de abajo en el móvil, centrado en el ordenador. */
+.cita-dialogo {
+  width: min(100%, 34rem);
+  max-width: 100%;
+  max-height: min(92svh, 52rem);
+  margin: auto auto 0;
+  padding: 0;
+  border: 0;
+  border-radius: min(var(--radio), 16px) min(var(--radio), 16px) 0 0;
+  background: var(--fondo);
+  color: var(--texto);
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.cita-dialogo::backdrop { background: color-mix(in oklab, var(--color-fondo-oscuro, var(--tinta)) 62%, transparent); }
+.cita-dialogo .cita { padding: 1.5rem var(--margen) calc(1.5rem + env(safe-area-inset-bottom)); }
+.cita-dialogo__cerrar {
+  position: sticky;
+  top: 0;
+  float: right;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  margin: .5rem .5rem -3.5rem 0;
+  border: 0;
+  border-radius: 999px;
+  background: var(--fondo);
+  color: var(--texto);
+  cursor: pointer;
+}
+.cita-dialogo__cerrar .icono { color: inherit; }
+.menu-abierto .cita-dialogo, .cita-abierta body { overflow: hidden; }
+@media (min-width: 900px) {
+  .cita-dialogo { margin: auto; border-radius: min(var(--radio), 16px); }
+  .cita-dialogo .cita { padding: 2.25rem 2.5rem 2.5rem; }
+}
+.con-movimiento .cita-dialogo[open] { animation: cita-entra .45s var(--curva); }
+.con-movimiento .cita-dialogo[open]::backdrop { animation: cita-fondo .45s var(--curva); }
+@keyframes cita-entra { from { transform: translateY(24px); opacity: 0; } }
+@keyframes cita-fondo { from { opacity: 0; } }
+
+/* Con el formulario de contacto a la vista, la barra del móvil se aparta (que no tape
+   lo que se escribe). */
+@media (max-width: 899px) {
+  .cita-a-la-vista .reservar-fijo { visibility: hidden; transform: translateY(100%); }
+}
+
+/* La página de contacto: el formulario y, al lado, cómo llegar y el horario. */
+.contacto-pagina__rejilla { display: grid; gap: 3rem; }
+.contacto-pagina__formulario {
+  padding: clamp(1.35rem, 3vw, 2.5rem);
+  border: 1px solid var(--raya);
+  border-radius: min(var(--radio), 16px);
+  background: var(--color-tarjeta, var(--fondo));
+}
+.contacto-pagina__datos { display: grid; gap: 2rem; align-content: start; }
+@media (min-width: 900px) {
+  .contacto-pagina__rejilla { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); column-gap: clamp(2rem, 5vw, 5rem); align-items: start; }
+}
+
+/* Lo que solo leen los lectores de pantalla. */
+.solo-lectores {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

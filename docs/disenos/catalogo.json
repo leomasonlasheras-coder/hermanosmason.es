@@ -1,5 +1,5 @@
 {
-  "generado": "2026-12-17",
+  "generado": "2026-12-20",
   "disenos": [
     {
       "slug": "cacao",
@@ -214,6 +214,43 @@
         "alto": 500
       },
       "vivo": "pauta/vivo/"
+    },
+    {
+      "slug": "base-taller",
+      "nombre": "Base",
+      "frase": "La base de las webs de talleres de coches: la estructura de la guía, sin diseño propio todavía.",
+      "orden": 99,
+      "colores": [
+        {
+          "nombre": "Marca",
+          "hex": "#12355B"
+        },
+        {
+          "nombre": "Accion",
+          "hex": "#C2410C"
+        },
+        {
+          "nombre": "Fondo",
+          "hex": "#FFFFFF"
+        },
+        {
+          "nombre": "Texto",
+          "hex": "#2D3236"
+        }
+      ],
+      "letras": [
+        {
+          "nombre": "Archivo",
+          "uso": "Titulares y texto",
+          "archivo": "base-taller/vivo/fonts/archivo.woff2"
+        }
+      ],
+      "tarjeta": {
+        "src": "base-taller/tarjeta.webp",
+        "ancho": 800,
+        "alto": 500
+      },
+      "vivo": "base-taller/vivo/"
     }
   ]
 }
