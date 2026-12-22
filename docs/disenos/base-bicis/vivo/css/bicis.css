@@ -1,0 +1,270 @@
+/* bicis.css · Lo de los talleres de bicis (estructura\bicis.md)
+   Va entre taller.css y tema.css y, como ellas, no se toca en cada diseño: se copia de
+   _base-bicis con nuevo-diseno.py --base.
+
+   El producto son las bicis, de todos los colores: el listado y la ficha van en neutro,
+   el precio en la tinta del texto (nunca en rojo ni en la acción) y los estados de venta,
+   en una banda sólida con su texto. */
+
+/* ================================================================ cabecera
+   Con las tres puertas, el menú llega a seis: el número del teléfono solo cabe en
+   pantallas anchas (el icono se queda) y las letras, un punto más juntas. */
+@media (min-width: 900px) {
+  .cabecera[data-menu="largo"] .cabecera__marco { gap: 1.25rem; }
+  .cabecera[data-menu="largo"] .cabecera__nav ul { gap: clamp(.8rem, 1.5vw, 1.75rem); }
+  .cabecera[data-menu="largo"] .cabecera__nav a { white-space: nowrap; }
+}
+@media (min-width: 900px) and (max-width: 1339px) {
+  .cabecera[data-menu="largo"] .cabecera__numero { display: none; }
+  .cabecera[data-menu="largo"] .cabecera__telefono { min-width: 44px; justify-content: center; }
+}
+@media (min-width: 900px) and (max-width: 1119px) {
+  .cabecera[data-menu="largo"] .cabecera__nav a { font-size: .875rem; letter-spacing: 0; }
+  .cabecera[data-menu="largo"] .logo { font-size: 1.25rem; }
+}
+/* Donde no caben los seis con un nombre largo, se quedan las puertas: Contacto y El taller
+   siguen en el pie, en la portada y en el menú del móvil. */
+@media (min-width: 900px) and (max-width: 1199px) {
+  .cabecera[data-menu="largo"] .cabecera__nav li:last-child { display: none; }
+}
+@media (min-width: 900px) and (max-width: 1049px) {
+  .cabecera[data-menu="largo"] .cabecera__nav li:nth-last-child(2) { display: none; }
+  .cabecera[data-menu="largo"] .cabecera__marco { gap: .75rem; }
+  .cabecera[data-menu="largo"] .cabecera__nav ul { gap: .7rem; }
+}
+
+/* ================================================================ portada */
+.portada .portada__otras { margin-top: .35rem; }
+
+/* ================================================================ las tarjetas de las bicis */
+.bicis { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.75rem .875rem; }
+.bici { position: relative; display: grid; align-content: start; gap: .25rem; }
+.bici[hidden] { display: none; }
+.bici__foto {
+  position: relative;
+  margin-bottom: .5rem;
+  overflow: hidden;
+  border-radius: var(--forma-foto);
+  background: var(--color-superficie, transparent);
+}
+.bici__foto img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; }
+.bici__nombre { font-size: var(--t-texto); font-weight: var(--peso-partida); line-height: 1.25; text-wrap: pretty; }
+.bici__nombre a { text-decoration: none; }
+.bici__nombre a::after { content: ""; position: absolute; inset: 0; }
+.bici:hover .bici__nombre a { text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: .22em; }
+.bici__datos { display: flex; flex-wrap: wrap; gap: .1rem .75rem; font-size: var(--t-pequeno); line-height: 1.4; color: var(--texto-suave); }
+.bici__talla { font-weight: var(--peso-partida); color: var(--texto); }
+.bici__electrica { display: inline-flex; align-items: center; gap: .3em; }
+.bici__electrica .icono { width: 1.15em; height: 1.15em; color: inherit; }
+.bici__precio {
+  font-size: var(--t-destacado);
+  font-weight: var(--peso-titulos);
+  line-height: 1.25;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+/* Reservada y vendida: una banda sólida, que se lea sobre cualquier foto. */
+.bici__venta {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  padding: .4em .75em;
+  border-radius: 0 var(--forma-foto) 0 0;
+  background: var(--color-aviso-fondo, #fff);
+  color: var(--color-aviso-texto, #000);
+  font-size: var(--t-pequeno);
+  font-weight: var(--peso-ui);
+  line-height: 1.2;
+}
+.bici__venta--vendida { background: var(--color-fondo-oscuro, #222); color: var(--color-texto-sobre-oscuro, #fff); }
+.bicis + p { margin-top: 1.75rem; }
+.sin-stock { max-width: 52ch; font-size: var(--t-destacado); line-height: 1.5; text-wrap: pretty; }
+.sin-stock[hidden] { display: none; }
+.sin-stock + .acciones { margin-top: 1.25rem; }
+.bicis__vendidas { margin: clamp(3rem, 6vw, 4.5rem) 0 1.25rem; font-size: var(--t-nombre); font-weight: var(--peso-partida); }
+@media (min-width: 700px) { .bicis { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.5rem 1.5rem; } }
+@media (min-width: 1000px) { .bicis--cuatro { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (min-width: 700px) and (max-width: 999px) { .bicis--cuatro > :nth-child(4) { display: none; } }
+
+/* ================================================================ los filtros */
+.cabeza-pagina + .catalogo > .marco { padding-top: 2.5rem; }
+.condiciones + .listado { margin-top: 2rem; }
+.tipos { display: flex; flex-wrap: wrap; gap: 0 1.5rem; margin-bottom: 1.25rem; }
+.tipos a { display: inline-flex; align-items: center; min-height: 44px; text-underline-offset: .35em; text-decoration-color: var(--raya); }
+.tipos a[aria-current] { font-weight: var(--peso-partida); text-decoration-color: currentColor; text-decoration-thickness: 2px; }
+.filtros-barra { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 1.25rem; }
+.filtros-barra[hidden], .filtros-sitio[hidden] { display: none; }
+.filtros-cuantas { font-weight: var(--peso-partida); font-variant-numeric: tabular-nums; }
+.filtros { display: grid; gap: 1.25rem; }
+.filtros-dialogo .filtros { padding: 1.5rem var(--margen) calc(1.5rem + env(safe-area-inset-bottom)); }
+.filtros fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
+.filtros legend { margin-bottom: .5rem; padding: 0; font-family: var(--letra-ui); font-size: var(--t-pequeno); font-weight: var(--peso-ui); }
+.chips { display: flex; flex-wrap: wrap; gap: .5rem; }
+.chip { position: relative; cursor: pointer; }
+.chip input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.chip span {
+  display: grid;
+  place-items: center;
+  min-width: 48px;
+  min-height: 48px;
+  padding: 0 .85rem;
+  border: 1.5px solid var(--texto-suave);
+  border-radius: min(var(--radio), 12px);
+  font-weight: var(--peso-ui);
+}
+.chip input:checked + span { border-color: var(--color-fondo-oscuro); background: var(--color-fondo-oscuro); color: var(--color-texto-sobre-oscuro); }
+.chip input:focus-visible + span { outline: 3px solid var(--foco, currentColor); outline-offset: 2px; }
+@media (min-width: 900px) {
+  .filtros-sitio { margin-bottom: 1rem; padding-bottom: 1.5rem; border-bottom: 1px solid var(--raya); }
+  .filtros { display: flex; flex-wrap: wrap; align-items: end; gap: 1.25rem 1.5rem; }
+  .filtros .campo { flex: 1 1 10.5rem; max-width: 14rem; }
+  .filtros-abrir, .filtros-ver { display: none; }
+}
+
+/* ================================================================ la ficha
+   En el móvil: título y precio, fotos, compra y el resto. En el ordenador, las fotos y
+   el estado a la izquierda, y el precio con los botones a la derecha, siempre a mano. */
+.ficha-pagina { padding-top: clamp(1rem, 2.5vw, 2rem); }
+.ficha { display: grid; gap: 1.5rem; }
+.ficha__cabeza { display: grid; gap: .35rem; }
+.ficha__estado-venta { justify-self: start; padding: .3em .7em; border-radius: min(var(--radio), 6px); font-size: var(--t-pequeno); font-weight: var(--peso-ui); line-height: 1.3; }
+.ficha__estado-venta--disponible { background: var(--color-exito-fondo); color: var(--color-exito-texto); }
+.ficha__estado-venta--reservada { background: var(--color-aviso-fondo); color: var(--color-aviso-texto); }
+.ficha__estado-venta--vendida { background: var(--color-fondo-oscuro); color: var(--color-texto-sobre-oscuro); }
+.ficha__nombre { display: grid; gap: .3rem; margin-top: .35rem; }
+.ficha__nombre .titulo { font-size: clamp(1.9rem, 3vw, 2.75rem); line-height: 1.02; }
+.ficha__talla { font-size: var(--t-destacado); font-weight: var(--peso-partida); }
+.ficha__precio { font-size: clamp(1.75rem, 2.6vw, 2.25rem); font-weight: var(--peso-titulos); line-height: 1.15; font-variant-numeric: lining-nums tabular-nums; }
+.ficha__nueva, .ficha__pista, .galeria__nota { font-size: var(--t-pequeno); color: var(--texto-suave); text-wrap: pretty; }
+.ficha__compra { display: grid; gap: .75rem; align-content: start; }
+.ficha__acciones .boton { flex: 1 1 10rem; }
+.ficha__vendida { font-weight: var(--peso-partida); }
+.garantias { display: grid; gap: .6rem; margin-top: .5rem; padding-top: 1.25rem; border-top: 1px solid var(--raya); }
+.garantias li { display: flex; align-items: center; gap: .7rem; font-size: var(--t-pequeno); line-height: 1.35; }
+.garantias .icono { width: 1.35rem; height: 1.35rem; }
+.ficha__estado { min-width: 0; }
+.ficha__titulo { margin: 2.75rem 0 .75rem; font-size: var(--t-nombre); font-weight: var(--peso-partida); line-height: 1.2; }
+.ficha__estado > .ficha__titulo:first-child { margin-top: 1rem; }
+.ficha__subtitulo { margin: 1.25rem 0 .5rem; font-size: var(--t-texto); font-weight: var(--peso-partida); }
+.ficha__estado p { max-width: 62ch; text-wrap: pretty; }
+.ficha__pista { margin-top: .9rem; }
+.ficha__estado a, .galeria__nota a { text-underline-offset: .25em; }
+.ficha__pista a { display: inline-flex; align-items: center; min-height: 28px; }
+
+.tecnica { border-top: 1px solid var(--raya); font-variant-numeric: tabular-nums; }
+.tecnica div { display: grid; grid-template-columns: minmax(7.5rem, 2fr) 3fr; gap: 1rem; padding-block: .7rem; border-bottom: 1px solid var(--raya); line-height: 1.4; }
+.tecnica dt { color: var(--texto-suave); }
+.tecnica dd { margin: 0; font-weight: var(--peso-rotulo); }
+
+.ficha__galeria { min-width: 0; }
+.galeria { position: relative; margin-inline: calc(var(--margen) * -1); }
+.galeria__tira { position: relative; display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; }
+.galeria__tira::-webkit-scrollbar { display: none; }
+.galeria__tira li { flex: 0 0 100%; scroll-snap-align: start; scroll-snap-stop: always; }
+.galeria__foto { display: block; width: 100%; padding: 0; border: 0; background: var(--color-superficie, none); cursor: zoom-in; }
+.galeria__foto:focus-visible { outline-offset: -4px; }
+.galeria__foto img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; }
+.galeria__cuenta {
+  position: absolute;
+  right: .75rem;
+  bottom: .75rem;
+  padding: .3em .7em;
+  border-radius: 999px;
+  background: var(--color-fondo-oscuro);
+  color: var(--color-texto-sobre-oscuro);
+  font-size: var(--t-pequeno);
+  font-weight: var(--peso-rotulo);
+  line-height: 1.3;
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
+}
+.galeria__ir { display: none; }
+.galeria__minis { display: none; }
+.galeria__nota { margin-top: .75rem; }
+
+.reservar-fijo--bici { align-items: center; }
+.reservar-fijo__precio { flex: 0 0 auto; display: grid; font-size: 1.25rem; font-weight: var(--peso-titulos); line-height: 1.1; font-variant-numeric: lining-nums tabular-nums; }
+.reservar-fijo__precio span { font-size: var(--t-mini); font-weight: 400; }
+.reservar-fijo__wsp { flex: none; width: 48px; padding: 0; background: var(--fondo); color: var(--texto); }
+
+@media (min-width: 900px) {
+  .ficha { grid-template-columns: minmax(0, 8fr) minmax(19rem, 4fr); grid-template-rows: auto auto 1fr; gap: 0 clamp(2rem, 4.5vw, 4.5rem); }
+  .ficha__galeria { grid-area: 1 / 1 / 3 / 2; }
+  .ficha__estado { grid-area: 3 / 1; }
+  .ficha__cabeza { grid-area: 1 / 2; margin-bottom: 1.25rem; }
+  .ficha__compra { grid-area: 2 / 2 / 4 / 3; position: sticky; top: 1.5rem; align-self: start; }
+  .galeria { margin-inline: 0; overflow: hidden; border-radius: var(--forma-foto); }
+  .galeria__ir {
+    position: absolute;
+    top: 50%;
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    margin-top: -24px;
+    padding: 0;
+    border: 0;
+    border-radius: 999px;
+    background: var(--fondo);
+    color: var(--texto);
+    cursor: pointer;
+  }
+  .galeria__ir[hidden], .galeria__ir:disabled { display: none; }
+  .galeria__ir .icono { color: inherit; }
+  .galeria__ir--antes { left: 1rem; }
+  .galeria__ir--despues { right: 1rem; }
+  .galeria__minis { display: grid; grid-template-columns: repeat(auto-fill, minmax(5.5rem, 1fr)); gap: .5rem; margin-top: .5rem; }
+  .galeria__minis a { display: block; overflow: hidden; border: 2px solid transparent; border-radius: var(--forma-foto); }
+  .galeria__minis a[aria-current] { border-color: var(--texto); }
+  .galeria__minis img { display: block; width: 100%; height: auto; }
+}
+
+.visor { width: 100%; max-width: none; height: 100%; max-height: none; margin: 0; padding: 0; border: 0; background: #111; color: #f4f4f4; overflow: auto; }
+.visor::backdrop { background: #111; }
+.visor ul { display: grid; gap: 1.5rem; width: min(100%, 150svh); margin: 0 auto; padding: 4.5rem 0 3rem; }
+.visor li { scroll-margin-top: 4.5rem; }
+.visor img { display: block; width: 100%; height: auto; }
+.visor p { padding: .6rem 1rem 0; font-size: var(--t-pequeno); }
+.visor__cerrar { position: fixed; top: .75rem; right: .75rem; z-index: 1; min-height: 48px; padding: 0 1.25rem; border: 0; border-radius: min(var(--radio), 12px); background: #f4f4f4; color: #111; font: 700 1rem/1 var(--letra-ui); cursor: pointer; }
+
+/* ================================================================ vende tu bici */
+.opciones { display: grid; gap: 1rem; }
+.opcion { display: grid; gap: .6rem; align-content: start; padding: clamp(1.35rem, 2.5vw, 2rem); border: 1px solid var(--raya); border-radius: min(var(--radio), 16px); background: var(--color-tarjeta, var(--fondo)); }
+.opcion .icono { width: 2.25rem; height: 2.25rem; }
+.opcion__titulo { font-size: var(--t-nombre); font-weight: var(--peso-partida); line-height: 1.2; }
+.opcion__para { color: var(--texto-suave); }
+.opcion__claro { margin-top: .35rem; padding-top: .75rem; border-top: 1px solid var(--raya); font-size: var(--t-pequeno); }
+@media (min-width: 900px) { .opciones { grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 1.5rem; } }
+.vender-rejilla { display: grid; gap: 3rem; }
+.vender-rejilla > div > .titulo { margin-bottom: 1.5rem; }
+.vender-rejilla > div > .titulo:not(:first-child) { margin-top: 3rem; }
+@media (min-width: 900px) { .vender-rejilla { grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); column-gap: clamp(2rem, 5vw, 5rem); align-items: start; } }
+.campos-dos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.1rem .875rem; align-items: end; }
+.campo[hidden] { display: none; }
+#tasar, #aviso { scroll-margin-top: 2rem; }
+
+/* ================================================================ cómo trabajamos */
+.estados { display: grid; border-top: 1px solid var(--raya); }
+.estados div { display: grid; gap: .15rem 1.5rem; padding-block: 1rem; border-bottom: 1px solid var(--raya); }
+.estados dt { font-size: var(--t-destacado); font-weight: var(--peso-partida); }
+.estados dd { margin: 0; color: var(--texto-suave); }
+@media (min-width: 900px) { .estados div { grid-template-columns: 14rem 1fr; align-items: baseline; } }
+
+/* ================================================================ tarifas */
+.packs { display: grid; gap: 1rem; }
+.pack__lista { display: grid; gap: .55rem; margin-top: .5rem; padding-top: 1rem; border-top: 1px solid var(--raya); }
+.pack__lista li { display: flex; gap: .6rem; line-height: 1.4; }
+.pack__lista .icono { width: 1.25rem; height: 1.25rem; margin-top: .1rem; }
+.packs + p { margin-top: 1.5rem; }
+@media (min-width: 900px) { .packs { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; } }
+.tarifas { display: grid; gap: 2.5rem clamp(2rem, 5vw, 5rem); align-items: start; margin-bottom: 1.75rem; }
+.tarifa { width: 100%; border-collapse: collapse; font-variant-numeric: lining-nums tabular-nums; }
+.tarifa caption { padding-bottom: .6rem; text-align: left; font-size: var(--t-nombre); font-weight: var(--peso-partida); }
+.tarifa th, .tarifa td { padding: .75rem 0; border-top: 1px solid var(--raya); text-align: left; vertical-align: baseline; line-height: 1.35; }
+.tarifa thead th { padding-block: .4rem; font-size: var(--t-mini); font-weight: 400; color: var(--texto-suave); }
+.tarifa tbody th { font-weight: var(--peso-rotulo); }
+.tarifa__incluye { display: block; margin-top: .15rem; font-size: var(--t-pequeno); font-weight: 400; color: var(--texto-suave); }
+.tarifa__tiempo { padding-inline: 1rem !important; white-space: nowrap; font-size: var(--t-pequeno); color: var(--texto-suave); }
+.tarifa .tarifa__precio, .tarifa thead th:last-child { text-align: right; white-space: nowrap; }
+.tarifa__precio { font-weight: var(--peso-partida); }
+.tarifa thead th:nth-child(2) { padding-inline: 1rem; }
+@media (min-width: 900px) { .tarifas { grid-template-columns: repeat(2, minmax(0, 1fr)); } }

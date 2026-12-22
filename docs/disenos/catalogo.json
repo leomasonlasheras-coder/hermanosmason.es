@@ -1,5 +1,5 @@
 {
-  "generado": "2026-12-20",
+  "generado": "2026-12-22",
   "disenos": [
     {
       "slug": "cacao",
@@ -214,6 +214,44 @@
         "alto": 500
       },
       "vivo": "pauta/vivo/"
+    },
+    {
+      "slug": "base-bicis",
+      "nombre": "Base de bicis",
+      "frase": "La base de las webs de talleres de bicis, con módulos: taller, segunda mano y compra de bicis. Sin diseño propio todavía.",
+      "orden": 99,
+      "base": true,
+      "colores": [
+        {
+          "nombre": "Marca",
+          "hex": "#1B1F1C"
+        },
+        {
+          "nombre": "Acción",
+          "hex": "#2F6F4F"
+        },
+        {
+          "nombre": "Fondo",
+          "hex": "#FFFFFF"
+        },
+        {
+          "nombre": "Texto",
+          "hex": "#2D3236"
+        }
+      ],
+      "letras": [
+        {
+          "nombre": "Archivo",
+          "uso": "Titulares y texto",
+          "archivo": "base-bicis/vivo/fonts/archivo.woff2"
+        }
+      ],
+      "tarjeta": {
+        "src": "base-bicis/tarjeta.webp",
+        "ancho": 800,
+        "alto": 500
+      },
+      "vivo": "base-bicis/vivo/"
     },
     {
       "slug": "base-taller",
